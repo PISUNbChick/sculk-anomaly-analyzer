@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " A ",
+    "CSC",
+    "IRI"
+  ],
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "I": "minecraft:iron_ingot",
+    "C": "minecraft:copper_ingot",
+    "S": "minecraft:sculk_sensor",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "sculk_analyzer:remote_sensor"
+  }
+}

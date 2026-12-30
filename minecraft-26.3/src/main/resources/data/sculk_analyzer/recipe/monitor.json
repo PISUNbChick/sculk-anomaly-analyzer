@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "GGG",
+    "ISI",
+    " I "
+  ],
+  "key": {
+    "G": "minecraft:glass_pane",
+    "I": "minecraft:iron_ingot",
+    "S": "minecraft:sculk_sensor"
+  },
+  "result": {
+    "id": "sculk_analyzer:monitor"
+  }
+}

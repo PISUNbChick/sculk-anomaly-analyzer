@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:ink_sac",
+    "minecraft:echo_shard"
+  ],
+  "result": {
+    "id": "sculk_analyzer:journal"
+  }
+}

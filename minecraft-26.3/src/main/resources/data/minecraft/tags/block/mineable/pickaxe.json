@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "sculk_analyzer:analyzer",
+    "sculk_analyzer:seismograph",
+    "sculk_analyzer:containment_chamber",
+    "sculk_analyzer:containment_chamber_top",
+    "sculk_analyzer:laboratory_table",
+    "sculk_analyzer:microscope",
+    "sculk_analyzer:remote_sensor",
+    "sculk_analyzer:monitoring_station",
+    "sculk_analyzer:vibration_suppressor"
+  ]
+}

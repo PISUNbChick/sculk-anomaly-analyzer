@@ -1,0 +1,272 @@
+package dev.sculk.analyzer;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.network.chat.Component;
+public class PortGameTest {
+ static Identifier id(String path){return Identifier.fromNamespaceAndPath("sculk_analyzer",path);}
+ static void check(GameTestHelper h,boolean condition,String reason){if(!condition)throw h.assertionException(reason);}
+ @GameTest public void recipesAndJournal(GameTestHelper h){
+  var recipes=h.getLevel().getServer().getRecipeManager();
+  for(String name:new String[]{"analyzer","pc","monitor","keyboard","mouse","journal","seismograph","containment_chamber","field_scanner","laboratory_table","microscope","remote_sensor","monitoring_station","vibration_suppressor"}){
+   check(h,recipes.byKey(ResourceKey.create(Registries.RECIPE,id(name))).isPresent(),"Missing recipe "+name);
+  }
+  var book=new ItemStack(AnalyzerMod.JOURNAL);
+  check(h,JournalItem.note(book,"test note"),"note write");
+  check(h,JournalItem.noteText(JournalItem.pages(book).getFirst()).equals("test note"),"note read");
+  check(h,JournalItem.edit(book,0,"test note","edited"),"note edit");
+  check(h,JournalItem.nextReading(book)==1&&JournalItem.nextReading(book)==2,"reading counter");
+  h.succeed();
+ }
+ @GameTest public void scanAndPacket(GameTestHelper h){
+  BlockPos pos=new BlockPos(1,2,1);var world=h.getLevel();var absolute=h.absolutePos(pos);
+  h.setBlock(pos, BuiltInRegistries.BLOCK.getValue(id("analyzer")).defaultBlockState());
+  h.setBlock(pos.east(),Blocks.SCULK);h.setBlock(pos.east(3),Blocks.SCULK_SENSOR);
+  var scan=AnalyzerBlock.scan(world,absolute,5);
+  check(h,scan.count(0)>=1&&scan.count(2)>=1,"scan counts");
+  check(h,scan.nearest()!=null&&scan.nearest().squared()==1,"nearest");
+  var buf=Wire.buffer();scan.write(buf);var decoded=ScanResult.read(buf);buf.release();
+  check(h,decoded!=null&&decoded.total()==scan.total(),"radar round-trip");
+  h.succeed();
+ }
+ @GameTest public void chamberAndTable(GameTestHelper h){
+  BlockPos pos=new BlockPos(1,2,1);var abs=h.absolutePos(pos);var world=h.getLevel();
+  h.setBlock(pos,ContainmentChamber.BLOCK.defaultBlockState());
+  check(h,ContainmentChamber.extend(world,abs,world.getBlockState(abs)),"chamber extend");
+  check(h,world.getBlockState(abs.above()).is(ContainmentChamber.TOP),"top present");
+  var block=(ContainmentChamber.Sample)world.getBlockEntity(abs);
+  block.inventory.setItem(0,new ItemStack(Items.SCULK));
+  check(h,block.specimen().is(Items.SCULK),"specimen");
+  check(h,block.getUpdateTag(world.registryAccess()).contains("Sample"),"serialized specimen");
+  world.destroyBlock(abs.above(),true);
+  check(h,world.getBlockState(abs).isAir(),"linked chamber removal");
+  var desk=LaboratoryTable.BLOCK.defaultBlockState().setValue(LaboratoryTable.PART,2).setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH);
+  world.setBlock(abs,desk,Block.UPDATE_ALL);
+  LaboratoryTable.BLOCK.setPlacedBy(world,abs,desk,null,ItemStack.EMPTY);
+  check(h,world.getBlockState(abs.east()).is(LaboratoryTable.BLOCK)&&world.getBlockState(abs.west()).is(LaboratoryTable.BLOCK),"table sides");
+  world.destroyBlock(abs,true);
+  check(h,world.getBlockState(abs.east()).isAir()&&world.getBlockState(abs.west()).isAir(),"linked table removal");
+  h.succeed();
+ }
+ @GameTest(maxTicks=100) public void vibration(GameTestHelper h){
+  var pos=new BlockPos(1,2,1);var abs=h.absolutePos(pos);var world=h.getLevel();
+  h.setBlock(pos,BuiltInRegistries.BLOCK.getValue(id("seismograph")).defaultBlockState());
+  h.runAtTickTime(3,()->world.gameEvent(GameEvent.STEP,Vec3.atCenterOf(abs.east(2)),GameEvent.Context.of(Blocks.STONE.defaultBlockState())));
+  h.runAtTickTime(20,()->{
+   var r=(SeismographBlock.Recorder)world.getBlockEntity(abs);
+   check(h,r.snapshot().count()>0,"vibration recorded");
+   h.succeed();
+  });
+ }
+
+ @GameTest public void componentsCraftAndDetector(GameTestHelper h){
+  var world=h.getLevel();var pos=new BlockPos(1,2,1);var abs=h.absolutePos(pos);
+  var analyzer=BuiltInRegistries.BLOCK.getValue(id("analyzer"));
+  var parts=java.util.List.of("monitor","pc","keyboard","mouse").stream().map(n->new ItemStack(BuiltInRegistries.ITEM.getValue(id(n)))).toList();
+  var grid=net.minecraft.world.item.crafting.CraftingInput.of(2,2,parts);
+  var recipe=world.getServer().getRecipeManager().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING,grid,world).orElseThrow().value();
+  check(h,recipe.assemble(grid).is(BuiltInRegistries.ITEM.getValue(id("analyzer"))),"full PC recipe");
+  var full=analyzer.defaultBlockState();
+  for(var property:AnalyzerBlock.COMPONENTS)full=full.setValue(property,true);
+  world.setBlock(abs,full,Block.UPDATE_ALL);
+  var drops=Block.getDrops(full,world,abs,null);
+  check(h,parts.stream().allMatch(part->drops.stream().anyMatch(d->d.is(part.getItem()))),"four component drops");
+  var player=h.makeMockPlayer(GameType.SURVIVAL);
+  player.setPos(abs.getX()+.5,abs.getY(),abs.getZ()+.5);
+  var scanner=new ItemStack(BuiltInRegistries.ITEM.getValue(id("field_scanner")));
+  player.setItemInHand(InteractionHand.MAIN_HAND,scanner);
+  scanner.getItem().use(world,player,InteractionHand.MAIN_HAND);
+  check(h,FieldScanner.active(scanner),"scanner on");
+  scanner.getItem().use(world,player,InteractionHand.MAIN_HAND);
+  check(h,!FieldScanner.active(scanner),"scanner off");
+  h.setBlock(pos.east(),Blocks.SCULK);
+  check(h,FieldScanner.find(world,abs)!=null&&FieldScanner.pitch(1)>FieldScanner.pitch(9),"proximity pitch and scan");
+  var book=new ItemStack(AnalyzerMod.JOURNAL);player.setItemInHand(InteractionHand.OFF_HAND,book);
+  StationSession.open(world,abs,player);
+  check(h,StationSession.act(player,4,-1,"",""),"station scan");
+  check(h,JournalItem.pages(book).size()==1,"shared scan journal");
+  h.succeed();
+ }
+    @GameTest(padding=16, maxTicks=100)
+    public void microscopeJournal(GameTestHelper h) {
+        var world=h.getLevel();
+        var p=new BlockPos(2,2,2);
+        var abs=h.absolutePos(p);
+        h.setBlock(p,Microscope.BLOCK);
+        var sample=(ContainmentChamber.Sample) world.getBlockEntity(abs);
+        var user=h.makeMockPlayer(GameType.SURVIVAL);
+        user.setPos(abs.getX()+.5,abs.getY(),abs.getZ()+.5);
+        var book=new ItemStack(AnalyzerMod.JOURNAL);
+        user.setItemInHand(InteractionHand.OFF_HAND,book);
+        var menu=(ChamberHandler) sample.createMenu(1,user.getInventory(),user);
+        check(h,menu.microscope && !menu.getSlot(0).mayPlace(new ItemStack(Items.STONE)),"filter");
+        var types=new net.minecraft.world.item.Item[]{Items.SCULK,Items.SCULK_VEIN,Items.SCULK_SENSOR,
+                Items.CALIBRATED_SCULK_SENSOR,Items.SCULK_CATALYST,Items.SCULK_SHRIEKER};
+        for (int i=0;i<types.length;i++) {
+            user.getInventory().setItem(9,new ItemStack(types[i],2));
+            menu.quickMoveStack(user,1);
+            check(h,sample.specimen().getCount()==1 && user.getInventory().getItem(9).getCount()==1,"single sample");
+            check(h,JournalItem.pages(book).size()==i+1,"missing observation "+i);
+            check(h,!Microscope.observe(user,sample.specimen()),"duplicate");
+            check(h,JournalItem.noteText(JournalItem.pages(book).get(0))==null,"editable observation");
+            check(h,sample.getUpdateTag(world.registryAccess()).contains("Sample"),"persistence");
+            menu.quickMoveStack(user,0);
+            check(h,sample.specimen().isEmpty(),"sample extraction");
+        }
+        check(h,JournalItem.note(book,"manual") && JournalItem.edit(book,0,"manual","ok"),"manual edits");
+        h.succeed();
+    }
+
+    @GameTest(padding=16, maxTicks=100)
+    public void dayBoundaryAndSafety(GameTestHelper h) {
+        var world=h.getLevel();
+        var p=new BlockPos(2,2,2);
+        var abs=h.absolutePos(p);
+        var target=abs.east();
+        var rules=SpreadRules.DEFAULT;
+        check(h,rules.rate(239999)==0 && rules.rate(240000)==.01,"day boundary");
+        check(h,Math.abs(rules.rate(288000)-.010816)<1e-10,"compound growth");
+        check(h,rules.rate(Long.MAX_VALUE)==.08 && new SpreadRules(false,10,.04,100,8,4).rate(240000)==0,"limits");
+        h.setBlock(p,Blocks.SCULK);
+        h.setBlock(p.east().below(),Blocks.DEEPSLATE);
+        check(h,!SculkGrowth.grow(world,abs,target,239999),"growth on day 9");
+        check(h,SculkGrowth.grow(world,abs,target,240000),"day 10");
+        check(h,world.getBlockState(target).is(Blocks.SCULK_VEIN) && world.getBlockState(target.below()).is(Blocks.DEEPSLATE),"non-destructive");
+        h.setBlock(p.east(),Blocks.CHEST);
+        check(h,!SculkGrowth.grow(world,abs,target,240000) && world.getBlockEntity(target)!=null,"block entity");
+        h.setBlock(p.east(),Blocks.AIR);
+        h.setBlock(p.east().below(),Blocks.OAK_PLANKS);
+        check(h,!SculkGrowth.grow(world,abs,target,240000),"player construction");
+        h.setBlock(p.east().below(),Blocks.STONE);
+        h.setBlock(p.south(),FieldNetwork.DAMPER);
+        check(h,!SculkGrowth.grow(world,abs,target,240000),"shield");
+        h.setBlock(p.south(),Blocks.AIR);
+        check(h,!FieldNetwork.muted(world,abs),"stale shield");
+        h.succeed();
+    }
+
+    @GameTest(padding=16, maxTicks=100)
+    public void remoteAndSuppression(GameTestHelper h) {
+        var world=h.getLevel();
+        var p=new BlockPos(2,2,2);
+        var abs=h.absolutePos(p);
+        h.setBlock(p,SeismographBlock.SENSOR);
+        h.setBlock(p.south(),FieldNetwork.DAMPER);
+        h.setBlock(p.west(),FieldNetwork.STATION);
+        var sensor=(SeismographBlock.Recorder)world.getBlockEntity(abs);
+        Runnable pulse=()->world.gameEvent(GameEvent.STEP,Vec3.atCenterOf(abs.east(2)),
+                GameEvent.Context.of(Blocks.STONE.defaultBlockState()));
+        h.runAtTickTime(4,pulse);
+        h.runAtTickTime(16,()->{
+            check(h,FieldNetwork.muted(world,abs) && sensor.snapshot().count()==0,"muted vibration");
+            var report=FieldNetwork.report(world,abs.west());
+            check(h,report.get(0).getString().contains(abs.toShortString()),"sensor not linked");
+            world.setBlock(abs.south(),FieldNetwork.DAMPER.defaultBlockState().setValue(BlockStateProperties.LIT,false),Block.UPDATE_CLIENTS);
+        });
+        h.runAtTickTime(22,pulse);
+        h.runAtTickTime(36,()->{
+            check(h,!FieldNetwork.muted(world,abs) && sensor.snapshot().count()>0,"signal after unmute");
+            h.setBlock(p,Blocks.AIR);
+            check(h,!FieldNetwork.report(world,abs.west()).get(0).getString().contains(abs.toShortString()),"stale link");
+            h.succeed();
+        });
+    }
+
+    @GameTest
+    public void instrumentCrafts(GameTestHelper h) {
+        var world=h.getLevel();
+        var monitor=BuiltInRegistries.ITEM.getValue(id("monitor"));
+
+        var names=new String[]{"containment_chamber","microscope","remote_sensor","monitoring_station","vibration_suppressor"};
+        var patterns=new String[]{"IGIGAGCRC"," GA ICIII"," A CSCIRI","GMGCRCIII","WWWCACIRI"};
+        for (int i=0;i<names.length;i++) {
+            var slots=new java.util.ArrayList<ItemStack>();
+            for (char key : patterns[i].toCharArray()) {
+                slots.add(switch (key) {
+                    case 'I' -> new ItemStack(Items.IRON_INGOT);
+                    case 'G' -> new ItemStack(Items.GLASS_PANE);
+                    case 'C' -> new ItemStack(Items.COPPER_INGOT);
+                    case 'A' -> new ItemStack(Items.AMETHYST_SHARD);
+                    case 'R' -> new ItemStack(Items.REDSTONE);
+                    case 'S' -> new ItemStack(Items.SCULK_SENSOR);
+                    case 'W' -> new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("minecraft","white_wool")));
+                    case 'M' -> new ItemStack(monitor);
+                    default -> ItemStack.EMPTY;
+                });
+            }
+
+            var grid=net.minecraft.world.item.crafting.CraftingInput.of(3,3,slots);
+            var recipe=world.getServer().getRecipeManager().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING,grid,world).orElseThrow().value();
+            check(h,recipe.assemble(grid).is(BuiltInRegistries.ITEM.getValue(id(names[i]))),names[i]);
+        }
+        h.succeed();
+    }
+
+    @GameTest(padding=16)
+    public void actualClockAndUnloadedChunks(GameTestHelper h) {
+        var world=h.getLevel();
+        var p=new BlockPos(2,2,2);
+        var abs=h.absolutePos(p);
+        var remote=abs.east(100000);
+        check(h,!world.getChunkSource().hasChunk(remote.getX()>>4,remote.getZ()>>4),"fixture already loaded");
+        check(h,!FieldNetwork.loaded(world,remote) && !SculkGrowth.grow(world,remote,remote.east(),240000),"unloaded source");
+        check(h,!world.getChunkSource().hasChunk(remote.getX()>>4,remote.getZ()>>4),"loaded distant chunk");
+        var starts=java.util.List.of(abs.east(),abs.west(),abs.north(),abs.south());
+        world.setBlock(abs.below(),Blocks.STONE.defaultBlockState(),Block.UPDATE_ALL);
+        world.setBlock(abs,Blocks.SCULK_SENSOR.defaultBlockState(),Block.UPDATE_ALL);
+        for (var target:starts) {
+            world.setBlock(target.below(),Blocks.STONE.defaultBlockState(),Block.UPDATE_ALL);
+            world.setBlock(target,Blocks.AIR.defaultBlockState(),Block.UPDATE_ALL);
+        }
+        var growth=new SculkGrowth();
+        growth.offer(abs);
+        var clock=world.registryAccess().get(net.minecraft.world.clock.WorldClocks.OVERWORLD).orElseThrow();
+        long before=world.getOverworldClockTime();
+        try {
+            world.clockManager().setTotalTicks(clock,239999);
+            for (int i=0;i<200;i++) growth.tick(world);
+            check(h,starts.stream().allMatch(pos->world.getBlockState(pos).isAir()),"day nine");
+            world.clockManager().setTotalTicks(clock,240000);
+            for (int i=0;i<99;i++) growth.tick(world);
+            check(h,starts.stream().allMatch(pos->world.getBlockState(pos).isAir()),"premature tick");
+            growth.tick(world);
+            check(h,starts.stream().filter(pos->world.getBlockState(pos).is(Blocks.SCULK_VEIN)).count()==1,"day ten rate");
+        } finally {
+            world.clockManager().setTotalTicks(clock,before);
+        }
+        h.succeed();
+    }
+
+    @GameTest(padding=16)
+    public void configFile(GameTestHelper h) throws java.io.IOException {
+        var folder=java.nio.file.Files.createTempDirectory("saa-rules-");
+        var file=folder.resolve("growth.properties");
+        try {
+            check(h,SpreadRules.read(file).equals(SpreadRules.DEFAULT),"config creation");
+            java.nio.file.Files.writeString(file,"enabled=false\n");
+            check(h,SpreadRules.read(file).rate(480000)==0,"disabled config");
+            java.nio.file.Files.writeString(file,"startDay=12\nintervalTicks=2\nmaxMultiplier=200\nchecksPerTick=9999\n");
+            var rules=SpreadRules.read(file);
+            check(h,rules.rate(240000)==0 && rules.rate(288000)==.05 && rules.rate(Long.MAX_VALUE)==1
+                    && rules.checksPerTick()==16,"runtime caps");
+        } finally {
+            java.nio.file.Files.deleteIfExists(file);
+            java.nio.file.Files.deleteIfExists(folder);
+        }
+        h.succeed();
+    }
+}

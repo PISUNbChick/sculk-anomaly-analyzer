@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " CG",
+    "RSI",
+    "CIC"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "G": "minecraft:glass_pane",
+    "R": "minecraft:redstone",
+    "S": "minecraft:sculk_sensor",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "sculk_analyzer:field_scanner"
+  }
+}
