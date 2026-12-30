@@ -20,6 +20,22 @@ public final class ResearchGameTest implements FabricGameTest {
     private static void check(boolean condition, String reason) {
         if (!condition) throw new AssertionError(reason);
     }
+
+    @GameTest(templateName=EMPTY_STRUCTURE, batchId="research")
+    public void updatedDeviceShapes(TestContext h) {
+        var world=h.getWorld();
+        var pos=h.getAbsolutePos(new BlockPos(2,2,2));
+        for (var block : new Block[]{Microscope.BLOCK, SeismographBlock.SENSOR, FieldNetwork.DAMPER}) {
+            for (var dir : net.minecraft.util.math.Direction.Type.HORIZONTAL) {
+                var state=block.getDefaultState().with(Properties.HORIZONTAL_FACING,dir);
+                var bb=state.getCollisionShape(world,pos).getBoundingBox();
+                check(bb.minX>=0 && bb.minY==0 && bb.minZ>=0 && bb.maxX<=1 && bb.maxY==1 && bb.maxZ<=1,
+                      "updated model must fit one block: "+block+" "+dir);
+            }
+        }
+        h.complete();
+    }
+
     @GameTest(templateName=EMPTY_STRUCTURE, batchId="research")
     public void microscopeJournal(TestContext h) {
         var world=h.getWorld();

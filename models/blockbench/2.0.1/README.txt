@@ -1,0 +1,1 @@
+2.0.1: original user models are in originals/. The other five files are textured, game-sized Blockbench projects. Remote sensor and suppressor have identical active/idle geometry. Tall models are uniformly fitted to one block for compatibility.

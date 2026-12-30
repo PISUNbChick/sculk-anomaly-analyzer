@@ -1,0 +1,4 @@
+0e835d927966e2651a5d9426a106041c2177dafe28f81dc5f3269222279a3ef3  sculk-anomaly-analyzer-2.0.1+1.20.1.jar
+d7ac1db141fd92dab12ba31f8718544d3c6c2711ad001fbe7c127f7b7bdba122  sculk-anomaly-analyzer-2.0.1+1.20.1-sources.zip
+1cf3fbc11f8d623abef760d5845e342f42302f67cd8098af04a304301de39f9c  sculk-anomaly-analyzer-2.0.1+26.3.jar
+794546a08ddc672bdfbb45c5043d0a89f3add7f2bea06b2bdfc32bf1a67d9eeb  sculk-anomaly-analyzer-2.0.1+26.3-sources.zip

@@ -1,3 +1,12 @@
+# Sculk Anomaly Analyzer 2.0.1
+
+- Updated the microscope, remote sensor and vibration suppressor with new user-created models and assigned existing pixel textures.
+- Active and idle variants now share the same geometry. Instrument selection and collision bounds follow their updated shapes.
+- The taller source models were proportionally scaled in game to fit existing single-block placements; editable originals are preserved.
+- The monitoring station, crafting, sculk growth, journal and instrument mechanics are unchanged.
+
+## Previous version
+
 # Sculk Anomaly Analyzer 2.0.0
 
 ## Changes

@@ -48,6 +48,10 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 final class SeismographBlock extends BaseEntityBlock {
+    private static final java.util.Map<Direction,VoxelShape> MODEL_SHAPES = OrientedShapes.fromNorth(
+            new double[]{4.62609,0,4.5913,11.37391,6.95652,11.4087},
+            new double[]{5.46087,6.95652,5.84348,10.26087,12.52174,9.8087},
+            new double[]{6.50435,12.52174,6.81739,9.28696,16,8.90435});
     static final int RANGE = 10, SAMPLES = 24;
     static final Identifier ID = Identifier.fromNamespaceAndPath("sculk_analyzer", "seismograph");
     static final Identifier READING = Identifier.fromNamespaceAndPath("sculk_analyzer","seismograph_reading");
@@ -55,6 +59,7 @@ final class SeismographBlock extends BaseEntityBlock {
     static BlockEntityType<Recorder> TYPE;
     static SeismographBlock SENSOR;
     static Item SENSOR_ITEM;
+    private final boolean remoteSensor;
     private static final VoxelShape NS = box(2.8,0,4.7,13.2,4,11.2);
     private static final VoxelShape EW = box(4.8,0,2.8,11.3,4,13.2);
     private static final WeakHashMap<ServerPlayer, Long> lastRead = new WeakHashMap<>();
@@ -62,11 +67,11 @@ final class SeismographBlock extends BaseEntityBlock {
     static Item register() {
         var block = Registry.register(BuiltInRegistries.BLOCK, ID, new SeismographBlock(
                 AnalyzerMod.blockProps(ID).strength(2).noOcclusion()
-                        .lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 4 : 1)));
+                        .lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 4 : 1), false));
         var sensorId = Identifier.fromNamespaceAndPath("sculk_analyzer","remote_sensor");
         SENSOR = Registry.register(BuiltInRegistries.BLOCK, sensorId, new SeismographBlock(
                 AnalyzerMod.blockProps(sensorId).strength(2).noOcclusion()
-                        .lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 7 : 1)));
+                        .lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 7 : 1), true));
         SENSOR_ITEM = Registry.register(BuiltInRegistries.ITEM, sensorId,
                 new BlockItem(SENSOR, AnalyzerMod.itemProps(sensorId).useBlockDescriptionPrefix()));
         TYPE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, ID,
@@ -78,8 +83,9 @@ final class SeismographBlock extends BaseEntityBlock {
         return Registry.register(BuiltInRegistries.ITEM, ID, new BlockItem(block,AnalyzerMod.itemProps(ID).useBlockDescriptionPrefix()));
     }
 
-    private SeismographBlock(Properties settings) {
+    private SeismographBlock(Properties settings, boolean remoteSensor) {
         super(settings);
+        this.remoteSensor = remoteSensor;
         registerDefaultState(defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH).setValue(BlockStateProperties.LIT,false));
     }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder) {
@@ -95,7 +101,7 @@ final class SeismographBlock extends BaseEntityBlock {
         return rotate(state,mirror.getRotation(state.getValue(BlockStateProperties.HORIZONTAL_FACING)));
     }
     @Override public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext ctx) {
-        if (this == SENSOR) return box(3,0,3,13,15,13);
+        if (remoteSensor) return MODEL_SHAPES.get(state.getValue(BlockStateProperties.HORIZONTAL_FACING));
         return state.getValue(BlockStateProperties.HORIZONTAL_FACING).getAxis()==Direction.Axis.X ? EW : NS;
     }
     @Override public RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }

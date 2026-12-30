@@ -28,6 +28,11 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 final class Microscope extends BaseEntityBlock {
+    private static final java.util.Map<Direction,VoxelShape> MODEL_SHAPES = OrientedShapes.fromNorth(
+            new double[]{2,0,2,14,3,14},
+            new double[]{9,3,8.28579,13,13,12.52843},
+            new double[]{4.25736,8,4.47157,12,16,9},
+            new double[]{3,3,4,11,6.5,9});
     static final Identifier ID = Identifier.fromNamespaceAndPath("sculk_analyzer", "microscope");
     static Microscope BLOCK;
     static BlockEntityType<ContainmentChamber.Sample> TYPE;
@@ -57,7 +62,7 @@ final class Microscope extends BaseEntityBlock {
         return defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,ctx.getHorizontalDirection().getOpposite());
     }
     @Override public VoxelShape getShape(BlockState state,BlockGetter world,BlockPos pos,CollisionContext ctx) {
-        return box(2,0,2,14,15,14);
+        return MODEL_SHAPES.get(state.getValue(BlockStateProperties.HORIZONTAL_FACING));
     }
     @Override public RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
     @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state) {

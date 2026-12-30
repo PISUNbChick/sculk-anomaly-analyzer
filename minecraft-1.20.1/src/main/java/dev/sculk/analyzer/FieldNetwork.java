@@ -29,6 +29,10 @@ import net.minecraft.world.*;
 
 /** Server-thread index. Never retain a world in the values or ask a remote chunk to load. */
 final class FieldNetwork extends BlockWithEntity {
+    private static final java.util.Map<Direction,VoxelShape> MODEL_SHAPES = OrientedShapes.fromNorth(
+            new double[]{2.66667,0,2.66667,13.33333,2.0,13.33333},
+            new double[]{3.73333,1.33333,3.33333,12.66667,14.66667,12.66667},
+            new double[]{3.33333,14.66667,3.33333,12.66667,16,12.66667});
     static final int LINK = 64, SHIELD = 8;
     static FieldNetwork STATION, DAMPER;
     static BlockEntityType<Node> NODE;
@@ -93,7 +97,7 @@ final class FieldNetwork extends BlockWithEntity {
         return getDefaultState().with(Properties.HORIZONTAL_FACING,ctx.getHorizontalPlayerFacing().getOpposite());
     }
     @Override public VoxelShape getOutlineShape(BlockState state,BlockView world,BlockPos pos,ShapeContext ctx) {
-        return this == DAMPER ? createCuboidShape(2,0,2,14,13,14) : createCuboidShape(0,0,0,16,14,16);
+        return this == DAMPER ? MODEL_SHAPES.get(state.get(Properties.HORIZONTAL_FACING)) : createCuboidShape(0,0,0,16,14,16);
     }
     @Override public BlockRenderType getRenderType(BlockState state) { return BlockRenderType.MODEL; }
     @Override public BlockEntity createBlockEntity(BlockPos pos,BlockState state) { return new Node(pos,state); }

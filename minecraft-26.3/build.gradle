@@ -1,7 +1,7 @@
 plugins {
     id 'net.fabricmc.fabric-loom' version '1.17.21'
 }
-version = '2.0.0+26.3'
+version = '2.0.1+26.3'
 group = 'dev.sculk'
 repositories { mavenCentral() }
 dependencies {

@@ -6,17 +6,25 @@ A Fabric mod for studying sculk anomalies using scientific equipment in Minecraf
 
 | Minecraft | Mod version | Java | Source | Download |
 | --- | --- | --- | --- | --- |
-| 1.20.1 | 2.0.0 | 17 | [Source](minecraft-1.20.1/) | [JAR](archive/2.0.0%2B1.20.1/sculk-anomaly-analyzer-2.0.0%2B1.20.1.jar) |
-| 26.3 | 2.0.0 | 25 | [Source](minecraft-26.3/) | [JAR](archive/2.0.0%2B26.3/sculk-anomaly-analyzer-2.0.0%2B26.3.jar) |
+| 1.20.1 | 2.0.1 | 17 | [Source](minecraft-1.20.1/) | [JAR](archive/2.0.1%2B1.20.1/sculk-anomaly-analyzer-2.0.1%2B1.20.1.jar) |
+| 26.3 | 2.0.1 | 25 | [Source](minecraft-26.3/) | [JAR](archive/2.0.1%2B26.3/sculk-anomaly-analyzer-2.0.1%2B26.3.jar) |
 
-All published builds from 1.8.0 onward, including revisions and both 2.0.0 versions, are in [archive/](archive/). Each folder contains a mod JAR and source archive. Only use the matching JAR in a Minecraft instance.
+All published builds from 1.8.0 onward, including revisions and both supported Minecraft versions, are in [archive/](archive/). Each folder contains a mod JAR and source archive. Only use the matching JAR in a Minecraft instance.
 
-## What's new in 2.0.0
+## What's new in 2.0.1
+
+- Updated author-created microscope, remote sensor, and vibration suppressor models using the mod's existing pixel textures.
+- Matching active and inactive geometry, revised collision shapes, and one-block-compatible placement.
+- Monitoring station model and research mechanics are unchanged.
+
+[Changelog](docs/2.0.1/CHANGELOG.md) | [Editable Blockbench models](models/blockbench/2.0.1/) | [Verification](docs/2.0.1/VERIFICATION.md)
+
+## Features introduced in 2.0.0
 
 - Microscope for specimen analysis and shared journal observations.
 - Remote sculk sensors and a monitoring station.
 - Vibration suppressor and configurable additional sculk growth starting on the tenth in-game day, with capped daily acceleration.
-- Fourteen recipes, including an amethyst shard replacing the catalyst in the containment chamber recipe. New equipment uses replaceable placeholder models.
+- Fourteen recipes, including an amethyst shard replacing the catalyst in the containment chamber recipe. The monitoring station uses a replaceable placeholder model.
 
 See the [changelog](docs/2.0.0/CHANGELOG.md), [crafting recipes](docs/2.0.0/CRAFTING_RECIPES.md) and [Blockbench model guide](docs/2.0.0/MODELS.md). Editable placeholder models are available in [models/blockbench/2.0.0](models/blockbench/2.0.0/).
 
@@ -33,7 +41,7 @@ Enter the appropriate source directory, use the matching Java version and run `.
 
 ### Bugs and feedback
 
-Please use **Issues** to report problems. Include Minecraft and mod versions, Fabric Loader and Fabric API versions, reproduction steps and relevant crash-log excerpts. Remove passwords, tokens, private server addresses and personal information from logs. Both 2.0.0 builds passed automated server GameTests; actual client GUI, audio, extended-load testing and migration of old worlds still require verification. The new models are temporary placeholders and may be refined in a future update.
+Please use **Issues** to report problems. Include Minecraft and mod versions, Fabric Loader and Fabric API versions, reproduction steps and relevant crash-log excerpts. Remove passwords, tokens, private server addresses and personal information from logs. See the verification notes for current test results. Actual client GUI, audio, extended-load testing, and migration of old worlds still require verification.
 
 ### License
 

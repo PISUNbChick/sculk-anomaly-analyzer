@@ -27,6 +27,10 @@ import net.minecraft.world.event.*;
 import net.minecraft.world.event.listener.GameEventListener;
 
 final class SeismographBlock extends BlockWithEntity {
+    private static final java.util.Map<Direction,VoxelShape> MODEL_SHAPES = OrientedShapes.fromNorth(
+            new double[]{4.62609,0,4.5913,11.37391,6.95652,11.4087},
+            new double[]{5.46087,6.95652,5.84348,10.26087,12.52174,9.8087},
+            new double[]{6.50435,12.52174,6.81739,9.28696,16,8.90435});
     static final int RANGE = 10, SAMPLES = 24;
     static final Identifier ID = new Identifier("sculk_analyzer", "seismograph");
     static final Identifier READING = new Identifier("sculk_analyzer","seismograph_reading");
@@ -74,7 +78,7 @@ final class SeismographBlock extends BlockWithEntity {
         return rotate(state,mirror.getRotation(state.get(Properties.HORIZONTAL_FACING)));
     }
     @Override public VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext ctx) {
-        if (this == SENSOR) return createCuboidShape(3,0,3,13,15,13);
+        if (this == SENSOR) return MODEL_SHAPES.get(state.get(Properties.HORIZONTAL_FACING));
         return state.get(Properties.HORIZONTAL_FACING).getAxis()==Direction.Axis.X ? EW : NS;
     }
     @Override public BlockRenderType getRenderType(BlockState state) { return BlockRenderType.MODEL; }

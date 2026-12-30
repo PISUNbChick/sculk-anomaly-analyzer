@@ -17,6 +17,11 @@ import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.world.*;
 
 final class Microscope extends BlockWithEntity {
+    private static final java.util.Map<Direction,VoxelShape> MODEL_SHAPES = OrientedShapes.fromNorth(
+            new double[]{2,0,2,14,3,14},
+            new double[]{9,3,8.28579,13,13,12.52843},
+            new double[]{4.25736,8,4.47157,12,16,9},
+            new double[]{3,3,4,11,6.5,9});
     static final Identifier ID = new Identifier("sculk_analyzer", "microscope");
     static Microscope BLOCK;
     static BlockEntityType<ContainmentChamber.Sample> TYPE;
@@ -46,7 +51,7 @@ final class Microscope extends BlockWithEntity {
         return getDefaultState().with(Properties.HORIZONTAL_FACING,ctx.getHorizontalPlayerFacing().getOpposite());
     }
     @Override public VoxelShape getOutlineShape(BlockState state,BlockView world,BlockPos pos,ShapeContext ctx) {
-        return createCuboidShape(2,0,2,14,15,14);
+        return MODEL_SHAPES.get(state.get(Properties.HORIZONTAL_FACING));
     }
     @Override public BlockRenderType getRenderType(BlockState state) { return BlockRenderType.MODEL; }
     @Override public BlockEntity createBlockEntity(BlockPos pos,BlockState state) {

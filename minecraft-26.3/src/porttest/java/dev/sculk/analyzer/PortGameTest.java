@@ -20,6 +20,18 @@ import net.minecraft.network.chat.Component;
 public class PortGameTest {
  static Identifier id(String path){return Identifier.fromNamespaceAndPath("sculk_analyzer",path);}
  static void check(GameTestHelper h,boolean condition,String reason){if(!condition)throw h.assertionException(reason);}
+
+ @GameTest public void updatedDeviceShapes(GameTestHelper h){
+  var world=h.getLevel(); var pos=h.absolutePos(new BlockPos(2,2,2));
+  for(var block:new Block[]{Microscope.BLOCK,SeismographBlock.SENSOR,FieldNetwork.DAMPER}){
+   for(var dir:new Direction[]{Direction.NORTH,Direction.EAST,Direction.SOUTH,Direction.WEST}){
+    var state=block.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,dir);
+    var bb=state.getCollisionShape(world,pos).bounds();
+    check(h,bb.minX>=-1e-6 && Math.abs(bb.minY)<1e-6 && bb.minZ>=-1e-6 && bb.maxX<=1+1e-6 && Math.abs(bb.maxY-1)<1e-6 && bb.maxZ<=1+1e-6,"updated model must fit one block: "+block+" "+dir+" "+bb);
+   }
+  }
+  h.succeed();
+ }
  @GameTest public void recipesAndJournal(GameTestHelper h){
   var recipes=h.getLevel().getServer().getRecipeManager();
   for(String name:new String[]{"analyzer","pc","monitor","keyboard","mouse","journal","seismograph","containment_chamber","field_scanner","laboratory_table","microscope","remote_sensor","monitoring_station","vibration_suppressor"}){

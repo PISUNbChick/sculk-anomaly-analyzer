@@ -1,11 +1,11 @@
-# Sculk Anomaly Analyzer 2.0.0
+# Sculk Anomaly Analyzer 2.0.1
 
 Fabric | Minecraft Java Edition | English and Russian
 
 | Minecraft | Mod version | JDK | Fabric Loader | Fabric API | Gradle |
 | --- | --- | --- | --- | --- | --- |
-| 1.20.1 | 2.0.0+1.20.1 | 17 | 0.16.14 | 0.92.1+1.20.1 | 8.8 |
-| 26.3 | 2.0.0+26.3 | 25 | 0.20.1 | 0.170.0+26.3 | 9.6.0 |
+| 1.20.1 | 2.0.1+1.20.1 | 17 | 0.16.14 | 0.92.1+1.20.1 | 8.8 |
+| 26.3 | 2.0.1+26.3 | 25 | 0.20.1 | 0.170.0+26.3 | 9.6.0 |
 
 ## Installation
 

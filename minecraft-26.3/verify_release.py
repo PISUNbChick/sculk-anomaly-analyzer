@@ -31,7 +31,7 @@ def png(path):
 
 meta = read(res/'fabric.mod.json')
 version = meta['depends']['minecraft']
-assert meta['version'] == '2.0.0+' + version
+assert meta['version'] == '2.0.1+' + version
 assert meta['license'] == 'All Rights Reserved'
 suffix = 's' if version == '1.20.1' else ''
 recipes = list((data/('recipe'+suffix)).glob('*.json'))

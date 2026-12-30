@@ -39,8 +39,13 @@ import net.minecraft.server.level.ServerPlayer;
 
 /** Server-thread index. Never retain a world in the values or ask a remote chunk to load. */
 final class FieldNetwork extends BaseEntityBlock {
+    private static final java.util.Map<Direction,VoxelShape> MODEL_SHAPES = OrientedShapes.fromNorth(
+            new double[]{2.66667,0,2.66667,13.33333,2.0,13.33333},
+            new double[]{3.73333,1.33333,3.33333,12.66667,14.66667,12.66667},
+            new double[]{3.33333,14.66667,3.33333,12.66667,16,12.66667});
     static final int LINK = 64, SHIELD = 8;
     static FieldNetwork STATION, DAMPER;
+    private final boolean suppressor;
     static BlockEntityType<Node> NODE;
     private static final Map<ServerLevel,Index> WORLDS = new WeakHashMap<>();
     private record Cell(int x, int z) {
@@ -68,9 +73,9 @@ final class FieldNetwork extends BaseEntityBlock {
         var station = Identifier.fromNamespaceAndPath("sculk_analyzer", "monitoring_station");
         var damper = Identifier.fromNamespaceAndPath("sculk_analyzer", "vibration_suppressor");
         STATION = Registry.register(BuiltInRegistries.BLOCK, station, new FieldNetwork(
-                AnalyzerMod.blockProps(station).strength(2).noOcclusion().lightLevel(s -> 3)));
+                AnalyzerMod.blockProps(station).strength(2).noOcclusion().lightLevel(s -> 3), false));
         DAMPER = Registry.register(BuiltInRegistries.BLOCK, damper, new FieldNetwork(
-                AnalyzerMod.blockProps(damper).strength(2).noOcclusion().lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 5 : 0)));
+                AnalyzerMod.blockProps(damper).strength(2).noOcclusion().lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 5 : 0), true));
         NODE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, station,
                 new BlockEntityType<>(Node::new, Set.of(STATION, DAMPER)));
         ServerBlockEntityEvents.BLOCK_ENTITY_LOAD.register((entity, world) -> {
@@ -92,8 +97,9 @@ final class FieldNetwork extends BaseEntityBlock {
         Node(BlockPos pos, BlockState state) { super(NODE, pos, state); }
     }
 
-    private FieldNetwork(Properties settings) {
+    private FieldNetwork(Properties settings, boolean suppressor) {
         super(settings);
+        this.suppressor = suppressor;
         registerDefaultState(defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH).setValue(BlockStateProperties.LIT,true));
     }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder) {
@@ -103,7 +109,7 @@ final class FieldNetwork extends BaseEntityBlock {
         return defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,ctx.getHorizontalDirection().getOpposite());
     }
     @Override public VoxelShape getShape(BlockState state,BlockGetter world,BlockPos pos,CollisionContext ctx) {
-        return this == DAMPER ? box(2,0,2,14,13,14) : box(0,0,0,16,14,16);
+        return suppressor ? MODEL_SHAPES.get(state.getValue(BlockStateProperties.HORIZONTAL_FACING)) : box(0,0,0,16,14,16);
     }
     @Override public RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
     @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state) { return new Node(pos,state); }
