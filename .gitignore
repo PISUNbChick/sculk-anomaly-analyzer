@@ -1,0 +1,10 @@
+.gradle/
+**/build/
+**/build-gametest/
+**/build-porttest/
+**/run/
+**/.idea/
+**/.vscode/
+*.log
+.env
+*.keystore

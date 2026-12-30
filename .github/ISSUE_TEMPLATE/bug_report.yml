@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a reproducible issue with Sculk Anomaly Analyzer
+title: '[Bug]: '
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Minecraft and mod version
+      placeholder: Minecraft 1.20.1, mod 1.8.0 Rev4
+    validations:
+      required: true
+  - type: input
+    id: loader
+    attributes:
+      label: Fabric Loader and Fabric API versions
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Explain what you did and what happened.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Remove secrets, tokens and personal information before posting.
