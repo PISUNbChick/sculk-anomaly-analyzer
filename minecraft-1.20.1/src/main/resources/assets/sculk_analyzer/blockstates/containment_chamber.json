@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,tall=false": {
+      "model": "sculk_analyzer:block/containment_chamber"
+    },
+    "facing=north,tall=true": {
+      "model": "sculk_analyzer:block/containment_chamber_lower"
+    },
+    "facing=east,tall=false": {
+      "model": "sculk_analyzer:block/containment_chamber",
+      "y": 90
+    },
+    "facing=east,tall=true": {
+      "model": "sculk_analyzer:block/containment_chamber_lower",
+      "y": 90
+    },
+    "facing=south,tall=false": {
+      "model": "sculk_analyzer:block/containment_chamber",
+      "y": 180
+    },
+    "facing=south,tall=true": {
+      "model": "sculk_analyzer:block/containment_chamber_lower",
+      "y": 180
+    },
+    "facing=west,tall=false": {
+      "model": "sculk_analyzer:block/containment_chamber",
+      "y": 270
+    },
+    "facing=west,tall=true": {
+      "model": "sculk_analyzer:block/containment_chamber_lower",
+      "y": 270
+    }
+  }
+}

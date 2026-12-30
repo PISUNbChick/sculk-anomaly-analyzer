@@ -1,0 +1,164 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "east",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "sculk_analyzer:block/monitor",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "pc": "true"
+      },
+      "apply": {
+        "model": "sculk_analyzer:block/pc",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "keyboard": "true"
+      },
+      "apply": {
+        "model": "sculk_analyzer:block/keyboard",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "mouse": "true"
+      },
+      "apply": {
+        "model": "sculk_analyzer:block/mouse",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "sculk_analyzer:block/monitor",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "pc": "true"
+      },
+      "apply": {
+        "model": "sculk_analyzer:block/pc",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "keyboard": "true"
+      },
+      "apply": {
+        "model": "sculk_analyzer:block/keyboard",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "mouse": "true"
+      },
+      "apply": {
+        "model": "sculk_analyzer:block/mouse",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "sculk_analyzer:block/monitor",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "pc": "true"
+      },
+      "apply": {
+        "model": "sculk_analyzer:block/pc",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "keyboard": "true"
+      },
+      "apply": {
+        "model": "sculk_analyzer:block/keyboard",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "mouse": "true"
+      },
+      "apply": {
+        "model": "sculk_analyzer:block/mouse",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "monitor": "true"
+      },
+      "apply": {
+        "model": "sculk_analyzer:block/monitor",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "pc": "true"
+      },
+      "apply": {
+        "model": "sculk_analyzer:block/pc",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "keyboard": "true"
+      },
+      "apply": {
+        "model": "sculk_analyzer:block/keyboard",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "mouse": "true"
+      },
+      "apply": {
+        "model": "sculk_analyzer:block/mouse",
+        "y": 270
+      }
+    }
+  ]
+}

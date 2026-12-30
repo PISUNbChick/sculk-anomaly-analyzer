@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,lit=false": {
+      "model": "sculk_analyzer:block/vibration_suppressor",
+      "y": 0
+    },
+    "facing=north,lit=true": {
+      "model": "sculk_analyzer:block/vibration_suppressor_active",
+      "y": 0
+    },
+    "facing=east,lit=false": {
+      "model": "sculk_analyzer:block/vibration_suppressor",
+      "y": 90
+    },
+    "facing=east,lit=true": {
+      "model": "sculk_analyzer:block/vibration_suppressor_active",
+      "y": 90
+    },
+    "facing=south,lit=false": {
+      "model": "sculk_analyzer:block/vibration_suppressor",
+      "y": 180
+    },
+    "facing=south,lit=true": {
+      "model": "sculk_analyzer:block/vibration_suppressor_active",
+      "y": 180
+    },
+    "facing=west,lit=false": {
+      "model": "sculk_analyzer:block/vibration_suppressor",
+      "y": 270
+    },
+    "facing=west,lit=true": {
+      "model": "sculk_analyzer:block/vibration_suppressor_active",
+      "y": 270
+    }
+  }
+}
