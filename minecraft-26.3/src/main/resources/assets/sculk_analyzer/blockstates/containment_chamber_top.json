@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "sculk_analyzer:block/containment_chamber_top"
+    },
+    "facing=east": {
+      "model": "sculk_analyzer:block/containment_chamber_top",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "sculk_analyzer:block/containment_chamber_top",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "sculk_analyzer:block/containment_chamber_top",
+      "y": 270
+    }
+  }
+}

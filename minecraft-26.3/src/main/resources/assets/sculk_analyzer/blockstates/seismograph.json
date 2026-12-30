@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "lit=false,facing=north": {
+      "model": "sculk_analyzer:block/seismograph",
+      "y": 0
+    },
+    "lit=true,facing=north": {
+      "model": "sculk_analyzer:block/seismograph_active",
+      "y": 0
+    },
+    "lit=false,facing=east": {
+      "model": "sculk_analyzer:block/seismograph",
+      "y": 90
+    },
+    "lit=true,facing=east": {
+      "model": "sculk_analyzer:block/seismograph_active",
+      "y": 90
+    },
+    "lit=false,facing=south": {
+      "model": "sculk_analyzer:block/seismograph",
+      "y": 180
+    },
+    "lit=true,facing=south": {
+      "model": "sculk_analyzer:block/seismograph_active",
+      "y": 180
+    },
+    "lit=false,facing=west": {
+      "model": "sculk_analyzer:block/seismograph",
+      "y": 270
+    },
+    "lit=true,facing=west": {
+      "model": "sculk_analyzer:block/seismograph_active",
+      "y": 270
+    }
+  }
+}

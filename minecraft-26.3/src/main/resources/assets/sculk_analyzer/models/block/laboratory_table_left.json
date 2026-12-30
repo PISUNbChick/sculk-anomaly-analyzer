@@ -1,0 +1,215 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "0": "sculk_analyzer:block/laboratory_table/frame_dark",
+    "1": "sculk_analyzer:block/laboratory_table/frame_edge",
+    "2": "sculk_analyzer:block/laboratory_table/cabinet_side",
+    "3": "sculk_analyzer:block/laboratory_table/cabinet_end",
+    "4": "sculk_analyzer:block/laboratory_table/cabinet_drawers",
+    "5": "sculk_analyzer:block/laboratory_table/worktop",
+    "6": "sculk_analyzer:block/laboratory_table/worktop_edge",
+    "7": "sculk_analyzer:block/laboratory_table/underside",
+    "8": "sculk_analyzer:block/laboratory_table/paper_plain",
+    "9": "sculk_analyzer:block/laboratory_table/paper_notes",
+    "10": "sculk_analyzer:block/laboratory_table/paper_edges",
+    "11": "sculk_analyzer:block/laboratory_table/notebook_cover",
+    "12": "sculk_analyzer:block/laboratory_table/folder_cover",
+    "13": "sculk_analyzer:block/laboratory_table/book_green",
+    "14": "sculk_analyzer:block/laboratory_table/notebook_binding",
+    "15": "sculk_analyzer:block/laboratory_table/worktop_full",
+    "16": "sculk_analyzer:block/laboratory_table/cabinet_drawers_tall",
+    "particle": "sculk_analyzer:block/laboratory_table/frame_dark"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        15,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#6"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#6"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#6"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#15"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#7"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        15.8
+      ],
+      "to": [
+        16,
+        15,
+        16
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0.40000000000000036,
+        15,
+        0.5
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

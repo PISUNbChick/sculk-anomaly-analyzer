@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "sculk_analyzer:block/microscope",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "sculk_analyzer:block/microscope",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "sculk_analyzer:block/microscope",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "sculk_analyzer:block/microscope",
+      "y": 270
+    }
+  }
+}
