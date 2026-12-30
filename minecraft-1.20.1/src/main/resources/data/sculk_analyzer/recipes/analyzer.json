@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "MP",
+    "KB"
+  ],
+  "key": {
+    "M": {
+      "item": "sculk_analyzer:monitor"
+    },
+    "P": {
+      "item": "sculk_analyzer:pc"
+    },
+    "K": {
+      "item": "sculk_analyzer:keyboard"
+    },
+    "B": {
+      "item": "sculk_analyzer:mouse"
+    }
+  },
+  "result": {
+    "item": "sculk_analyzer:analyzer"
+  }
+}

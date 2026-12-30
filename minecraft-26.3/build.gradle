@@ -1,0 +1,37 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.17.21'
+}
+version = '2.0.0+26.3'
+group = 'dev.sculk'
+repositories { mavenCentral() }
+dependencies {
+    minecraft 'com.mojang:minecraft:26.3'
+    implementation 'net.fabricmc:fabric-loader:0.20.1'
+    implementation 'net.fabricmc.fabric-api:fabric-api:0.170.0+26.3'
+}
+java { sourceCompatibility = JavaVersion.VERSION_25; targetCompatibility = JavaVersion.VERSION_25 }
+tasks.withType(JavaCompile).configureEach { options.release = 25; options.encoding = 'UTF-8'; options.compilerArgs += ['-Xmaxerrs','500'] }
+
+if (project.hasProperty('portTest')) {
+    layout.buildDirectory.set(file('build-porttest'))
+    sourceSets.main.java.srcDir 'src/porttest/java'
+    processResources {
+        filesMatching('fabric.mod.json') {
+            filter { line -> line.contains('"main": [') ? line.replace('"main": [','"fabric-gametest": ["dev.sculk.analyzer.PortGameTest"], "main": [') : line }
+        }
+    }
+    loom {
+        runs {
+            gameTest {
+                server()
+                name 'Sculk Analyzer 26.3 Game Test'
+                vmArg '-Dfabric-api.gametest'
+                vmArg '-Xms128m'
+                vmArg '-Xmx1024m'
+                vmArg '-XX:ActiveProcessorCount=4'
+                runDir 'build-porttest/world-test'
+            }
+        }
+    }
+}
+
