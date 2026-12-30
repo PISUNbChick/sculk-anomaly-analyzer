@@ -1,0 +1,25 @@
+// Enabled explicitly with -PgameTest. Keep the test entrypoint out of the release JAR.
+layout.buildDirectory.set(file('build-gametest'))
+sourceSets.main.java.srcDir 'src/gametest/java'
+dependencies {
+    modImplementation fabricApi.module('fabric-gametest-api-v1', '0.92.1+1.20.1')
+}
+processResources {
+    filesMatching('fabric.mod.json') {
+        filter { line -> line.contains('"main": [') ?
+                line.replace('"main": [', '"fabric-gametest": ["dev.sculk.analyzer.AnalyzerGameTest", "dev.sculk.analyzer.SeismographGameTest", "dev.sculk.analyzer.EquipmentGameTest","dev.sculk.analyzer.ResearchGameTest"], "main": [') : line }
+    }
+}
+loom {
+    runs {
+        gameTest {
+            server()
+            name 'Analyzer Game Test'
+            vmArg '-Dfabric-api.gametest'
+            vmArg '-Xms128m'
+            vmArg '-Xmx1024m'
+            vmArg '-XX:ActiveProcessorCount=4'
+            runDir 'build-gametest/world-test'
+        }
+    }
+}

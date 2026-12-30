@@ -1,0 +1,2337 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "Containment Chamber • Empty",
+  "parent": "",
+  "java_block_version": "1.9.0",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "multi_file_ruleset": "",
+  "variable_placeholder_buttons": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "Поддон камеры1",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade": true,
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        2.63687,
+        0.0,
+        2.63687
+      ],
+      "to": [
+        13.36313,
+        1.78771,
+        11.57542
+      ],
+      "autouv": 1,
+      "color": 6,
+      "origin": [
+        7.10615,
+        0.0,
+        6.21229
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "fe5d4cde-2dfe-20ae-5104-853bddc02404"
+    },
+    {
+      "name": "Поддон камеры2",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade": true,
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.53073,
+        1.78771,
+        3.53073
+      ],
+      "to": [
+        12.46927,
+        4.46927,
+        10.68156
+      ],
+      "autouv": 1,
+      "color": 6,
+      "origin": [
+        7.10615,
+        1.78771,
+        6.21229
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 6
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 7
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "5c5558c1-b620-8be8-b33f-b6c71da05a6b"
+    },
+    {
+      "name": "cube",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade": true,
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        4.42458,
+        4.46927,
+        3.53073
+      ],
+      "to": [
+        4.60335,
+        12.51397,
+        10.68156
+      ],
+      "autouv": 1,
+      "color": 5,
+      "origin": [
+        4.42458,
+        4.46927,
+        7.10615
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        }
+      },
+      "type": "cube",
+      "uuid": "b07144ca-069b-3611-08bf-75dfdc38b10f"
+    },
+    {
+      "name": "cube",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade": true,
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        11.57542,
+        4.46927,
+        3.53073
+      ],
+      "to": [
+        11.75419,
+        12.51397,
+        10.68156
+      ],
+      "autouv": 1,
+      "color": 5,
+      "origin": [
+        11.57542,
+        4.46927,
+        7.10615
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        }
+      },
+      "type": "cube",
+      "uuid": "5a45c7d5-285f-a115-13df-e55cb8d0c9f7"
+    },
+    {
+      "name": "cube",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade": true,
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        4.42458,
+        4.46927,
+        10.50279
+      ],
+      "to": [
+        11.57542,
+        12.51397,
+        10.68156
+      ],
+      "autouv": 1,
+      "color": 5,
+      "origin": [
+        8.89385,
+        4.46927,
+        10.50279
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        }
+      },
+      "type": "cube",
+      "uuid": "20e4b555-4d9c-fbaa-7700-f7852f23c06e"
+    },
+    {
+      "name": "cube",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade": true,
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        4.42458,
+        4.46927,
+        3.53073
+      ],
+      "to": [
+        11.57542,
+        12.51397,
+        3.7095
+      ],
+      "autouv": 1,
+      "color": 5,
+      "origin": [
+        8.89385,
+        4.46927,
+        3.53073
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 10
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 11
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 10
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 11
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 11
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 11
+        }
+      },
+      "type": "cube",
+      "uuid": "f49cef9c-9f7a-def2-d44c-f2716edeeceb"
+    },
+    {
+      "name": "cube",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade": true,
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.53073,
+        12.51397,
+        3.17318
+      ],
+      "to": [
+        12.46927,
+        14.30168,
+        11.21788
+      ],
+      "autouv": 1,
+      "color": 5,
+      "origin": [
+        7.10615,
+        12.51397,
+        6.21229
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        }
+      },
+      "type": "cube",
+      "uuid": "cfbadb60-db1b-7922-f7c6-95e6f502e42e"
+    },
+    {
+      "name": "cube",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade": true,
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.97765,
+        14.30168,
+        3.88827
+      ],
+      "to": [
+        12.02235,
+        14.56983,
+        10.32402
+      ],
+      "autouv": 1,
+      "color": 5,
+      "origin": [
+        6.92737,
+        14.30168,
+        6.39106
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        }
+      },
+      "type": "cube",
+      "uuid": "ca0f35d7-acb2-d518-9fcc-e1ca3129e751"
+    },
+    {
+      "name": "cube",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade": true,
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        6.21229,
+        14.48045,
+        5.49721
+      ],
+      "to": [
+        9.60894,
+        15.73184,
+        9.07263
+      ],
+      "autouv": 1,
+      "color": 5,
+      "origin": [
+        3.53073,
+        14.03352,
+        6.39106
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 4
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        }
+      },
+      "type": "cube",
+      "uuid": "915bb1e7-a087-ace8-7cce-f1adc071d58c"
+    },
+    {
+      "name": "Углы поддона",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade": true,
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        5.05028,
+        0.0,
+        0.84916
+      ],
+      "to": [
+        5.76536,
+        1.78771,
+        1.38547
+      ],
+      "autouv": 1,
+      "color": 6,
+      "rotation": [
+        0,
+        -22.5,
+        0
+      ],
+      "origin": [
+        -0.04469,
+        0.0,
+        -3.26257
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        }
+      },
+      "type": "cube",
+      "uuid": "7df4d23b-d27d-050a-51c7-b156f08a8584"
+    },
+    {
+      "name": "Углы поддона",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade": true,
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        2.4581,
+        0.0,
+        2.4581
+      ],
+      "to": [
+        3.17318,
+        1.78771,
+        3.53073
+      ],
+      "autouv": 1,
+      "color": 6,
+      "origin": [
+        7.28492,
+        0.0,
+        -2.54749
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        }
+      },
+      "type": "cube",
+      "uuid": "db6bea1d-b202-3f53-c508-130c4287852f"
+    },
+    {
+      "name": "Углы поддона",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade": true,
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        0.13408,
+        0.0,
+        2.10056
+      ],
+      "to": [
+        0.67039,
+        1.78771,
+        2.81564
+      ],
+      "autouv": 1,
+      "color": 6,
+      "rotation": [
+        0,
+        22.5,
+        0
+      ],
+      "origin": [
+        4.78212,
+        0.0,
+        -2.99441
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        }
+      },
+      "type": "cube",
+      "uuid": "4b6fe81a-9f63-599b-8939-17fe0e224b76"
+    },
+    {
+      "name": "Углы поддона",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade": true,
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        11.12849,
+        0.0,
+        1.29609
+      ],
+      "to": [
+        11.6648,
+        1.78771,
+        2.18994
+      ],
+      "autouv": 1,
+      "color": 6,
+      "rotation": [
+        0,
+        -22.5,
+        0
+      ],
+      "origin": [
+        7.01676,
+        0.0,
+        7.28492
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        }
+      },
+      "type": "cube",
+      "uuid": "a36da92a-fc35-313a-b46d-e065bb93cfb8"
+    },
+    {
+      "name": "Углы поддона",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade": true,
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        13.45251,
+        0.0,
+        0.13408
+      ],
+      "to": [
+        14.1676,
+        1.78771,
+        0.67039
+      ],
+      "autouv": 1,
+      "color": 6,
+      "rotation": [
+        0,
+        22.5,
+        0
+      ],
+      "origin": [
+        19.26257,
+        0.0,
+        4.78212
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        }
+      },
+      "type": "cube",
+      "uuid": "4e1d509f-dc63-a96f-2130-1fa02a012ef0"
+    },
+    {
+      "name": "Углы поддона",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade": true,
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        12.64804,
+        0.0,
+        2.4581
+      ],
+      "to": [
+        13.63128,
+        1.78771,
+        3.53073
+      ],
+      "autouv": 1,
+      "color": 6,
+      "origin": [
+        17.47486,
+        0.0,
+        -2.54749
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        }
+      },
+      "type": "cube",
+      "uuid": "46937aae-b7c6-7e70-1078-a6bc21bc89eb"
+    },
+    {
+      "name": "Углы поддона",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade": true,
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        15.41899,
+        0.0,
+        11.39665
+      ],
+      "to": [
+        15.95531,
+        1.78771,
+        12.2905
+      ],
+      "autouv": 1,
+      "color": 6,
+      "rotation": [
+        0,
+        22.5,
+        0
+      ],
+      "origin": [
+        11.30726,
+        0.0,
+        17.38547
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        }
+      },
+      "type": "cube",
+      "uuid": "1b7d1598-47d7-2cd3-7bfa-df37c9655d0b"
+    },
+    {
+      "name": "Углы поддона",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade": true,
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        12.64804,
+        0.0,
+        10.86034
+      ],
+      "to": [
+        13.63128,
+        1.78771,
+        11.93296
+      ],
+      "autouv": 1,
+      "color": 6,
+      "origin": [
+        17.47486,
+        0.0,
+        5.85475
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        }
+      },
+      "type": "cube",
+      "uuid": "a71331be-53b5-ae92-a5da-108fdff0a70e"
+    },
+    {
+      "name": "Углы поддона",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade": true,
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        14.1676,
+        0.0,
+        9.51955
+      ],
+      "to": [
+        14.88268,
+        1.78771,
+        10.05587
+      ],
+      "autouv": 1,
+      "color": 6,
+      "rotation": [
+        0,
+        -22.5,
+        0
+      ],
+      "origin": [
+        9.07263,
+        0.0,
+        5.40782
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        }
+      },
+      "type": "cube",
+      "uuid": "8f788426-c78f-d0de-d374-e60e7393d3cc"
+    },
+    {
+      "name": "Углы поддона",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade": true,
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        2.4581,
+        0.0,
+        10.77095
+      ],
+      "to": [
+        3.17318,
+        1.78771,
+        11.84358
+      ],
+      "autouv": 1,
+      "color": 6,
+      "origin": [
+        7.28492,
+        0.0,
+        5.76536
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        }
+      },
+      "type": "cube",
+      "uuid": "fc8b6490-8a09-68f9-4c63-0b56acee2a98"
+    },
+    {
+      "name": "Углы поддона",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade": true,
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        1.74302,
+        0.0,
+        13.5419
+      ],
+      "to": [
+        2.4581,
+        1.78771,
+        14.07821
+      ],
+      "autouv": 1,
+      "color": 6,
+      "rotation": [
+        0,
+        22.5,
+        0
+      ],
+      "origin": [
+        -3.35196,
+        0.0,
+        9.43017
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        }
+      },
+      "type": "cube",
+      "uuid": "279f4161-10d1-2336-8e66-acdf46a7cf29"
+    },
+    {
+      "name": "Углы поддона",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade": true,
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        4.3352,
+        0.0,
+        12.37989
+      ],
+      "to": [
+        4.87151,
+        1.78771,
+        13.09497
+      ],
+      "autouv": 1,
+      "color": 6,
+      "rotation": [
+        0,
+        -22.5,
+        0
+      ],
+      "origin": [
+        8.98324,
+        0.0,
+        7.28492
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        }
+      },
+      "type": "cube",
+      "uuid": "47425458-82f2-69af-665f-a5b179e5fbc6"
+    },
+    {
+      "name": "cube",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade": true,
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        6.48045,
+        15.73184,
+        5.76536
+      ],
+      "to": [
+        9.34078,
+        16.0,
+        8.80447
+      ],
+      "autouv": 1,
+      "color": 5,
+      "origin": [
+        3.53073,
+        15.28492,
+        6.39106
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        }
+      },
+      "type": "cube",
+      "uuid": "0eb6fb93-182c-6002-38e2-63dc3464e997"
+    }
+  ],
+  "groups": [
+    {
+      "name": "Поддон камеры",
+      "uuid": "4c8b84d7-f5b8-7ddf-3fe2-5386db2aa225",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": true,
+      "primary_selected": false
+    },
+    {
+      "name": "Камера, N - стекло",
+      "uuid": "ee81a762-711e-287c-f0c1-555bd28b5c02",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": true,
+      "primary_selected": false
+    },
+    {
+      "name": "углы поддона",
+      "uuid": "a10bb0e4-bb18-907d-9040-8902d104ac92",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": true,
+      "primary_selected": false
+    },
+    {
+      "name": "крышка камеры",
+      "uuid": "9ced41ab-f2c6-aae2-3964-469117d716d0",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        3,
+        15.7,
+        6.2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": true,
+      "primary_selected": false
+    }
+  ],
+  "outliner": [
+    {
+      "uuid": "4c8b84d7-f5b8-7ddf-3fe2-5386db2aa225",
+      "isOpen": true,
+      "children": [
+        "fe5d4cde-2dfe-20ae-5104-853bddc02404",
+        "5c5558c1-b620-8be8-b33f-b6c71da05a6b"
+      ]
+    },
+    {
+      "uuid": "ee81a762-711e-287c-f0c1-555bd28b5c02",
+      "isOpen": true,
+      "children": [
+        "b07144ca-069b-3611-08bf-75dfdc38b10f",
+        "5a45c7d5-285f-a115-13df-e55cb8d0c9f7",
+        "20e4b555-4d9c-fbaa-7700-f7852f23c06e",
+        "f49cef9c-9f7a-def2-d44c-f2716edeeceb"
+      ]
+    },
+    {
+      "uuid": "9ced41ab-f2c6-aae2-3964-469117d716d0",
+      "isOpen": true,
+      "children": [
+        "cfbadb60-db1b-7922-f7c6-95e6f502e42e",
+        "ca0f35d7-acb2-d518-9fcc-e1ca3129e751",
+        "915bb1e7-a087-ace8-7cce-f1adc071d58c",
+        "0eb6fb93-182c-6002-38e2-63dc3464e997"
+      ]
+    },
+    {
+      "uuid": "a10bb0e4-bb18-907d-9040-8902d104ac92",
+      "isOpen": true,
+      "children": [
+        "46937aae-b7c6-7e70-1078-a6bc21bc89eb",
+        "4e1d509f-dc63-a96f-2130-1fa02a012ef0",
+        "a36da92a-fc35-313a-b46d-e065bb93cfb8",
+        "7df4d23b-d27d-050a-51c7-b156f08a8584",
+        "4b6fe81a-9f63-599b-8939-17fe0e224b76",
+        "db6bea1d-b202-3f53-c508-130c4287852f",
+        "47425458-82f2-69af-665f-a5b179e5fbc6",
+        "279f4161-10d1-2336-8e66-acdf46a7cf29",
+        "fc8b6490-8a09-68f9-4c63-0b56acee2a98",
+        "8f788426-c78f-d0de-d374-e60e7393d3cc",
+        "a71331be-53b5-ae92-a5da-108fdff0a70e",
+        "1b7d1598-47d7-2cd3-7bfa-df37c9655d0b"
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "name": "base.png",
+      "folder": "block/containment_chamber",
+      "namespace": "sculk_analyzer",
+      "id": "0",
+      "width": 32,
+      "height": 32,
+      "uv_width": 16,
+      "uv_height": 16,
+      "uuid": "c6413629-b743-48f5-a884-1e36fb3e4dc7",
+      "mode": "bitmap",
+      "saved": false,
+      "visible": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACO0lEQVR4nM2XO04DUQxFs5t0CPo0UFAgJD4KQQHERxQU7ID9ULEmWrYxyCMOOrnzJgUphsKazNjP32v7Zfb08tpNQYuj455m/8aBs6t1t3547k4vVz3Ve9Hq7rFb3tx3F9e3Pf/kfNl/r3f4yBTVtzpf/HqvM9ZV54sGDhQTpSgqQYwXYQgeRvieAXAOnXbw14H53kE3JU3vACUgPaTKNafu4KQIOfik2gSftFOW+j7AAPXCEWpOvY0H6o0Tpdw848J8B9bsghKY7+33hOc2hLKM0pSR8x295cAGCLMNEeSw27DVHdmC9c0lQ856iwYOIOgWqydlcCay3pkBzpJ642Y0A47USqiZFYwZ5rltTpCdJghRUoIcPnz/2ImcFZds4ADpIgIiLyVvX59/ojrLZCRAgmuCMEdxve+aAbe3y9J0AAH3c6I6HfRyymFmPADK0RJ4uNig62Z+TkcvMxvMwbW1DS3gqDwVswWzK1qDKkf8qAMYcRa8z1NhDhuXjCegMw5G23DbkLEhhokdzPLlmczw1hL4lmNjVspw8qZz++YNyngo3QMHEMzZDphaK9XAy5sPvMQEmWoOohJgaZQCImH5OKX+Dd99jrHUi4Oj9wE7gFIjuNVSZMqYyD1hB5r3gdaNpgXGHNlkygsLXgs7BDVwgGGS13IboU2Ln7ck+HlnaM2AjS6Y/FI6uQOJAf+ZoI+N9LwVU44sl+vt5TXahq2x6l721gML4MHzwYvLwXgYbXTB4ufHVDS5A9+9Td+IUcyzzAAAAABJRU5ErkJggg=="
+    },
+    {
+      "name": "pedestal.png",
+      "folder": "block/containment_chamber",
+      "namespace": "sculk_analyzer",
+      "id": "1",
+      "width": 32,
+      "height": 32,
+      "uv_width": 16,
+      "uv_height": 16,
+      "uuid": "537263f4-c8be-498a-a576-a517f03b3229",
+      "mode": "bitmap",
+      "saved": false,
+      "visible": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACT0lEQVR4nM2XS04DQQxEcydOwIKjcACCkBASCkR8RECwg+OCPMqLnmrck2VYWB2Ne7rL5bI9Wf18735PYeury8lW/wbA1+d2suen28leX+4O6+7t/mD4HzbX0/rxvpneq331e/t4c9iD4S/jvRZAXZAH1DN8AGBPrfYXAMCxx0Gxr4DMAIDQF4OY3xxSF5UZcK0ASmbquc8u3wxAOc7OLybjZS7m4AIDUF8AYK/JYr3r8xcBQLfpy0ugHFBOh/dYRz5/BsCHE10Z1JJbmEldWC/WBClEFzDYasAi4wVHmyI1UwmmqwLeLxsCsJAoGYQHnQkCxniG3+WL4Ws10EVhBmAh/Tz3JQgYg6mjANxofGhdguJhplaAdX3EomQfvhYAFBu1u5cjy9z7Ob7sjC7hIQCjJSI3E2sBVgyQZ06nV3wzACDlghSNc9rNBs8PM2OA9ZuUDAGYQjY7HUToZ6n8EQME2DJgheccAIwBOWp3vJHfpdwyAADo6lqvL3CTsm+pWTmAthVbbIBJEBkhwLteYJAZUAuAS7MH2PC5Y3bDy4x0oh2WodXuyTaaim5MrvOcB/mt0VZBjtQ0p8f934dnCY7adpuCzBnj1ADcmpPy9FFJmFlqpyEXJIUG4Si9j0vsSwasiVYDSyPXFUC6siFllaRIYbmAtingk6krH5eZWXGTMXBWp8bnLwIY5TV7O6wRcc6RtEUAlF3Wa0bvL2NKzn0g1W/gTvEMgCk9pgV/43U6sRA9zhc7oQE46qWu5j8zXQfNPzvtNFzvf5zKTg7gD+IKB6OAnWU0AAAAAElFTkSuQmCC"
+    },
+    {
+      "name": "wall.png",
+      "folder": "block/containment_chamber",
+      "namespace": "sculk_analyzer",
+      "id": "2",
+      "width": 32,
+      "height": 32,
+      "uv_width": 16,
+      "uv_height": 16,
+      "uuid": "45e48bd3-212d-487e-bc44-79a270a65f1f",
+      "mode": "bitmap",
+      "saved": false,
+      "visible": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACH0lEQVR4nMWXzUoDQRCE8xqevIYc1GMMiLCICiKGQBD8wWPueTkPPtxKLX6hrIzMRlf20Oxuz6S7uvpnJpOH102LHJ+dd+K6IcXtz+ZNJ5PRAaAcS8YHAD0Xd+ud8mb91n1LmuVTe3n/uHu/Wr10knq9+5O97HH7Wturgfn1crdhutm2z+8f35wsblfdU+Awrm93IAEczvUuW7LpAe4B0MYE4IbdGQ4AKPACSORywF49E0CRAW1MACeLZhBJAAJfZUDohwIg2w5AtqsAyDmUQqe+qQlRT959nd/qm1RVAWhjCQAGEBkl39SGALJPoLIwtX4wA0RyND3tBDaIHr2D05rvh5EEIJC9AOiHGIRuIkLvqXAAzpyAVNvQBwUAiCqHDk9Ykmgd8XkBE78C4BMx54DeWadesh4AJIb+DEBGMt9elA40R7N01UFUmgNeSN5S7sR1mSYBgxEHoH295kCfavecy5F3Aaz1asNMARE5AI8Wfc797BpAOwAFVmUAo36qeWUzdH7qljwhD2YAZ7SYR+RHrq9TExIHm13QaxLizCs8O8FTAkC/L9CGmYJiEZbakBYjOj/vcYDjpJ45AcAqA3kfkIP/Oo6L94EEoMj0Y6o6jR6i78VAqQuky37PU9JHbp6GnprqJMwa8DteTjwvurwz5EimIKtzwFMAcr+UeO/7uFWh+QGUILxliwyM/sdkdACzLyokKF03pJTsjw7gE8qDGdwjVys+AAAAAElFTkSuQmCC"
+    },
+    {
+      "name": "cap.png",
+      "folder": "block/containment_chamber",
+      "namespace": "sculk_analyzer",
+      "id": "3",
+      "width": 32,
+      "height": 32,
+      "uv_width": 16,
+      "uv_height": 16,
+      "uuid": "c07359ff-4aa9-4686-809a-3d565cd40328",
+      "mode": "bitmap",
+      "saved": false,
+      "visible": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACKUlEQVR4nM2WT0pDQQyHew/vIBTcuRChCKVQxH9VENGlN/FIPY1bj/FKHn7la14G325chGlnXia/JL8ks3h6/xx6yPJyNcri3wBY378eZbXdjXJz+zJsnz9Ozq7Wd6PwTezFNyHxn7PQDdk8vo3fsKJ3BHB2fjH0lP4AnILdfj98/Xw3Jc6djpyu683D7DsmHED5LyGf5D0MG8ScO0K/BBACmcIQXvE/Vs69B/FidWQcIQgcd5YRQBH2ohAGAzHGYx9QsXKGTqwYMmAqgt8TAEZpzyizUM7hjpV9APjMJQl49koAVspC3nMfAABAIyqOhld6QRmBzGyMZNYTfp/hcVUV+Rv0ywiYcDZIiH2WO1uLeIAJhwxoAsAeU14mpcGFcQjltmuiGiAVBhfKCNhgZjbKLjOM2EBOl6OR50uZApePlZ13A4N0Lkt7HytnOYUlCQkl3sLyHHZXgjtjnpaxuof43mYV2FM8MjfyN2a5Kwhd9nMVNQHkPpA7pPdt1A54363bxJ0AwDsYX80At9WqZGlKWZ+7HcGyChhGzmuLgJ4XJq95UVUBQMppyEf21tXhfHowYTzPhOyAz8oytHcey86tm1TFA87Rd4larzmMqovdyTDiKFXzwbpVCpt9oNXTnXMuza/jqooY5QAHVAlgznOqGjRuNnPuCJBlFcx9E+aQOrdz7jiJQPdneXcAuQyr8qtYTLPxG9IVADc8gPxeOKZg+fujl3QHcADQEb1Ijx957wAAAABJRU5ErkJggg=="
+    },
+    {
+      "name": "terminal.png",
+      "folder": "block/containment_chamber",
+      "namespace": "sculk_analyzer",
+      "id": "4",
+      "width": 32,
+      "height": 32,
+      "uv_width": 16,
+      "uv_height": 16,
+      "uuid": "b793f146-98d2-49ac-a2c7-d8ad7ac93b8c",
+      "mode": "bitmap",
+      "saved": false,
+      "visible": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB4klEQVR4nM2XTUoDQRCFcw232bjQRRBU/CEGQjAIghsvJbgI5HheIKeIvMFveFRXDxGcHhdFJlPVVa+qq6vfzJ7f3o9TyPxi0cns3wC4Xq6Pt6vN8X697Z/1q/8uVw+r7r2E58fNS/8OYX30w5oCgAyjIxlr0dP2tQe3uFv2jgCLXqL3sokgAIAurcDn7qMDIUMWA0SCIwXkF73bSyc/EgV0vWJIXwCQoQfQYg/ggagUWZGlZ+pJUBnWVCtAeT0Dyk3pyN4roQDSSwCOj6wXpC8AUGbPwLP2LfBMAQ7I2LT48L6QFABAfXZ+OapQhQIAiFsAqB5DVaEFAG1JugVSuvHNbv8nclIFOCYRwP7wNSi/BUADpz0gEJMB4IiMvQVsdQqgRQ8wRdMmbFGB6ijO5sBYpyCdhMz9sedAdRS3moTVLeCyaFGB9DZkRI4NgCv9pDkwVgXSQeSMxVmR3/eAdJ1Ttsj/2G/nBbyv8oHIap3nRXZcCxTXccJcX72OIyGFVuEE1uMBqAjraGjX8wx9S4+hGKuTUAfhXDDaOPAsAeeXVVaclVgS0ccATj6HaLp/OwxeRm7svN5Zc/wuYB2BvZ982/ApqQ4iHLOv/iXkveCMGBtoORXJmrKYA/Ofh6lkcgDfq6f+QfXk/mMAAAAASUVORK5CYII="
+    },
+    {
+      "name": "edge.png",
+      "folder": "block/containment_chamber",
+      "namespace": "sculk_analyzer",
+      "id": "5",
+      "width": 32,
+      "height": 32,
+      "uv_width": 16,
+      "uv_height": 16,
+      "uuid": "2b960ec3-324a-4a0a-b337-eea79ff0cf63",
+      "mode": "bitmap",
+      "saved": false,
+      "visible": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACRElEQVR4nM2WwW6TMRCE+7a5lCOqFIJCUQoCcYEXDtqoH/oy/zjllh4sJ/bv9ezs7qwffv35fb7H2H14vIyHdwPg+HI6P3//dj58fb783n85Xsb8Zs3r3j/9/PFv7+nz4Wp/zo5dzvNdBcDmx0/7y++ZuWTmuQijCaKtDRjsAoL9DYA8nMbH2Mwz8Hhm1gHegOX6gKkAGl0YZ7YnfAPtzOlt29sAwLtG+Rw2A1zMvsGYHYMAAAxuAPCBY2YjzgeDSE8NJPMCBioADs5FBjMfz6GW/abU7JB8BoRTrFUAmeFUgwGQVIA13avyzdAuq8B54HlVy/4PU64KA8hwvKkDK7rZ4yIzAABrCOBTzN5MQoxiaOZMPqtfnm/O+PcGgDcHcavlDIkpBgShcELaNt/XHLB0Ou7W91ZmVjvWMympLpyrDJDVeQn0Z8wTnD00g7BzE0DraI5r0v4/3bIJFqCrFNNcmujkBTbuJmWA1glkm1BVACu1sxFnvCvDfaF1wGRuyYAPOsvNAp61snTrJimdU0sGUtsRFgPCc0qNnMgqcdjMwthaNiMMrbQ7m1R6m8pH/zD1ZmqphKY/cyINNsFxPhikbVQGWtaT3SuK/Ua0iJlFA7SdDQCrnrvX6oWz2neoUkNcijcfJK3N5rvAdDpxWylnCdZeYC/yfeiqwAOGXzm+OFU0Hy03GXDmc7G13y8ivPMbkjD4vJ92NQTpMXFLdcuSMgiYy5i3BL+pA03d/Cpub0AGoN1JM2euynD3+uNe4+4A/gJhSvJnKIEv5AAAAABJRU5ErkJggg=="
+    },
+    {
+      "name": "control.png",
+      "folder": "block/containment_chamber",
+      "namespace": "sculk_analyzer",
+      "id": "6",
+      "width": 32,
+      "height": 32,
+      "uv_width": 16,
+      "uv_height": 16,
+      "uuid": "96c0499b-45d9-4300-be00-f5854f379230",
+      "mode": "bitmap",
+      "saved": false,
+      "visible": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACHklEQVR4nM2XvUoDURCF8xy2WgviEyiIjZWgjbWlRSKCCBIN/uA/NtrZ+Q4+hfhGkbP4hZPZ2dXsLsRi2GTv3HvPnDtz7mzv9eV2PA8b9PcL6/0bAJcXx+Prq5PiiZ0ND8e3N6cT450/Zfd3w4kP7/F/ehwV6+q/nrLR+VEZgBaRswYdBBPZAJD4aY77ZHM8AOaWAIBcQEAKep/oY3EzAPkaHozmAyY9gtW1jcKcNkcOQKJ2RnwcHz0BKWP9XwHIgUXWt7ZbGVELaC0AkiNGpkUWl1cameY6O85GCYCi5Vw9EdsCYEMqBRApAE80PZWYAFjqH8xkzkBMVFkJQJZwzsDCzt5MBgDXiFoAZHAUmbYMcLRRzFIdEO2OWL/bMhB1AI1IGfCSAUQXOaD1kHXYSHMAJ1Ssawb83qg8AqoB5G3LMGY/eZYKkQbRAGjrQgeImvNPkzAi7VKICIjoUwZIDpwzKd79+pgyvft82JyyCICovV9IGfDo2dyroCkAMp9bslaIPEu5krsA4Fc261a2ZFCW5UATAK6q3rRUAnD64xE0vY69smo7oqyHcwDP729/sqwfiGtXlmEsxbYAfFPOv7IrpmWCLjm2PQIvb18/1QF3cAbamLNa2xNybyMU/lESz9BV07tgouVWde33ykqFKEsWdDtu6GfqX1De1DJe9aFTAhAnZ18z2ij7ZtAYvWTGmDNAqU8ADH5+zMvmDuAbckEm231C3O0AAAAASUVORK5CYII="
+    },
+    {
+      "name": "emitter.png",
+      "folder": "block/containment_chamber",
+      "namespace": "sculk_analyzer",
+      "id": "7",
+      "width": 32,
+      "height": 32,
+      "uv_width": 16,
+      "uv_height": 16,
+      "uuid": "748ccbcb-9980-4f27-ba5b-40595c1cf206",
+      "mode": "bitmap",
+      "saved": false,
+      "visible": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACdElEQVR4nM2XTUoDQRCFc5GcIAZFECEkDAlBCbgRXLp25R105bUEvYF7t15j5DXzNS+Vnp8EYlwUmenpqnr96qcro9X9Q30KGZ+dJxn9GwBX69skl8t1fVGt6slskddY51cynVf19Om5vr7Z5D08Sxd92ZLom0Tret8BoMXl5/teIgD76kiKAHSiIcovP99ZBMDfJUNsiJlOBqBztrnLIYmO2gAg0pG+h6+TAd9ATGUgGva8EAAZE3tyoviW9pM32NfhdgBI2RFqU8mxQMEOAEg2T9QtpubV1gGLAGTQAUTn+i6ZvL5lEQB/lwAk2nD7+t4ZAleGjUQxjmaLXIbQm8qv+U443I7b17cdAB6jSJ2fnLomB0jUuA8AnkeDkxAFGXGjyem8yiAEAMc5MefVFhOeD50AKEM2S9GdwwbdLnXDJgnpnDDj4SJBHUSxD1AFHrPUOo12HEgevz4SAP2m54aZGI6DAeTe3VDpDrJTAyAhYR0AwHsByNhfSmsSevkRS7/xuhjQqckHdGNj6q0CL8FkrAkBvUDrbQBoQMSdEOjdAXQ2Imcg3esNgNhuIwCS1isCBiKAQWXoRgABxV19gMsJPZjrTcJSI8rTjXVBd5juggaoTz7uPJ5+0DzgADwUEpxzG5JwnjM4h41BndCvY0fNfBeNw4C3Zg9XjL3bF/jeiShONwDpu45hJ17HPvIVQ6BTOUWlmcCTjLvAJySfguMs4DlWLEO/jj2xSrMe5cg84GNX1wg3+Dr2uOPgkKHUb0efiIoDiQM49lheZMBDcOw/Jq19gKHDk4kw0Oc9LJQhM6LHm8TDLpXEegYwbh5OJScH8AvWYH3yUBAEUQAAAABJRU5ErkJggg=="
+    },
+    {
+      "name": "sculk.png",
+      "folder": "block/containment_chamber",
+      "namespace": "sculk_analyzer",
+      "id": "8",
+      "width": 32,
+      "height": 32,
+      "uv_width": 16,
+      "uv_height": 16,
+      "uuid": "2b3a7438-a3f3-4649-8260-daf56089e417",
+      "mode": "bitmap",
+      "saved": false,
+      "visible": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACeElEQVR4nM2WUUpDMRBFuwERRJBCPwuiFKUoBX8El+USStfnKlxEZZ6c9rx5k7Tih34MLS/J5GbunZvM3j8/9hHL7W6/fH37WcSaKs5YO5svvuNfAbh+WO8v71ZDXNzeDxHfbtbP+8XmZfi9Wj0O3+N/CwBrqvXkOAAAUQzMnzbDYCxqJY/xAMg81sQGEfE/R8xh45z/ACAGANE7HZtwsmrDmMN4/PI9gLPHBAATY7En5KhODF2xQeTJAKiYD3kEUHBHmDe0AkC+O3mAiN+WHgAQcdSAJntzJrMQAJEQ7j3PFGTNWLhUrwRgvigdVQAAoEhGyUmcAUAD1BGTLrB4aEVO5xasTpeVThtbrC1djdrQCqdssRDec3tCB6c0FYjStJ4NwMKy4HISKmQQdAQCtWi7ACruzFtuU2/utSNr3+5Gh7FOSg1UAODSfFp08N0CAEDmAXoCwEkAwAbucfey27AFwA5onynvgipxLO7ZMh1D91gz2aBMRwnAXPkm6916aML2600BwxggJgAwi4w2EvduRtoTjdAJFV0AGGugkZyJJPdJqA4lr05aGRfjEWilCcBtA6+ZX5fcJcaEsrBtdCcBuGwuMVzn8ueSY9/OCTWx7gggPUjy9VttUDmbb0UDsDva0CZO6NeKr1+LyxdLBuBnmmlyN9g9Syt2FQDQM6JWeat2zBSWAKziLJ7KXFwN3xE9YTetOFtvNpwKQHa+WJ+VX7Vh0wl9+1XIeQ35AeqqnVMBqCgBYC5Wfm7FnNRPtapjTF/Xiivvdv9z8lMAoCmqAT05d3kbYq9GbF+vrNUA/IJyuCKuzAHAjD/zRZM7z/lNlDn/GsAX/CGzSbhdLbkAAAAASUVORK5CYII="
+    },
+    {
+      "name": "sculk_light.png",
+      "folder": "block/containment_chamber",
+      "namespace": "sculk_analyzer",
+      "id": "9",
+      "width": 32,
+      "height": 32,
+      "uv_width": 16,
+      "uv_height": 16,
+      "uuid": "0bc88137-98b7-4e19-a324-46d2c2efb9fc",
+      "mode": "bitmap",
+      "saved": false,
+      "visible": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAChElEQVR4nM2WTWpVQRCF3yArCIIIISA4cSWOHIoQFX9IEMSRM5cgWV9W4SJeqODXfPfc6o7iIBkUL7ndXX3qnPrpw8/fN8eyF7+ujy+///gnqzOd/c3Zk1ev7+zwqACcfbw6Pr34tLFn77/c/dZa2ZO3H8b/MwC1Xvs4Uz6eX34b/mttAAARG7ngPuf+rXO+zAHUxWUOxv4HADtZRVdr55+/DhYAkVGXEXV9Lzt9827cswMAPbmhA0BEprTMQXjdlgEe7DwjsDNyxXrWb0VV6/VbVt/SJ35rvdgrHyMHUl9fagNAUtzRbp8AJL/IgxYA2tahZAEA1tEOXSUpGev43wAgB7JMyjHoWatvyZjzwVVkzdnT5dQmCU29IwNAJqejw2DPVVGRzxJ7V4ZIgAMO4yj1NbWW0P5WlTUApHZuHnbo765xzrmzIpNZJZhdDqRGpg5trW99c1KtAGTH3JShcyABzBpJOUjJZgAsg6uhZcAbiH41F8yO+7yTEuZggdmwA+BkM+XZWGzZA/jf7FhKM9pKUJflNLtv7LoDcoa2nOu04WknTOddH8jS6uaGB1EyhpErSwBmxRnv0cq6O6nBdI3Ls2UKAId1kR8gqbtpd+SzzpmzZZMDJJ03dCXYdcWsAM8IwNEt2wcJ0XEQAPniQf+sDphxvnhcmzkPtQGAzAVhAkCKWkf3pNcPDvcRz5bpk8xZ3c1054TZQA6X4Sqxd2WY45jh0+nLmmUxuO5sBkKDm7ZiyqtjIPOApEUSGFoBmE5DHLm8/A7g0nTqamFfMpQ50TJgTQ3CtZ+5YQCcd9/vfCzfA350uLNZ9xUDfiElAHzsxvHJnz/KZtp5z/9Y5/PBAdwCQl3dDFIPSoIAAAAASUVORK5CYII="
+    },
+    {
+      "name": "glass.png",
+      "folder": "block/containment_chamber",
+      "namespace": "sculk_analyzer",
+      "id": "10",
+      "width": 32,
+      "height": 32,
+      "uv_width": 16,
+      "uv_height": 16,
+      "uuid": "87fe033a-1a07-4384-aba5-1f072dcfac67",
+      "mode": "bitmap",
+      "saved": false,
+      "visible": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAnklEQVR4nGMwrpn4fyAxw6BxAAOdAd0dsO7hvf8gjNMBzWfO/qeX5SC76OYAdMvp6gBsltPNAbgsp4sD8FlONwfgk6drIhx1wKAIgZCpiwamHMDliNFESHQIoMcdtQBJUUALR4ymAbJCoHDr7v8D5gCQ5QPmAGpbTpIDaGE50Q6gleVEOYCWlhPtAFpZjtMBDHQGg88BxgPdOR0oBwAAmiMJcuM2tvoAAAAASUVORK5CYII="
+    },
+    {
+      "name": "glass_edge.png",
+      "folder": "block/containment_chamber",
+      "namespace": "sculk_analyzer",
+      "id": "11",
+      "width": 32,
+      "height": 32,
+      "uv_width": 16,
+      "uv_height": 16,
+      "uuid": "3e9b8f8a-7ae5-4abb-a1ac-d2f84ffcafaa",
+      "mode": "bitmap",
+      "saved": false,
+      "visible": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAANElEQVR4nO3XoREAAAgDMabrhng2hTEwEfV/ca307OdKAAECBAgQIECAAAECBAgQIJDne37SIuiIp4XA9wAAAABJRU5ErkJggg=="
+    }
+  ]
+}
