@@ -1,4 +1,4 @@
-Редактируемые .bbmodel из действующих моделей мода 2.0.0, обе версии совпадают.
-Файлы с _active — включённые состояния датчика и подавителя.
-Лицевая сторона на север (-Z), 16 единиц = 1 блок. Текстуры встроены.
-Сохраняйте IDs и размеры коллизий. Названия элементов даны по их назначению.
+Editable .bbmodel files from the current mod 2.0.0 models. Both Minecraft versions use identical assets.
+Files ending in _active represent the active states of the remote sensor and vibration suppressor.
+The front faces north (-Z), and 16 units equal one Minecraft block. Textures are embedded.
+Preserve IDs and collision bounds. Element names describe their purpose.

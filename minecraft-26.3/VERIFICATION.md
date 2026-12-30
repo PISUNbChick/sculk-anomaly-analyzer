@@ -1,33 +1,33 @@
-# Проверка Sculk Anomaly Analyzer 2.0.0
+# Sculk Anomaly Analyzer 2.0.0 - Verification
 
-30 декабря 2026 г. • Fabric • отдельные тестовые миры
+December 30, 2026 | Fabric | Separate test worlds
 
-| Minecraft | JDK | Gradle / Loom | Серверные GameTest | Чистая сборка | Проверка JAR |
+| Minecraft | JDK | Gradle / Loom | Server GameTests | Clean build | JAR validation |
 | --- | --- | --- | --- | --- | --- |
-| 1.20.1 | OpenJDK 17.0.2 | 8.8 / 1.7.4 | 12 из 12 | успешно | успешно |
-| 26.3 | OpenJDK 25.0.2 | 9.6.0 / 1.17.21 | 12 из 12 | успешно | успешно |
+| 1.20.1 | OpenJDK 17.0.2 | 8.8 / 1.7.4 | 12 of 12 | Passed | Passed |
+| 26.3 | OpenJDK 25.0.2 | 9.6.0 / 1.17.21 | 12 of 12 | Passed | Passed |
 
-## Что проверено
+## What was tested
 
-- Сохранены исходные сценарии сканера, радара, заметок, станции из четырёх компонентов, камеры, стола и сейсмографа. Наборы для двух версий различаются. Список тестов есть в src/gametest или src/porttest.
-- Микроскоп принимает по одному образцу всех шести типов, отклоняет камень, проверены возврат образца, сериализация, отсутствие дубликатов, защита автоматических записей и сохранение редактирования ручных заметок.
-- Датчик получает реальное событие шага после снятия подавления, присутствует в отчёте станции и исчезает после удаления. Проверено отсутствие записи сигнала под подавлением.
-- Временные часы обычного мира установлены на тики 239999 и 240000. Проверена очередь с заранее известным источником. На дне 9 после 200 вызовов обработчика роста жил нет. На дне 10 ровно на сотом вызове появляется одна жила. Часы восстанавливаются в finally. Проверено значение 1,0816× на дне 12 и ограничение 8× для отдалённых дат.
-- Проверены выключение роста, создание и чтение файла настроек, ограничение частоты и бюджета, блокировка подавителем, сохранение глубинного сланца, сундука и деревянной постройки. Удалённый чанк остался незагруженным.
-- Протестированы реальные сетки крафта камеры с осколком аметиста, микроскопа, датчика, станции мониторинга и подавителя. Во всех 14 рецептах и 14 соответствующих открытиях отсутствует ингредиент minecraft:sculk_catalyst.
-- Скрипт verify_release.py проверяет соответствие ресурсов JAR исходникам, метаданные, версию байткода, наличие LICENSE, отсутствие тестовых классов, одинаковые ключи RU/EN, модели и целостность PNG новых приборов. В комплекте документации есть выдержки из журналов и SHA-256 файлов.
+- Existing scanner, radar, notes, four-component workstation, containment chamber, laboratory table, and seismograph scenarios were retained. Test suites differ between Minecraft versions; see src/gametest or src/porttest.
+- The microscope accepts a single specimen of each of the six types and rejects stone. Specimen retrieval, serialization, duplicate prevention, protection of automatic entries, and editing of personal notes were checked.
+- The remote sensor receives an actual step event after suppression is removed, appears in the station report, and disappears after removal. No reading is recorded while suppression is active.
+- Overworld time was set to ticks 239999 and 240000. A queue with a known source was tested. On day 9, no vein appears after 200 calls to the growth handler. On day 10, exactly one vein appears on the 100th call. Time is restored in a finally block. The day 12 multiplier of 1.0816 and the cap of 8 for distant dates were verified.
+- Growth disabling, configuration file creation and reading, rate and budget limits, suppressor blocking, and preservation of deepslate, a chest, and a wooden structure were verified. A distant chunk remained unloaded.
+- Actual crafting grids were tested for the containment chamber with an amethyst shard, microscope, remote sensor, monitoring station, and suppressor. None of the 14 recipes or their 14 corresponding recipe unlocks uses minecraft:sculk_catalyst.
+- The verify_release.py script checks JAR resources against the source, metadata, bytecode version, LICENSE, absence of test classes, matching English/Russian localization keys, models, and integrity of the new equipment PNGs. The release documentation includes log excerpts and SHA-256 file checksums.
 
-## Условия и ограничения
+## Conditions and limitations
 
-Команды для повторной проверки приведены в README. GameTest выполнялся из исходников через Loom. Итоговые игровые JAR собраны отдельно через clean build и проверены как архивы. Загрузка этих JAR в обычном клиенте и на отдельном производственном сервере не проверялась.
+Commands for repeating verification are listed in the README. GameTests ran from source using Loom. The final gameplay JARs were built separately with clean build and checked as archives. Loading these JARs in a normal game client or on a separate production server was not tested.
 
-Официальные архивы JDK и Gradle сверены по SHA-256. В облачной среде открытие Unix-сокетов запрещено. Обе локальные копии Loom использовались с функцией проверки поддержки Unix-сокетов, возвращающей false. Остальная сборка использовала зависимости проекта. В исходниках оставлены обычные официальные плагины Gradle/Fabric. Локальная настройка совместимости и кэши исключены из поставки.
+Official JDK and Gradle archives were verified against SHA-256 checksums. The cloud environment did not permit opening Unix sockets. Both local Loom copies were used with a Unix socket support check returning false; the rest of the build used the project's dependencies. The source retains the official Gradle/Fabric plugins. Local compatibility adjustments and caches are excluded from the release.
 
-В тестовых мирах внешняя служба авторизации Minecraft была недоступна. В логе 26.3 также есть разовое предупреждение об отставании сервера при тестировании. Все обязательные тесты завершились успешно. Производительность на долгих игровых сессиях, работа реального клиента, звук, многопользовательские сеансы и обновление старого мира требуют отдельной проверки.
+Minecraft's external authentication service was unavailable in the test worlds. The 26.3 log also contains a one-time server lag warning during testing. All required tests passed. Long-session performance, the real game client, sound, multiplayer sessions, and old-world upgrades still require separate testing.
 
-## Ручная проверка перед публикацией
+## Manual checks before publication
 
-1. Создать новый мир с подходящими Fabric API и JAR. Сменить язык между русским и английским, проверить вкладку, подсказки, рецепты и все четыре ориентации моделей.
-2. Заполнить микроскоп, открыть журнал в руке и в ПК, проверить схему, перенос текста и извлечение образца после перезапуска мира.
-3. Пройти мимо нескольких датчиков, открыть сводку, включить и выключить подавитель, сравнить счётчики. Проверить график, звук детектора и тишину при отсутствии цели.
-4. На копии старого мира проверить прежние станции, камеры, содержимое журнала и таблицу рецептов. Сохранить резервную копию до перехода на 2.0.0.
+1. Create a new world with the matching Fabric API and gameplay JAR. Switch between Russian and English, and check the Creative tab, tooltips, recipes, and all four model orientations.
+2. Insert a specimen into the microscope, open the held journal and PC journal, and check the diagram, transferred text, and specimen retrieval after restarting the world.
+3. Walk past several sensors, open the station report, toggle the suppressor, and compare the counters. Verify the graph, detector sounds, and silence when there is no target.
+4. On a copy of an old world, check existing workstations, chambers, journal contents, and recipes. Back up the world before upgrading to 2.0.0.

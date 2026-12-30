@@ -1,28 +1,27 @@
-# Sculk Anomaly Analyzer 2.0.0 — рецепты крафта
+# Sculk Anomaly Analyzer 2.0.0 - Crafting Recipes
 
-Все 14 рецептов появляются в книге рецептов при получении любого из исходных материалов. Если рецепт не виден, выключите фильтр «Только доступные» или используйте верстак. Символ · означает пустой слот. Станцию можно собрать в мире из четырёх частей или скрафтить готовую из тех же четырёх частей.
+All 14 recipes appear in the recipe book when you obtain any of their ingredients. If a recipe is not visible, disable the "Craftable" filter or use a crafting table. A period (.) represents an empty slot. The workstation can be assembled in the world from its four components or crafted directly from those same components.
 
-
-## Станция в сборе
+## Assembled Workstation
 
 ```
 M P
 K B
 ```
 
-M — Монитор, P — Системный блок, K — Клавиатура, B — Мышь.
+M = Monitor, P = PC case, K = Keyboard, B = Mouse.
 
-## Монитор
+## Monitor
 
 ```
 G G G
 I S I
-· I ·
+. I .
 ```
 
-G — стеклянная панель, I — железный слиток, S — скалк-сенсор.
+G = Glass pane, I = Iron ingot, S = Sculk sensor.
 
-## Системный блок
+## PC Case
 
 ```
 I I I
@@ -30,18 +29,18 @@ I R I
 I C I
 ```
 
-I — железный слиток, R — редстоун, C — медный слиток.
+I = Iron ingot, R = Redstone dust, C = Copper ingot.
 
-## Клавиатура
+## Keyboard
 
 ```
 B B B
 I R I
 ```
 
-B — каменная кнопка, I — железный слиток, R — редстоун.
+B = Stone button, I = Iron ingot, R = Redstone dust.
 
-## Мышь
+## Mouse
 
 ```
 B
@@ -49,13 +48,13 @@ I
 R
 ```
 
-B — каменная кнопка, I — железный слиток, R — редстоун.
+B = Stone button, I = Iron ingot, R = Redstone dust.
 
-## Исследовательский журнал
+## Research Journal
 
-Бесформенный крафт: книга, чернильный мешок, осколок эха.
+Shapeless recipe: Book, ink sac, echo shard.
 
-## Сейсмограф
+## Seismograph
 
 ```
 I G I
@@ -63,9 +62,9 @@ I S I
 C R C
 ```
 
-I — железный слиток, G — стеклянная панель, S — скалк-сенсор, C — медный слиток, R — редстоун.
+I = Iron ingot, G = Glass pane, S = Sculk sensor, C = Copper ingot, R = Redstone dust.
 
-## Камера хранения
+## Containment Chamber
 
 ```
 I G I
@@ -73,48 +72,47 @@ G S G
 C R C
 ```
 
-I — железный слиток, G — стеклянная панель, S — осколок аметиста, C — медный слиток, R — редстоун.
+I = Iron ingot, G = Glass pane, S = Amethyst shard, C = Copper ingot, R = Redstone dust.
 
-## Портативный детектор
+## Portable Detector
 
 ```
-· C G
+. C G
 R S I
 C I C
 ```
 
-C — медный слиток, G — стеклянная панель, R — редстоун, S — скалк-сенсор, I — железный слиток.
+C = Copper ingot, G = Glass pane, R = Redstone dust, S = Sculk sensor, I = Iron ingot.
 
-## Лабораторный стол
+## Laboratory Table
 
 ```
 P B P
 I T I
-I · I
+I . I
 ```
 
-P — любые доски, B — книга, I — железный слиток, T — бумага.
+P = Any planks, B = Book, I = Iron ingot, T = Paper.
 
+## New Equipment in 2.0.0
 
-## Новые приборы 2.0.0
-
-| Прибор | Верхний ряд | Средний ряд | Нижний ряд |
+| Device | Top row | Middle row | Bottom row |
 | --- | --- | --- | --- |
-| Микроскоп / Microscope | · G A | · I C | I I I |
-| Дистанционный датчик / Remote sensor | · A · | C S C | I R I |
-| Станция мониторинга / Monitoring station | G M G | C R C | I I I |
-| Подавитель вибраций / Vibration suppressor | W W W | C A C | I R I |
+| Microscope | . G A | . I C | I I I |
+| Remote sensor | . A . | C S C | I R I |
+| Monitoring station | G M G | C R C | I I I |
+| Vibration suppressor | W W W | C A C | I R I |
 
-Обозначения только для этой таблицы / Key for this table
+Key for this table only:
 
-- · — пусто / empty
-- A — осколок аметиста / amethyst shard
-- C — медный слиток / copper ingot
-- G — стеклянная панель / glass pane
-- I — железный слиток / iron ingot
-- M — монитор из этого мода / workstation monitor
-- R — красная пыль / redstone dust
-- S — скалк-сенсор / sculk sensor
-- W — белая шерсть / white wool
+- . = Empty
+- A = Amethyst shard
+- C = Copper ingot
+- G = Glass pane
+- I = Iron ingot
+- M = Workstation monitor from this mod
+- R = Redstone dust
+- S = Sculk sensor
+- W = White wool
 
-В камере хранения центральный слот теперь занимает осколок аметиста. Катализатор не нужен ни в одном из 14 рецептов мода.
+The center slot of the containment chamber recipe now uses an amethyst shard. None of the 14 mod recipes requires a sculk catalyst.

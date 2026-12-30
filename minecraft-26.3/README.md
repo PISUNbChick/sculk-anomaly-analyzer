@@ -1,53 +1,46 @@
 # Sculk Anomaly Analyzer 2.0.0
 
-Fabric • Minecraft Java Edition • Русский / English
+Fabric | Minecraft Java Edition | English and Russian
 
-| Minecraft | Мод / Mod | JDK | Fabric Loader | Fabric API | Gradle |
+| Minecraft | Mod version | JDK | Fabric Loader | Fabric API | Gradle |
 | --- | --- | --- | --- | --- | --- |
 | 1.20.1 | 2.0.0+1.20.1 | 17 | 0.16.14 | 0.92.1+1.20.1 | 8.8 |
 | 26.3 | 2.0.0+26.3 | 25 | 0.20.1 | 0.170.0+26.3 | 9.6.0 |
 
-## Установка
+## Installation
 
-Сделайте резервную копию мира. Уберите прежний JAR из папки mods, установите Fabric API и один JAR мода для вашей версии Minecraft. На клиенте и сервере используйте одну сборку. Существующие ID сохранены. Перенос старых миров вручную не проверялся.
+Back up your world. Remove the older JAR from the mods folder, then install the matching Fabric Loader, Fabric API, and one gameplay JAR for your Minecraft version. Use the same build on client and server. Existing IDs are preserved. Old-world migration has not been manually tested.
 
-[Рецепты](CRAFTING_RECIPES.md) · [Что изменилось](CHANGELOG.md) · [Проверка](VERIFICATION.md) · [Замена моделей](MODELS.md)
+[Crafting recipes](CRAFTING_RECIPES.md) | [Changelog](CHANGELOG.md) | [Verification](VERIFICATION.md) | [Replacing models](MODELS.md)
 
-## Первое исследование
+## Your first investigation
 
-1. Соберите ПК на верстаке или установите в одну клетку монитор, системный блок, мышь и клавиатуру. ПКМ пустой рукой открывает станцию. Радиусы сканирования — 5 и 10 блоков. Радар показывает срезы по высоте. Портативный детектор включается ПКМ в воздухе, если держать его в основной руке.
-2. Возьмите журнал во вторую руку. ПК сохраняет замеры. На вкладке журнала можно читать наблюдения и редактировать собственные заметки. Доступна также команда `/sculk_note текст`. Журнал хранит последние 24 страницы, запись вручную ограничена 120 символами.
-3. Откройте микроскоп и поместите в слот один образец. Подходят скалк, жила, оба сенсора, катализатор и крикун. Схема и вывод меняются сразу. Если журнал в руке, новая запись появляется и в нём. Повторы пропускаются, пока запись хранится в журнале. Если вставили образец без журнала, откройте прибор с журналом в руке. Заберите образец после исследования или оставьте его в микроскопе.
-4. Разместите дистанционные датчики и станцию мониторинга в одном измерении. ПКМ по датчику показывает график 24 последних сигналов в радиусе 10 блоков. ПКМ по станции открывает сводку до восьми ближайших доступных датчиков в радиусе 64 блоков, по одному на страницу. Откройте сводку снова для обновления. Выгруженные чанки пропускаются.
-5. Поставьте подавитель рядом с прибором или очагом. Он сразу включён. ПКМ переключает состояние. Если источник вибрации или принимающий прибор находится в пределах восьми блоков, сейсмограф и дистанционный датчик пропускают сигнал. Защита также распространяется на обе точки дополнительного роста. Ванильные сенсоры, крикуны, катализаторы и поведение Хранителя работают как обычно.
+1. Craft the workstation or place its monitor, PC case, mouse, and keyboard together in one block space. Right-click with an empty hand to open the workstation. Scan at a radius of 5 or 10 blocks; the radar shows vertical layers. To toggle the portable detector, hold it in your main hand and right-click in the air.
+2. Hold a research journal in your off hand. The PC stores scan results. The Journal tab lets you read observations and edit your personal notes. You can also use the `/sculk_note text` command. The journal stores the most recent 24 pages, and manual notes are limited to 120 characters.
+3. Open the microscope and insert one specimen: sculk, sculk vein, either sensor, sculk catalyst, or sculk shrieker. The diagram and finding update immediately. If you hold a journal, the new finding is recorded there. Duplicates are skipped as long as the original entry remains in the journal. If you inserted a specimen without a journal, reopen the instrument while holding one. Retrieve the specimen after research or leave it in the microscope.
+4. Place remote sensors and a monitoring station in the same dimension. Right-click a sensor to view a graph of the last 24 vibration readings within 10 blocks. Right-click the station to view up to eight of the nearest available sensors within 64 blocks, one per page. Reopen the report to refresh it. Unloaded chunks are skipped.
+5. Place a vibration suppressor near an instrument or sculk source. It starts enabled; right-click to toggle it. If the vibration source or receiving instrument is within eight blocks, the seismograph and remote sensor skip the reading. Suppression also covers both points involved in additional growth. Vanilla sensors, shriekers, catalysts, and Warden behavior remain unchanged.
 
-## Настройка роста
+## Growth configuration
 
-Сервер создаёт `config/sculk_analyzer.properties`. В одиночной игре используется папка config профиля. Измените файл при выключенной игре или сервере и запустите снова.
+The server creates `config/sculk_analyzer.properties`. In single-player, use your profile's config folder. Edit the file while the game or server is stopped, then restart it.
 
-| Параметр | По умолчанию | Назначение |
+| Setting | Default | Description |
 | --- | --- | --- |
-| enabled | true | false отключает только дополнительный рост |
-| startDay | 10 | Индекс дня от 0 до 1 000 000 |
-| dailyGrowth | 0.04 | Доля ежедневного прироста от 0 до 1 |
-| intervalTicks | 100 | Тиков на одну базовую попытку, от 20 до 72 000 |
-| maxMultiplier | 8 | Предел множителя от 1 до 20 |
-| checksPerTick | 4 | Бюджет проверяемых позиций-кандидатов за тик, от 1 до 16 |
+| enabled | true | false disables only additional growth |
+| startDay | 10 | Day index, from 0 to 1,000,000 |
+| dailyGrowth | 0.04 | Daily fractional increase, from 0 to 1 |
+| intervalTicks | 100 | Ticks per base attempt, from 20 to 72,000 |
+| maxMultiplier | 8 | Multiplier cap, from 1 to 20 |
+| checksPerTick | 4 | Candidate position checks per tick, from 1 to 16 |
 
-День равен целой части времени обычного мира, делённого на 24 000. До тика 240 000 действуют только ванильные правила. Затем базовая частота попыток умножается на `min(8, 1.04^(день − 10))`. При 20 TPS это одна попытка примерно раз в пять секунд в день 10 и до 1,6 попытки в секунду после достижения предела. Успех зависит от наличия свободных мест. При переводе часов назад частота пересчитывается. Некорректный формат числа отключает дополнительный рост до исправления и перезапуска.
+A day is the integer part of Overworld time divided by 24,000. Before tick 240,000, only vanilla rules apply. Afterward, the default attempt rate is multiplied by `min(8, 1.04^(day - 10))`. At 20 TPS, that is one attempt about every five seconds on day 10, increasing to at most 1.6 attempts per second once the cap is reached. Success depends on available space. Setting world time backward recalculates the rate. An invalid numeric format disables additional growth until the configuration is corrected and the game is restarted.
 
-Механика работает в обычном мире при наличии игроков. Сервер запоминает до 512 очагов в памяти, получает их при загрузке скалковых блоков с данными и выборочно проверяет несколько позиций около игроков. Один тик допускает не более одной попытки роста на мир. Проверяются только уже загруженные чанки. Жила появляется в воздухе поверх камня, глубинного сланца, туфа или капельникового блока. Исходная порода, постройки и содержимое контейнеров сохраняются. Жила может появиться и на камне, поставленном игроком. Отключение механики оставляет ранее выросшие жилы на месте.
+The mechanic runs in the Overworld when players are present. The server remembers up to 512 sculk sources in memory, discovers them when sculk blocks with data load, and selectively checks positions near players. Each world allows no more than one growth attempt per tick. Only already-loaded chunks are checked. Veins appear in empty space on stone, deepslate, tuff, or dripstone blocks. The original terrain, buildings, and container contents are preserved. Veins may also appear on stone placed by players. Disabling growth does not remove previously grown veins.
 
-## Build and play
+## Building and testing
 
-Back up your world and install the matching Fabric Loader, Fabric API and gameplay JAR on both client and server. Remove older versions of the mod first. The research tab contains the equipment. Use the same game version and JDK as the row above.
-
-- Craft the four workstation parts or place them together. Right-click with an empty hand to scan at radius 5 or 10 and browse radar layers. Toggle the handheld detector in the air with the main hand.
-- Keep a journal in your off hand to save scans and microscope findings. Examine one of six sculk specimens, then retrieve it or leave it in the instrument. A journal keeps 24 pages. Observations are read-only and unique while retained. Personal notes are editable.
-- Place sensors within 64 blocks of a monitoring station. Right-click a sensor for its last 24 vibration readings within 10 blocks. Reopen the station to refresh up to eight loaded sensors. An enabled suppressor blocks mod instrument events and extra growth within eight blocks. Right-click to toggle it.
-- In the Overworld, day index 10 starts additive vein growth in empty space above stone, deepslate, tuff or dripstone blocks. The base attempt rate of once per 100 ticks increases by 4% per in-game day up to 8×. Only loaded chunks are used. Existing blocks remain in place. Set `enabled=false` in `config/sculk_analyzer.properties` and restart to disable extra growth.
-
-Run the commands from the extracted source directory. Use `gradlew.bat` on Windows. The game tests use a separate temporary world, with test code excluded from the gameplay build.
+Run the commands from the extracted source directory using the matching Java version. Use `gradlew.bat` on Windows. The game tests use a separate temporary world, with test code excluded from the gameplay build.
 
 | Minecraft | Build | GameTest |
 | --- | --- | --- |
@@ -56,4 +49,4 @@ Run the commands from the extracted source directory. Use `gradlew.bat` on Windo
 
 The gameplay JAR is in `build/libs`. Run `python3 verify_release.py` from the source directory to validate its resources and metadata.
 
-Copyright © 2026 Insuryx. [All Rights Reserved](LICENSE).
+Copyright (c) 2026 Insuryx. [All Rights Reserved](LICENSE).
