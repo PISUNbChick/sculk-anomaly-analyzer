@@ -20,6 +20,8 @@ import net.minecraft.world.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -38,7 +40,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 
 /** Server-thread index. Never retain a world in the values or ask a remote chunk to load. */
-final class FieldNetwork extends BaseEntityBlock {
+class FieldNetwork extends BaseEntityBlock {
     private static final java.util.Map<Direction,VoxelShape> STATION_SHAPES = OrientedShapes.fromNorth(
             new double[]{0,0,.75,16,3,15.25},
             new double[]{1,3,1.5,15,4,14},
@@ -50,6 +52,8 @@ final class FieldNetwork extends BaseEntityBlock {
             new double[]{3.73333,1.33333,3.33333,12.66667,14.66667,12.66667},
             new double[]{3.33333,14.66667,3.33333,12.66667,16,12.66667});
     static final int LINK = 64, SHIELD = 8;
+    static final net.minecraft.world.level.block.state.properties.BooleanProperty TALL=net.minecraft.world.level.block.state.properties.BooleanProperty.create("tall");
+    static DamperTop TOP;
     static FieldNetwork STATION, DAMPER;
     private final boolean suppressor;
     static BlockEntityType<Node> NODE;
@@ -80,8 +84,9 @@ final class FieldNetwork extends BaseEntityBlock {
         var damper = Identifier.fromNamespaceAndPath("sculk_analyzer", "vibration_suppressor");
         STATION = Registry.register(BuiltInRegistries.BLOCK, station, new FieldNetwork(
                 AnalyzerMod.blockProps(station).strength(2).noOcclusion().lightLevel(s -> 3), false));
-        DAMPER = Registry.register(BuiltInRegistries.BLOCK, damper, new FieldNetwork(
-                AnalyzerMod.blockProps(damper).strength(2).noOcclusion().lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 5 : 0), true));
+        DAMPER = Registry.register(BuiltInRegistries.BLOCK, damper, new Damper(
+                AnalyzerMod.blockProps(damper).pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE).strength(2).noOcclusion().lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 5 : 0)));
+        TOP=Registry.register(BuiltInRegistries.BLOCK,Identifier.fromNamespaceAndPath("sculk_analyzer","vibration_suppressor_top"),new DamperTop());
         NODE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, station,
                 new BlockEntityType<>(Node::new, Set.of(STATION, DAMPER)));
         ServerBlockEntityEvents.BLOCK_ENTITY_LOAD.register((entity, world) -> {
@@ -180,7 +185,7 @@ final class FieldNetwork extends BaseEntityBlock {
         if (world instanceof ServerLevel server && player instanceof ServerPlayer user && !player.isSpectator()) {
             if (this == DAMPER) {
                 boolean on = !state.getValue(BlockStateProperties.LIT);
-                world.setBlock(pos,state.setValue(BlockStateProperties.LIT,on),Block.UPDATE_CLIENTS);
+                toggle(world,pos,state);
                 player.sendOverlayMessage(Component.translatable("network.sculk_analyzer."+(on ? "on" : "off")));
             } else if (ServerPlayNetworking.canSend(user, JournalItem.OPEN)) {
                 var pages = report(server,pos);
@@ -191,5 +196,53 @@ final class FieldNetwork extends BaseEntityBlock {
             }
         }
         return InteractionResult.SUCCESS;
+    }
+
+    static BlockState topState(BlockState state) {
+        return TOP.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,state.getValue(BlockStateProperties.HORIZONTAL_FACING))
+                .setValue(BlockStateProperties.LIT,state.getValue(BlockStateProperties.LIT));
+    }
+    static boolean paired(BlockState state) {
+        return state.is(DAMPER) && state.getValue(TALL);
+    }
+    static void toggle(Level world,BlockPos pos,BlockState state) {
+        var next=state.setValue(BlockStateProperties.LIT,!state.getValue(BlockStateProperties.LIT));
+        world.setBlock(pos,next,Block.UPDATE_ALL);
+        if(paired(state) && world.getBlockState(pos.above()).is(TOP))
+            world.setBlock(pos.above(),topState(next),Block.UPDATE_ALL);
+    }
+    private static final class Damper extends FieldNetwork {
+        Damper(Properties settings) {
+            super(settings, true);
+            registerDefaultState(defaultBlockState().setValue(TALL,false));
+        }
+        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder) {
+            super.createBlockStateDefinition(builder);
+            builder.add(TALL);
+        }
+        static boolean roomAbove(Level world,BlockPos pos,Direction facing){
+            BlockPos top=pos.above();
+            return (!(world instanceof ServerLevel server) || loaded(server,top))
+                && world.isInWorldBounds(top)&&world.getBlockState(top).isAir()
+                && world.isUnobstructed(null,DamperTop.SHAPES.get(facing).move(top.getX(),top.getY(),top.getZ()))
+                && world.isUnobstructed(null,MODEL_SHAPES.get(facing).move(pos.getX(),pos.getY(),pos.getZ()));
+        }
+        @Override public BlockState getStateForPlacement(BlockPlaceContext ctx){
+            Direction facing=ctx.getHorizontalDirection().getOpposite();
+            return roomAbove(ctx.getLevel(),ctx.getClickedPos(),facing)?defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,facing):null;
+        }
+        @Override public void setPlacedBy(Level world,BlockPos pos,BlockState state,net.minecraft.world.entity.LivingEntity placer,ItemStack stack){
+            if(!world.isClientSide() && roomAbove(world,pos,state.getValue(BlockStateProperties.HORIZONTAL_FACING))){
+                if(world.setBlock(pos.above(),topState(state),Block.UPDATE_ALL))
+                    world.setBlock(pos,state.setValue(TALL,true),Block.UPDATE_ALL);
+            }
+        }
+        @Override public BlockState rotate(BlockState state,Rotation rotation){return state.setValue(BlockStateProperties.HORIZONTAL_FACING,rotation.rotate(state.getValue(BlockStateProperties.HORIZONTAL_FACING)));}
+        @Override public BlockState mirror(BlockState state,Mirror mirror){return rotate(state,mirror.getRotation(state.getValue(BlockStateProperties.HORIZONTAL_FACING)));}
+        @Override protected void affectNeighborsAfterRemoval(BlockState state,net.minecraft.server.level.ServerLevel world,BlockPos pos,boolean moved){
+            if(state.getValue(TALL) && world.getBlockState(pos.above()).is(TOP))
+                world.setBlock(pos.above(),Blocks.AIR.defaultBlockState(),Block.UPDATE_ALL);
+            super.affectNeighborsAfterRemoval(state,world,pos,moved);
+        }
     }
 }

@@ -22,6 +22,41 @@ public final class ResearchGameTest implements FabricGameTest {
     }
 
     @GameTest(templateName=EMPTY_STRUCTURE, batchId="research")
+    public void suppressorPair(TestContext h) {
+        var world=h.getWorld();
+        var pos=h.getAbsolutePos(new BlockPos(2,2,2));
+        var top=pos.up();
+        var block=FieldNetwork.DAMPER;
+        var base=block.getDefaultState();
+        world.setBlockState(pos,base,Block.NOTIFY_ALL);
+        world.setBlockState(top,Blocks.STONE.getDefaultState(),Block.NOTIFY_ALL);
+        block.onPlaced(world,pos,base,null,ItemStack.EMPTY);
+        FieldNetwork.toggle(world,pos,base);
+        check(world.getBlockState(top).isOf(Blocks.STONE) && !FieldNetwork.paired(world.getBlockState(pos)), "Blocked legacy unit");
+        world.setBlockState(top,Blocks.AIR.getDefaultState(),Block.NOTIFY_ALL);
+        int expected=0;
+        for(var dir:new net.minecraft.util.math.Direction[]{net.minecraft.util.math.Direction.NORTH,net.minecraft.util.math.Direction.WEST,net.minecraft.util.math.Direction.SOUTH,net.minecraft.util.math.Direction.EAST}){
+            base=base.with(Properties.HORIZONTAL_FACING,dir);
+            world.setBlockState(pos,base,Block.NOTIFY_ALL);
+            block.onPlaced(world,pos,base,null,ItemStack.EMPTY);
+            var state=world.getBlockState(pos);
+            check(FieldNetwork.paired(state) && world.getBlockState(top)==FieldNetwork.topState(state),"Pair orientation");
+            check(world.getBlockEntity(top)==null && world.getBlockEntity(pos) instanceof FieldNetwork.Node,"Single network node");
+            check(!world.getBlockState(top).getCollisionShape(world,top).isEmpty(),"Upper collision");
+            FieldNetwork.toggle(world,pos,state);
+            check(!world.getBlockState(pos).get(Properties.LIT) && !world.getBlockState(top).get(Properties.LIT),"Toggle parity");
+            world.breakBlock(expected%2==0?top:pos,true);
+            check(world.getBlockState(top).isAir() && world.getBlockState(pos).isAir(),"Remove both halves");
+            expected++;
+            int drops=0;
+            for(var item:world.getEntitiesByClass(net.minecraft.entity.ItemEntity.class,new net.minecraft.util.math.Box(pos).expand(2),e->true))
+                if(item.getStack().isOf(block.asItem())) drops+=item.getStack().getCount();
+            check(drops==expected,"Exactly one suppressor per break");
+        }
+        h.complete();
+    }
+
+    @GameTest(templateName=EMPTY_STRUCTURE, batchId="research")
     public void instrumentBoundsAndGrowthLimits(TestContext h) {
         var world=h.getWorld();
         var pos=h.getAbsolutePos(new BlockPos(2,2,2));

@@ -6,10 +6,20 @@ A Fabric mod for studying sculk anomalies using scientific equipment in Minecraf
 
 | Minecraft | Mod version | Java | Source | Download |
 | --- | --- | --- | --- | --- |
-| 1.20.1 | 2.1.0 | 17 | [Source](minecraft-1.20.1/) | [JAR](archive/2.1.0%2B1.20.1/sculk-anomaly-analyzer-2.1.0%2B1.20.1.jar) |
-| 26.3 | 2.1.0 | 25 | [Source](minecraft-26.3/) | [JAR](archive/2.1.0%2B26.3/sculk-anomaly-analyzer-2.1.0%2B26.3.jar) |
+| 1.20.1 | 2.1.1 | 17 | [Source](minecraft-1.20.1/) | [JAR](archive/2.1.1%2B1.20.1/sculk-anomaly-analyzer-2.1.1%2B1.20.1.jar) |
+| 26.3 | 2.1.1 | 25 | [Source](minecraft-26.3/) | [JAR](archive/2.1.1%2B26.3/sculk-anomaly-analyzer-2.1.1%2B26.3.jar) |
 
 All published builds from 1.8.0 onward, including revisions and both supported Minecraft versions, are in [archive/](archive/). Each folder contains a mod JAR and source archive. Only use the matching JAR in a Minecraft instance.
+
+## New in 2.1.1
+
+New vibration suppressors stand two blocks tall. Leave air above the placement point. Right-click either section to toggle the unit. Breaking either section in survival drops one suppressor. The eight-block range is measured from the base.
+
+Existing one-block units keep working in place. To upgrade one, pick it up and place it again with room above it. Back up your world before updating.
+
+![Two suppressors, one off and one on](docs/2.1.1/suppressor.png)
+
+[Changelog](docs/2.1.1/CHANGELOG.md) | [Models](models/blockbench/2.1.1/) | [Verification](docs/2.1.1/VERIFICATION.md) | [SHA-256](docs/2.1.1/SHA256SUMS.txt)
 
 ## What's new in 2.1.0
 

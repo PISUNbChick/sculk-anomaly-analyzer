@@ -1,11 +1,17 @@
-# Sculk Anomaly Analyzer 2.1.0
+# Sculk Anomaly Analyzer 2.1.1
 
 Fabric | Minecraft Java Edition | English and Russian
 
 | Minecraft | Mod version | JDK | Fabric Loader | Fabric API | Gradle |
 | --- | --- | --- | --- | --- | --- |
-| 1.20.1 | 2.1.0+1.20.1 | 17 | 0.16.14 | 0.92.1+1.20.1 | 8.8 |
-| 26.3 | 2.1.0+26.3 | 25 | 0.20.1 | 0.170.0+26.3 | 9.6.0 |
+| 1.20.1 | 2.1.1+1.20.1 | 17 | 0.16.14 | 0.92.1+1.20.1 | 8.8 |
+| 26.3 | 2.1.1+26.3 | 25 | 0.20.1 | 0.170.0+26.3 | 9.6.0 |
+
+## New in 2.1.1
+
+New vibration suppressors stand two blocks tall. Leave air above the placement point. Right-click either section to toggle the unit. Breaking either section in survival drops one suppressor. The eight-block range is measured from the base.
+
+Existing one-block units keep working in place. To upgrade one, pick it up and place it again with room above it. Back up your world before updating.
 
 ## New in 2.1.0
 

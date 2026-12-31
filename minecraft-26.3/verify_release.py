@@ -31,7 +31,7 @@ def png(path):
 
 meta = read(res/'fabric.mod.json')
 version = meta['depends']['minecraft']
-assert meta['version'] == '2.1.0+' + version
+assert meta['version'] == '2.1.1+' + version
 assert meta['license'] == 'All Rights Reserved'
 suffix = 's' if version == '1.20.1' else ''
 recipes = list((data/('recipe'+suffix)).glob('*.json'))
@@ -67,7 +67,8 @@ for device in devices:
     for key in ('block.sculk_analyzer.'+device, 'block.sculk_analyzer.'+device+'.desc'):
         assert ru[key] and en[key]
     assert (data/('loot_table'+suffix)/'blocks'/(device+'.json')).is_file()
-    assert read(assets/'models/item'/(device+'.json'))['parent'] == 'sculk_analyzer:block/'+device
+    if device != 'vibration_suppressor':
+        assert read(assets/'models/item'/(device+'.json'))['parent'] == 'sculk_analyzer:block/'+device
     if not suffix:
         assert read(assets/'items'/(device+'.json'))['model']['model'] == 'sculk_analyzer:item/'+device
     variants = read(assets/'blockstates'/(device+'.json'))['variants']
@@ -114,7 +115,7 @@ for half in (lower, upper):
 
 
 def geometry(obj, offset=0, scale=1):
-    return {e['name']: tuple((x, y*scale+offset, z) for x, y, z in (e['from'], e['to']))
+    return {e['name']: tuple((x, round(y*scale+offset, 5), z) for x, y, z in (e['from'], e['to']))
             for e in obj['elements']}
 
 
@@ -173,6 +174,25 @@ for name in ('vibration_suppressor', 'remote_sensor'):
     assert geometry(lit) == geometry(idle)
     assert any(f['texture'] == '#active' for c in lit['elements'] for f in c['faces'].values())
 print('Modular computer, three-part table, scanner, journal, and active variants verified')
+
+# Verify both suppressor halves, inventory alignment and one texel per model unit.
+pair = {}
+for segment, dy in [('lower', 0), ('top', 16)]:
+    model = 'block/vibration_suppressor_'+segment
+    section = instrument(model)
+    active = instrument(model+'_active')
+    assert geometry(section) == geometry(active)
+    pair.update(geometry(section, dy))
+    for obj in (section, active):
+        for cube in obj['elements']:
+            x, y, z = [b-a for a, b in zip(cube['from'], cube['to'])]
+            for side, face in cube['faces'].items():
+                u, v = (x, z) if side in ('up','down') else (z if side in ('east','west') else x, y)
+                a, b, c, d = face['uv']
+                assert abs(c-a-u) < 1e-5 and abs(d-b-v) < 1e-5
+assert pair == geometry(instrument('item/vibration_suppressor', -8, 24), 8)
+assert max(bounds[1][1] for bounds in pair.values()) == 32
+print('Two-block suppressor and UV density verified')
 
 jar = root / 'build/libs' / ('sculk-anomaly-analyzer-'+meta['version']+'.jar')
 with zipfile.ZipFile(jar) as archive:

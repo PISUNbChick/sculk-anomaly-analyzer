@@ -28,7 +28,7 @@ import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.world.*;
 
 /** Server-thread index. Never retain a world in the values or ask a remote chunk to load. */
-final class FieldNetwork extends BlockWithEntity {
+class FieldNetwork extends BlockWithEntity {
     private static final java.util.Map<Direction,VoxelShape> STATION_SHAPES = OrientedShapes.fromNorth(
             new double[]{0,0,.75,16,3,15.25},
             new double[]{1,3,1.5,15,4,14},
@@ -40,6 +40,8 @@ final class FieldNetwork extends BlockWithEntity {
             new double[]{3.73333,1.33333,3.33333,12.66667,14.66667,12.66667},
             new double[]{3.33333,14.66667,3.33333,12.66667,16,12.66667});
     static final int LINK = 64, SHIELD = 8;
+    static final net.minecraft.state.property.BooleanProperty TALL=net.minecraft.state.property.BooleanProperty.of("tall");
+    static DamperTop TOP;
     static FieldNetwork STATION, DAMPER;
     static BlockEntityType<Node> NODE;
     private static final Map<ServerWorld,Index> WORLDS = new WeakHashMap<>();
@@ -69,8 +71,9 @@ final class FieldNetwork extends BlockWithEntity {
         var damper = new Identifier("sculk_analyzer", "vibration_suppressor");
         STATION = Registry.register(Registries.BLOCK, station, new FieldNetwork(
                 AbstractBlock.Settings.copy(Blocks.IRON_BLOCK).strength(2).nonOpaque().luminance(s -> 3)));
-        DAMPER = Registry.register(Registries.BLOCK, damper, new FieldNetwork(
-                AbstractBlock.Settings.copy(Blocks.IRON_BLOCK).strength(2).nonOpaque().luminance(s -> s.get(Properties.LIT) ? 5 : 0)));
+        DAMPER = Registry.register(Registries.BLOCK, damper, new Damper(
+                AbstractBlock.Settings.copy(Blocks.IRON_BLOCK).strength(2).nonOpaque().luminance(s -> s.get(Properties.LIT) ? 5 : 0).pistonBehavior(net.minecraft.block.piston.PistonBehavior.BLOCK)));
+        TOP=Registry.register(Registries.BLOCK,new Identifier("sculk_analyzer","vibration_suppressor_top"),new DamperTop());
         NODE = Registry.register(Registries.BLOCK_ENTITY_TYPE, station,
                 BlockEntityType.Builder.create(Node::new, STATION, DAMPER).build(null));
         ServerBlockEntityEvents.BLOCK_ENTITY_LOAD.register((entity, world) -> {
@@ -168,7 +171,7 @@ final class FieldNetwork extends BlockWithEntity {
         if (world instanceof ServerWorld server && player instanceof ServerPlayerEntity user && !player.isSpectator()) {
             if (this == DAMPER) {
                 boolean on = !state.get(Properties.LIT);
-                world.setBlockState(pos,state.with(Properties.LIT,on),Block.NOTIFY_LISTENERS);
+                toggle(world,pos,state);
                 player.sendMessage(Text.translatable("network.sculk_analyzer."+(on ? "on" : "off")),true);
             } else if (ServerPlayNetworking.canSend(user, JournalItem.OPEN)) {
                 var pages = report(server,pos);
@@ -179,5 +182,53 @@ final class FieldNetwork extends BlockWithEntity {
             }
         }
         return ActionResult.success(world.isClient);
+    }
+
+    static BlockState topState(BlockState state) {
+        return TOP.getDefaultState().with(Properties.HORIZONTAL_FACING,state.get(Properties.HORIZONTAL_FACING))
+                .with(Properties.LIT,state.get(Properties.LIT));
+    }
+    static boolean paired(BlockState state) {
+        return state.isOf(DAMPER) && state.get(TALL);
+    }
+    static void toggle(World world,BlockPos pos,BlockState state) {
+        var next=state.with(Properties.LIT,!state.get(Properties.LIT));
+        world.setBlockState(pos,next,Block.NOTIFY_ALL);
+        if(paired(state) && world.getBlockState(pos.up()).isOf(TOP))
+            world.setBlockState(pos.up(),topState(next),Block.NOTIFY_ALL);
+    }
+    private static final class Damper extends FieldNetwork {
+        Damper(Settings settings) {
+            super(settings);
+            setDefaultState(getDefaultState().with(TALL,false));
+        }
+        @Override protected void appendProperties(StateManager.Builder<Block,BlockState> builder) {
+            super.appendProperties(builder);
+            builder.add(TALL);
+        }
+        static boolean roomAbove(World world,BlockPos pos,Direction facing){
+            BlockPos top=pos.up();
+            return (!(world instanceof ServerWorld server) || loaded(server,top))
+                && world.isInBuildLimit(top)&&world.getBlockState(top).isAir()
+                && world.doesNotIntersectEntities(null,DamperTop.SHAPES.get(facing).offset(top.getX(),top.getY(),top.getZ()))
+                && world.doesNotIntersectEntities(null,MODEL_SHAPES.get(facing).offset(pos.getX(),pos.getY(),pos.getZ()));
+        }
+        @Override public BlockState getPlacementState(ItemPlacementContext ctx){
+            Direction facing=ctx.getHorizontalPlayerFacing().getOpposite();
+            return roomAbove(ctx.getWorld(),ctx.getBlockPos(),facing)?getDefaultState().with(Properties.HORIZONTAL_FACING,facing):null;
+        }
+        @Override public void onPlaced(World world,BlockPos pos,BlockState state,net.minecraft.entity.LivingEntity placer,ItemStack stack){
+            if(!world.isClient && roomAbove(world,pos,state.get(Properties.HORIZONTAL_FACING))){
+                if(world.setBlockState(pos.up(),topState(state),Block.NOTIFY_ALL))
+                    world.setBlockState(pos,state.with(TALL,true),Block.NOTIFY_ALL);
+            }
+        }
+        @Override public BlockState rotate(BlockState state,BlockRotation rotation){return state.with(Properties.HORIZONTAL_FACING,rotation.rotate(state.get(Properties.HORIZONTAL_FACING)));}
+        @Override public BlockState mirror(BlockState state,BlockMirror mirror){return rotate(state,mirror.getRotation(state.get(Properties.HORIZONTAL_FACING)));}
+        @Override public void onStateReplaced(BlockState state,World world,BlockPos pos,BlockState next,boolean moved){
+            if(!world.isClient && !next.isOf(this) && state.get(TALL) && world.getBlockState(pos.up()).isOf(TOP))
+                world.setBlockState(pos.up(),Blocks.AIR.getDefaultState(),Block.NOTIFY_ALL);
+            super.onStateReplaced(state,world,pos,next,moved);
+        }
     }
 }

@@ -22,6 +22,41 @@ public class PortGameTest {
  static void check(GameTestHelper h,boolean condition,String reason){if(!condition)throw h.assertionException(reason);}
 
     @GameTest
+    public void suppressorPair(GameTestHelper h) {
+        var world=h.getLevel();
+        var pos=h.absolutePos(new BlockPos(2,2,2));
+        var top=pos.above();
+        var block=FieldNetwork.DAMPER;
+        var base=block.defaultBlockState();
+        world.setBlock(pos,base,Block.UPDATE_ALL);
+        world.setBlock(top,Blocks.STONE.defaultBlockState(),Block.UPDATE_ALL);
+        block.setPlacedBy(world,pos,base,null,ItemStack.EMPTY);
+        FieldNetwork.toggle(world,pos,base);
+        check(h,world.getBlockState(top).is(Blocks.STONE) && !FieldNetwork.paired(world.getBlockState(pos)), "Blocked legacy unit");
+        world.setBlock(top,Blocks.AIR.defaultBlockState(),Block.UPDATE_ALL);
+        int expected=0;
+        for(var dir:new Direction[]{Direction.NORTH,Direction.WEST,Direction.SOUTH,Direction.EAST}){
+            base=base.setValue(BlockStateProperties.HORIZONTAL_FACING,dir);
+            world.setBlock(pos,base,Block.UPDATE_ALL);
+            block.setPlacedBy(world,pos,base,null,ItemStack.EMPTY);
+            var state=world.getBlockState(pos);
+            check(h,FieldNetwork.paired(state) && world.getBlockState(top)==FieldNetwork.topState(state),"Pair orientation");
+            check(h,world.getBlockEntity(top)==null && world.getBlockEntity(pos) instanceof FieldNetwork.Node,"Single network node");
+            check(h,!world.getBlockState(top).getCollisionShape(world,top).isEmpty(),"Upper collision");
+            FieldNetwork.toggle(world,pos,state);
+            check(h,!world.getBlockState(pos).getValue(BlockStateProperties.LIT) && !world.getBlockState(top).getValue(BlockStateProperties.LIT),"Toggle parity");
+            world.destroyBlock(expected%2==0?top:pos,true);
+            check(h,world.getBlockState(top).isAir() && world.getBlockState(pos).isAir(),"Remove both halves");
+            expected++;
+            int drops=0;
+            for(var item:world.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,new net.minecraft.world.phys.AABB(pos).inflate(2),e->true))
+                if(item.getItem().is(block.asItem())) drops+=item.getItem().getCount();
+            check(h,drops==expected,"Exactly one suppressor per break");
+        }
+        h.succeed();
+    }
+
+    @GameTest
     public void instrumentBoundsAndGrowthLimits(GameTestHelper h) {
         var world=h.getLevel();
         var pos=h.absolutePos(new BlockPos(2,2,2));
