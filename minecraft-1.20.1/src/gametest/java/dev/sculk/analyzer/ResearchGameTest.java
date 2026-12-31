@@ -22,6 +22,39 @@ public final class ResearchGameTest implements FabricGameTest {
     }
 
     @GameTest(templateName=EMPTY_STRUCTURE, batchId="research")
+    public void instrumentBoundsAndGrowthLimits(TestContext h) {
+        var world=h.getWorld();
+        var pos=h.getAbsolutePos(new BlockPos(2,2,2));
+        var devices=new Block[]{FieldNetwork.STATION, net.minecraft.registry.Registries.BLOCK.get(SeismographBlock.ID),
+                ContainmentChamber.BLOCK, ContainmentChamber.BLOCK, ContainmentChamber.TOP};
+        // North-facing bounds in model units, followed by clockwise rotations.
+        double[][] bounds={{0,.75,16,15.25,15.125},{2.75,4.125,13.25,11.25,4.875},
+                {.5,2,15.5,14,16},{.5,2,15.5,14,16},{1.5,2.125,14.5,13.5,16}};
+        for (int i=0;i<devices.length;i++) {
+            double[] v=bounds[i];
+            for (var dir:new net.minecraft.util.math.Direction[]{net.minecraft.util.math.Direction.NORTH,net.minecraft.util.math.Direction.EAST,net.minecraft.util.math.Direction.SOUTH,net.minecraft.util.math.Direction.WEST}) {
+                var state=devices[i].getDefaultState().with(Properties.HORIZONTAL_FACING,dir);
+                if (i==2 || i==3) state=state.with(ContainmentChamber.TALL,i==3);
+                var bb=state.getCollisionShape(world,pos).getBoundingBox();
+                check(bb.minX*16==v[0] && bb.minY==0 && bb.minZ*16==v[1] && bb.maxX*16==v[2]
+                        && bb.maxZ*16==v[3] && bb.maxY*16==v[4], "Instrument bounds "+i+" "+dir+" "+bb);
+                v=new double[]{16-v[3],v[0],16-v[1],v[2],v[4]};
+            }
+        }
+        var rules=SpreadRules.DEFAULT;
+        check(rules.rate(239999)==0 && rules.rate(240000)==.01 && Math.abs(rules.rate(264000)-.0104)<1e-10
+                && rules.rate(Long.MAX_VALUE)==.08, "Growth schedule");
+        var outside=new BlockPos(pos.getX(),100000,pos.getZ());
+        check(!FieldNetwork.loaded(world,outside) && !SculkGrowth.grow(world,outside,outside.east(),240000), "Build height");
+        var growth=new SculkGrowth();
+        for (int i=0;i<8192;i++) growth.offer(outside.add(i,0,0));
+        check(growth.pendingCount()==512, "Growth backlog");
+        growth.offer(outside.add(8191,0,0));
+        check(growth.pendingCount()==512, "Duplicate source");
+        h.complete();
+    }
+
+    @GameTest(templateName=EMPTY_STRUCTURE, batchId="research")
     public void updatedDeviceShapes(TestContext h) {
         var world=h.getWorld();
         var pos=h.getAbsolutePos(new BlockPos(2,2,2));

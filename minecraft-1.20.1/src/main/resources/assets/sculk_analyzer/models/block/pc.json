@@ -2,23 +2,28 @@
   "parent": "minecraft:block/block",
   "textures": {
     "0": "sculk_analyzer:block/terminal",
-    "particle": "#0"
+    "particle": "#0",
+    "tower": "sculk_analyzer:block/analyzer/v210/tower",
+    "backplate": "sculk_analyzer:block/analyzer/v210/backplate",
+    "dark": "sculk_analyzer:block/monitoring_station/v210/dark",
+    "cream": "sculk_analyzer:block/monitoring_station/v210/cream",
+    "metal": "sculk_analyzer:block/monitoring_station/v210/metal"
   },
   "elements": [
     {
       "to": [
         9.1,
-        9,
+        8.88,
         5
       ],
       "faces": {
         "east": {
-          "texture": "#0",
+          "texture": "#tower",
           "uv": [
-            8.0625,
-            0.0625,
-            9.1875,
-            1.1875
+            0,
+            0,
+            16,
+            16
           ]
         },
         "south": {
@@ -31,12 +36,12 @@
           ]
         },
         "west": {
-          "texture": "#0",
+          "texture": "#backplate",
           "uv": [
-            10.5625,
-            0.0625,
-            11.6875,
-            1.1875
+            0,
+            0,
+            16,
+            16
           ]
         },
         "north": {
@@ -71,9 +76,149 @@
       },
       "from": [
         1.1,
-        0,
+        0.18,
         1
-      ]
+      ],
+      "name": "Computer case"
+    },
+    {
+      "name": "Lid",
+      "from": [
+        1.1,
+        8.88,
+        1
+      ],
+      "to": [
+        9.1,
+        9,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cream",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#cream",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#cream",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#cream",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#0",
+          "uv": [
+            13.0625,
+            0.0625,
+            14.1875,
+            1.1875
+          ],
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#cream",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rubber base",
+      "from": [
+        1.35,
+        0,
+        1.18
+      ],
+      "to": [
+        8.85,
+        0.18,
+        4.82
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dark",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#dark",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#dark",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#dark",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#dark",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
     }
   ],
   "display": {

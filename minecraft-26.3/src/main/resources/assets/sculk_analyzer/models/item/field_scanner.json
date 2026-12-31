@@ -5,18 +5,20 @@
     "front": "sculk_analyzer:item/field_scanner/front",
     "back": "sculk_analyzer:item/field_scanner/back",
     "side": "sculk_analyzer:item/field_scanner/side",
-    "frame": "sculk_analyzer:item/field_scanner/frame",
-    "lcd": "sculk_analyzer:item/field_scanner/lcd",
+    "frame": "sculk_analyzer:item/field_scanner/v210/frame",
+    "lcd": "sculk_analyzer:item/field_scanner/v210/lcd",
     "rubber": "sculk_analyzer:item/field_scanner/rubber",
     "knob": "sculk_analyzer:item/field_scanner/knob",
     "keybed": "sculk_analyzer:item/field_scanner/keybed",
     "key": "sculk_analyzer:item/field_scanner/key",
     "key_scan": "sculk_analyzer:item/field_scanner/key_scan",
-    "key_mode": "sculk_analyzer:item/field_scanner/key_mode",
+    "key_mode": "sculk_analyzer:item/field_scanner/v210/key_mode",
     "sensor": "sculk_analyzer:item/field_scanner/sensor",
-    "led": "sculk_analyzer:item/field_scanner/led",
+    "led": "sculk_analyzer:item/field_scanner/v210/led",
     "brass": "sculk_analyzer:item/field_scanner/brass",
-    "particle": "#body"
+    "particle": "#body",
+    "metal": "sculk_analyzer:item/field_scanner/v210/metal",
+    "cream": "sculk_analyzer:item/field_scanner/v210/cream"
   },
   "elements": [
     {
@@ -85,7 +87,8 @@
           ],
           "texture": "#body"
         }
-      }
+      },
+      "name": "Lower case"
     },
     {
       "from": [
@@ -153,7 +156,8 @@
           ],
           "texture": "#frame"
         }
-      }
+      },
+      "name": "LCD screen"
     },
     {
       "from": [
@@ -221,7 +225,8 @@
           ],
           "texture": "#back"
         }
-      }
+      },
+      "name": "Rear screen housing"
     },
     {
       "from": [
@@ -289,7 +294,8 @@
           ],
           "texture": "#frame"
         }
-      }
+      },
+      "name": "Left bezel"
     },
     {
       "from": [
@@ -357,7 +363,8 @@
           ],
           "texture": "#frame"
         }
-      }
+      },
+      "name": "Right bezel"
     },
     {
       "from": [
@@ -425,7 +432,8 @@
           ],
           "texture": "#frame"
         }
-      }
+      },
+      "name": "Top bezel"
     },
     {
       "from": [
@@ -493,7 +501,8 @@
           ],
           "texture": "#rubber"
         }
-      }
+      },
+      "name": "Antenna"
     },
     {
       "from": [
@@ -571,7 +580,8 @@
           1.855
         ],
         "rescale": false
-      }
+      },
+      "name": "Scan switch"
     },
     {
       "from": [
@@ -639,7 +649,8 @@
           ],
           "texture": "#keybed"
         }
-      }
+      },
+      "name": "Keypad base"
     },
     {
       "from": [
@@ -707,7 +718,8 @@
           ],
           "texture": "#key_mode"
         }
-      }
+      },
+      "name": "Mode key"
     },
     {
       "from": [
@@ -775,7 +787,8 @@
           ],
           "texture": "#key"
         }
-      }
+      },
+      "name": "Menu key"
     },
     {
       "from": [
@@ -843,7 +856,8 @@
           ],
           "texture": "#key"
         }
-      }
+      },
+      "name": "Back key"
     },
     {
       "from": [
@@ -911,7 +925,8 @@
           ],
           "texture": "#key"
         }
-      }
+      },
+      "name": "Select key"
     },
     {
       "from": [
@@ -979,7 +994,8 @@
           ],
           "texture": "#brass"
         }
-      }
+      },
+      "name": "Status LED base"
     },
     {
       "from": [
@@ -1047,7 +1063,8 @@
           ],
           "texture": "#led"
         }
-      }
+      },
+      "name": "Status LED lens"
     },
     {
       "from": [
@@ -1115,7 +1132,8 @@
           ],
           "texture": "#brass"
         }
-      }
+      },
+      "name": "Antenna mount"
     },
     {
       "from": [
@@ -1193,6 +1211,559 @@
           3.955
         ],
         "rescale": false
+      },
+      "name": "Sensor contact"
+    },
+    {
+      "name": "Fastener 1",
+      "from": [
+        5.99,
+        1.45,
+        5.98
+      ],
+      "to": [
+        6.25,
+        1.71,
+        6.055
+      ],
+      "faces": {
+        "north": {
+          "texture": "#metal",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#metal",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#metal",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#metal",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Fastener 2",
+      "from": [
+        5.99,
+        9.38,
+        5.98
+      ],
+      "to": [
+        6.25,
+        9.64,
+        6.055
+      ],
+      "faces": {
+        "north": {
+          "texture": "#metal",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#metal",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#metal",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#metal",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Fastener 3",
+      "from": [
+        9.66,
+        1.45,
+        5.98
+      ],
+      "to": [
+        9.92,
+        1.71,
+        6.055
+      ],
+      "faces": {
+        "north": {
+          "texture": "#metal",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#metal",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#metal",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#metal",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Fastener 4",
+      "from": [
+        9.66,
+        9.38,
+        5.98
+      ],
+      "to": [
+        9.92,
+        9.64,
+        6.055
+      ],
+      "faces": {
+        "north": {
+          "texture": "#metal",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#metal",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#metal",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#metal",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Brow",
+      "from": [
+        6.22,
+        9.17,
+        5.9
+      ],
+      "to": [
+        9.78,
+        9.38,
+        6.27
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cream",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#cream",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#cream",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#cream",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#cream",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#cream",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rear grip 1",
+      "from": [
+        6.42,
+        2.1,
+        8.155
+      ],
+      "to": [
+        9.58,
+        2.3200000000000003,
+        8.27
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rubber",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#rubber",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#rubber",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#rubber",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#rubber",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#rubber",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rear grip 2",
+      "from": [
+        6.42,
+        2.59,
+        8.155
+      ],
+      "to": [
+        9.58,
+        2.81,
+        8.27
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rubber",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#rubber",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#rubber",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#rubber",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#rubber",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#rubber",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rear grip 3",
+      "from": [
+        6.42,
+        3.08,
+        8.155
+      ],
+      "to": [
+        9.58,
+        3.3000000000000003,
+        8.27
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rubber",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#rubber",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#rubber",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#rubber",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#rubber",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#rubber",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        }
       }
     }
   ],
@@ -1221,8 +1792,8 @@
         0
       ],
       "translation": [
-        1.0,
-        2.0,
+        0,
+        4.8,
         0
       ],
       "scale": [
@@ -1238,8 +1809,8 @@
         0
       ],
       "translation": [
-        -1.0,
-        2.0,
+        0,
+        4.8,
         0
       ],
       "scale": [

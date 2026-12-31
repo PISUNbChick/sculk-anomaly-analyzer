@@ -2,13 +2,16 @@
   "parent": "minecraft:block/block",
   "textures": {
     "0": "sculk_analyzer:block/terminal",
-    "particle": "#0"
+    "particle": "#0",
+    "dark": "sculk_analyzer:block/monitoring_station/v210/dark",
+    "cream": "sculk_analyzer:block/monitoring_station/v210/cream",
+    "ivory": "sculk_analyzer:block/monitoring_station/v210/ivory"
   },
   "elements": [
     {
       "to": [
         9.5,
-        8.45,
+        8.32,
         9.0
       ],
       "faces": {
@@ -73,7 +76,8 @@
         6.5,
         7.45,
         7.0
-      ]
+      ],
+      "name": "Mouse shell"
     },
     {
       "to": [
@@ -83,7 +87,7 @@
       ],
       "faces": {
         "east": {
-          "texture": "#0",
+          "texture": "#dark",
           "uv": [
             8.0625,
             6.625,
@@ -92,7 +96,7 @@
           ]
         },
         "south": {
-          "texture": "#0",
+          "texture": "#dark",
           "uv": [
             9.3125,
             6.625,
@@ -101,7 +105,7 @@
           ]
         },
         "west": {
-          "texture": "#0",
+          "texture": "#dark",
           "uv": [
             10.5625,
             6.625,
@@ -110,7 +114,7 @@
           ]
         },
         "north": {
-          "texture": "#0",
+          "texture": "#dark",
           "uv": [
             11.8125,
             6.625,
@@ -119,7 +123,7 @@
           ]
         },
         "up": {
-          "texture": "#0",
+          "texture": "#dark",
           "uv": [
             13.0625,
             6.625,
@@ -129,7 +133,7 @@
           "rotation": 90
         },
         "down": {
-          "texture": "#0",
+          "texture": "#dark",
           "uv": [
             14.3125,
             6.625,
@@ -143,7 +147,215 @@
         6.5,
         7.55,
         7.9
-      ]
+      ],
+      "name": "Scroll wheel"
+    },
+    {
+      "name": "Button 1",
+      "from": [
+        6.54,
+        8.32,
+        7.08
+      ],
+      "to": [
+        7.63,
+        8.49,
+        7.84
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ivory",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#ivory",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#ivory",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#ivory",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#ivory",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#ivory",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Button 2",
+      "from": [
+        6.54,
+        8.32,
+        8.25
+      ],
+      "to": [
+        7.63,
+        8.49,
+        9.01
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ivory",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#ivory",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#ivory",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#ivory",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#ivory",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#ivory",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Palm rest",
+      "from": [
+        7.69,
+        8.32,
+        7.04
+      ],
+      "to": [
+        9.4,
+        8.49,
+        8.96
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cream",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#cream",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#cream",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#cream",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#cream",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#cream",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        }
+      }
     }
   ],
   "display": {

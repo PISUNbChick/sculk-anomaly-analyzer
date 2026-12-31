@@ -1,6 +1,6 @@
 {
   "parent": "sculk_analyzer:block/seismograph",
   "textures": {
-    "display_idle": "sculk_analyzer:block/seismograph_display_active"
+    "display_idle": "sculk_analyzer:block/seismograph/v210/display_active"
   }
 }

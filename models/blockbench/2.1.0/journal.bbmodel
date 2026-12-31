@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "journal 2.1.0",
+  "parent": "",
+  "java_block_version": "1.9.0",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "multi_file_ruleset": "",
+  "variable_placeholder_buttons": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "Journal icon",
+      "from": [
+        0,
+        0,
+        7.875
+      ],
+      "to": [
+        16,
+        16,
+        8.125
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "texture": null
+        }
+      },
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        0,
+        0,
+        7.875
+      ],
+      "uuid": "8be60844-d8e4-52d5-8a81-22d944ec7957",
+      "color": 0,
+      "export": true,
+      "shade": true
+    }
+  ],
+  "groups": [],
+  "outliner": [
+    "8be60844-d8e4-52d5-8a81-22d944ec7957"
+  ],
+  "textures": [
+    {
+      "name": "journal.png",
+      "id": "cover",
+      "folder": "item/journal/v210",
+      "namespace": "sculk_analyzer",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "uuid": "8b77c564-a07e-55a2-98d3-59d91ba7e67e",
+      "mode": "bitmap",
+      "saved": false,
+      "visible": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAmklEQVR42mNgoBZQMdD9L2FmRRQGqcXQbObk8d8oI/W/c00xQawUHIhqiKuXC1gAZABIkhDGcAW6AW9ubcSKSTIA3VayDEjevRKMyfICss1keYGiMMCFV04uAuNb0zPJM2B7gT8cYzWA2JSI0wtPbh/GimGxAeMf2zUfuwEgCWwYZgCMv2RGE/b8gAvDDEAWIymngjSDAhibJADSAJbEGJRjkgAAAABJRU5ErkJggg=="
+    }
+  ]
+}

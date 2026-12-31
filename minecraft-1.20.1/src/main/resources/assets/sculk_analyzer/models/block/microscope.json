@@ -6,7 +6,10 @@
     "lens": "sculk_analyzer:block/microscope/lens",
     "metal": "sculk_analyzer:block/microscope/metal",
     "trim": "sculk_analyzer:block/microscope/trim",
-    "particle": "sculk_analyzer:block/microscope/metal"
+    "particle": "sculk_analyzer:block/microscope/metal",
+    "cream": "sculk_analyzer:block/monitoring_station/v210/cream",
+    "mint": "sculk_analyzer:block/monitoring_station/v210/mint",
+    "case": "sculk_analyzer:block/monitoring_station/v210/case"
   },
   "elements": [
     {
@@ -236,7 +239,7 @@
             16,
             16
           ],
-          "texture": "#trim"
+          "texture": "#cream"
         },
         "east": {
           "uv": [
@@ -245,7 +248,7 @@
             16,
             16
           ],
-          "texture": "#trim"
+          "texture": "#cream"
         },
         "south": {
           "uv": [
@@ -254,7 +257,7 @@
             16,
             16
           ],
-          "texture": "#trim"
+          "texture": "#cream"
         },
         "west": {
           "uv": [
@@ -263,7 +266,7 @@
             16,
             16
           ],
-          "texture": "#trim"
+          "texture": "#cream"
         },
         "up": {
           "uv": [
@@ -272,7 +275,7 @@
             16,
             16
           ],
-          "texture": "#trim"
+          "texture": "#cream"
         },
         "down": {
           "uv": [
@@ -281,7 +284,7 @@
             16,
             16
           ],
-          "texture": "#trim"
+          "texture": "#cream"
         }
       }
     },
@@ -305,7 +308,7 @@
             16,
             16
           ],
-          "texture": "#dark"
+          "texture": "#case"
         },
         "east": {
           "uv": [
@@ -314,7 +317,7 @@
             16,
             16
           ],
-          "texture": "#dark"
+          "texture": "#case"
         },
         "south": {
           "uv": [
@@ -323,7 +326,7 @@
             16,
             16
           ],
-          "texture": "#dark"
+          "texture": "#case"
         },
         "west": {
           "uv": [
@@ -332,7 +335,7 @@
             16,
             16
           ],
-          "texture": "#dark"
+          "texture": "#case"
         },
         "up": {
           "uv": [
@@ -341,7 +344,7 @@
             16,
             16
           ],
-          "texture": "#dark"
+          "texture": "#case"
         },
         "down": {
           "uv": [
@@ -350,7 +353,7 @@
             16,
             16
           ],
-          "texture": "#dark"
+          "texture": "#case"
         }
       }
     },
@@ -855,6 +858,489 @@
         "axis": "y",
         "angle": 45,
         "rescale": false
+      }
+    },
+    {
+      "name": "Objective collar",
+      "from": [
+        4.875,
+        9,
+        4.875
+      ],
+      "to": [
+        8.125,
+        9.625,
+        8.125
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dark",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#dark",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#dark",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#dark",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#dark",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#dark",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Focus ring",
+      "from": [
+        4.875,
+        12.5,
+        4.875
+      ],
+      "to": [
+        8.125,
+        13.125,
+        8.125
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#trim",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#trim",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#trim",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#trim",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#trim",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Stage clip 1",
+      "from": [
+        4,
+        6,
+        5.25
+      ],
+      "to": [
+        4.5,
+        6.25,
+        7.875
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ivory",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#ivory",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#ivory",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#ivory",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#ivory",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#ivory",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Stage clip 2",
+      "from": [
+        8.25,
+        6,
+        5.25
+      ],
+      "to": [
+        8.75,
+        6.25,
+        7.875
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ivory",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#ivory",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#ivory",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#ivory",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#ivory",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#ivory",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Lamp well",
+      "from": [
+        5.25,
+        2.125,
+        2.875
+      ],
+      "to": [
+        9,
+        2.875,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dark",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#dark",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#dark",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#dark",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#dark",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#dark",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Power light",
+      "from": [
+        5.5,
+        2.25,
+        2.75
+      ],
+      "to": [
+        6.5,
+        2.75,
+        2.875
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mint",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#mint",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#mint",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#mint",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#mint",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#mint",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Power switch",
+      "from": [
+        7,
+        2.25,
+        2.75
+      ],
+      "to": [
+        8.625,
+        2.75,
+        2.875
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#trim",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#trim",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#trim",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#trim",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#trim",
+          "uv": [
+            2,
+            2,
+            8,
+            8
+          ]
+        }
       }
     }
   ]

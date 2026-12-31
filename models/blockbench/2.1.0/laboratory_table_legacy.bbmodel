@@ -1,0 +1,1699 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "laboratory_table_legacy 2.1.0",
+  "parent": "minecraft:block/block",
+  "java_block_version": "1.9.0",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "multi_file_ruleset": "",
+  "variable_placeholder_buttons": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "from": [
+        11,
+        0.3,
+        8
+      ],
+      "to": [
+        16,
+        8,
+        16
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        }
+      },
+      "name": "Cabinet 1",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        11,
+        0.3,
+        8
+      ],
+      "uuid": "518744f1-be2e-5b62-aa4e-dded23ca250b",
+      "color": 0,
+      "export": true
+    },
+    {
+      "from": [
+        0,
+        8,
+        8
+      ],
+      "to": [
+        16,
+        8.5,
+        16
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 14
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 14
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 14
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 14
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 13
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 12
+        }
+      },
+      "name": "Worktop 2",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        0,
+        8,
+        8
+      ],
+      "uuid": "ad961d6a-46d1-5d32-a4db-21c5e4873751",
+      "color": 1,
+      "export": true
+    },
+    {
+      "from": [
+        0,
+        0,
+        15.8
+      ],
+      "to": [
+        11,
+        8,
+        16
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        }
+      },
+      "name": "Back panel 3",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        0,
+        0,
+        15.8
+      ],
+      "uuid": "165e1e74-a36e-56e9-adc1-207c1f41e2b8",
+      "color": 2,
+      "export": true
+    },
+    {
+      "from": [
+        0,
+        0,
+        8
+      ],
+      "to": [
+        0.4,
+        8,
+        8.5
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 5
+        }
+      },
+      "name": "End leg 4",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        0,
+        0,
+        8
+      ],
+      "uuid": "798fc374-02fe-53fc-8c43-7bcfe5da5d2b",
+      "color": 3,
+      "export": true
+    },
+    {
+      "from": [
+        10.8,
+        0,
+        7.8
+      ],
+      "to": [
+        16.1,
+        0.3,
+        16
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 6
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 6
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 6
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 6
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 6
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 6
+        }
+      },
+      "name": "Plinth 5",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        10.8,
+        0,
+        7.8
+      ],
+      "uuid": "7223a9ab-bee4-5d4a-9377-a7e083f126b2",
+      "color": 4,
+      "export": true
+    },
+    {
+      "from": [
+        13,
+        8.5,
+        13.6
+      ],
+      "to": [
+        15,
+        8.6,
+        15.6
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 9
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 9
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 9
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 9
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 10
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 11
+        }
+      },
+      "name": "Lab notes 6",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        13,
+        8.5,
+        13.6
+      ],
+      "uuid": "c2b271c3-f3e3-59a3-9417-25d94d47c318",
+      "color": 5,
+      "export": true,
+      "rotation": [
+        0,
+        22.5,
+        0
+      ],
+      "rescale": false
+    },
+    {
+      "from": [
+        13,
+        8.6,
+        12.9
+      ],
+      "to": [
+        15.1,
+        8.7,
+        15.1
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 9
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 9
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 9
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 9
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 10
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 11
+        }
+      },
+      "name": "Lab notes 7",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        13,
+        8.6,
+        12.9
+      ],
+      "uuid": "6f33a0bf-8b74-5c38-9ec4-f13431b57b80",
+      "color": 6,
+      "export": true
+    },
+    {
+      "from": [
+        13,
+        8.7,
+        13
+      ],
+      "to": [
+        15,
+        8.8,
+        15
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 9
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 9
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 9
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 9
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 10
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 11
+        }
+      },
+      "name": "Lab notes 8",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        13,
+        8.7,
+        13
+      ],
+      "uuid": "83de1e73-81b1-5685-8dd1-7467352e1398",
+      "color": 7,
+      "export": true
+    },
+    {
+      "from": [
+        12.8,
+        8.8,
+        13.5
+      ],
+      "to": [
+        14.8,
+        8.9,
+        15.5
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 9
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 9
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 9
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 9
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 10
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 11
+        }
+      },
+      "name": "Lab notes 9",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        12.8,
+        8.8,
+        13.5
+      ],
+      "uuid": "53673f8f-31e4-5c2a-bee5-1ea5f7cd0a81",
+      "color": 0,
+      "export": true,
+      "rotation": [
+        0,
+        22.5,
+        0
+      ],
+      "rescale": false
+    },
+    {
+      "from": [
+        13,
+        8.5,
+        9
+      ],
+      "to": [
+        15,
+        8.9,
+        11.7
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 9
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 9
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 9
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 9
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 10
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 11
+        }
+      },
+      "name": "Lab notes 10",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        13,
+        8.5,
+        9
+      ],
+      "uuid": "86473b66-51ad-5124-8563-29b3ed8e299e",
+      "color": 1,
+      "export": true
+    },
+    {
+      "from": [
+        1,
+        8.5,
+        9
+      ],
+      "to": [
+        3,
+        8.6,
+        11
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 7
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 7
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 7
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 7
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 8
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 8
+        }
+      },
+      "name": "Lab notes 11",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        1,
+        8.5,
+        9
+      ],
+      "uuid": "0b529a1a-4f75-5907-80b9-4081e9df57ac",
+      "color": 2,
+      "export": true,
+      "rotation": [
+        0,
+        22.5,
+        0
+      ],
+      "rescale": false
+    },
+    {
+      "from": [
+        1,
+        8.6,
+        9
+      ],
+      "to": [
+        2.9,
+        8.7,
+        11
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 9
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 9
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 9
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 9
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 11
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 11
+        }
+      },
+      "name": "Lab notes 12",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        1,
+        8.6,
+        9
+      ],
+      "uuid": "a82e510c-be64-534f-85f9-de3e8c2c57fa",
+      "color": 3,
+      "export": true,
+      "rotation": [
+        0,
+        22.5,
+        0
+      ],
+      "rescale": false
+    },
+    {
+      "from": [
+        1,
+        8.7,
+        9
+      ],
+      "to": [
+        2.9,
+        8.8,
+        11
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 9
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 9
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 9
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 9
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 11
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 11
+        }
+      },
+      "name": "Lab notes 13",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        1,
+        8.7,
+        9
+      ],
+      "uuid": "26fc5dfa-daae-510a-98ef-7b6231458311",
+      "color": 4,
+      "export": true,
+      "rotation": [
+        0,
+        22.5,
+        0
+      ],
+      "rescale": false
+    },
+    {
+      "from": [
+        1,
+        8.8,
+        9
+      ],
+      "to": [
+        3,
+        8.9,
+        11
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 7
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 7
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 7
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 7
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 8
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 8
+        }
+      },
+      "name": "Lab notes 14",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        1,
+        8.8,
+        9
+      ],
+      "uuid": "8803cc91-7328-5596-9f00-e81d2251904d",
+      "color": 5,
+      "export": true,
+      "rotation": [
+        0,
+        22.5,
+        0
+      ],
+      "rescale": false
+    },
+    {
+      "from": [
+        1.1,
+        8.6,
+        9.7
+      ],
+      "to": [
+        1.2,
+        8.8,
+        11.7
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 7
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 7
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 7
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 7
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 7
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 7
+        }
+      },
+      "name": "Lab notes 15",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        -0.7,
+        8.7,
+        9.7
+      ],
+      "uuid": "10dbd2c8-e792-5b22-94bb-27e4c0c258f7",
+      "color": 6,
+      "export": true,
+      "rotation": [
+        0,
+        22.5,
+        0
+      ],
+      "rescale": false
+    },
+    {
+      "from": [
+        1,
+        8.5,
+        13
+      ],
+      "to": [
+        4,
+        11.5,
+        15
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 4
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 9
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 4
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 4
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 9
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 4
+        }
+      },
+      "name": "Lab notes 16",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        1,
+        8.5,
+        13
+      ],
+      "uuid": "c31bc6b7-f9c2-5fb3-b13f-9c5c4ecea040",
+      "color": 7,
+      "export": true,
+      "rotation": [
+        0,
+        -22.5,
+        0
+      ],
+      "rescale": false
+    },
+    {
+      "from": [
+        4,
+        8.5,
+        14
+      ],
+      "to": [
+        7,
+        11.5,
+        16
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 9
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        }
+      },
+      "name": "Lab notes 17",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        4,
+        8.5,
+        14
+      ],
+      "uuid": "587eab69-e69c-5cd2-a542-9b827f9b697a",
+      "color": 0,
+      "export": true
+    }
+  ],
+  "groups": [],
+  "outliner": [
+    "518744f1-be2e-5b62-aa4e-dded23ca250b",
+    "ad961d6a-46d1-5d32-a4db-21c5e4873751",
+    "165e1e74-a36e-56e9-adc1-207c1f41e2b8",
+    "798fc374-02fe-53fc-8c43-7bcfe5da5d2b",
+    "7223a9ab-bee4-5d4a-9377-a7e083f126b2",
+    "c2b271c3-f3e3-59a3-9417-25d94d47c318",
+    "6f33a0bf-8b74-5c38-9ec4-f13431b57b80",
+    "83de1e73-81b1-5685-8dd1-7467352e1398",
+    "53673f8f-31e4-5c2a-bee5-1ea5f7cd0a81",
+    "86473b66-51ad-5124-8563-29b3ed8e299e",
+    "0b529a1a-4f75-5907-80b9-4081e9df57ac",
+    "a82e510c-be64-534f-85f9-de3e8c2c57fa",
+    "26fc5dfa-daae-510a-98ef-7b6231458311",
+    "8803cc91-7328-5596-9f00-e81d2251904d",
+    "10dbd2c8-e792-5b22-94bb-27e4c0c258f7",
+    "c31bc6b7-f9c2-5fb3-b13f-9c5c4ecea040",
+    "587eab69-e69c-5cd2-a542-9b827f9b697a"
+  ],
+  "textures": [
+    {
+      "name": "book_green.png",
+      "id": "book_green",
+      "folder": "block/laboratory_table",
+      "namespace": "sculk_analyzer",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "uuid": "8f31718d-63ad-5f07-9e4c-17ee834ef7d4",
+      "mode": "bitmap",
+      "saved": false,
+      "visible": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAqElEQVR4nGNIq836Ty62CrT7zwBiOIS7gHFAesh/35RAgtgr0Q9MYxiArghkILKhMDZMDqcByArRxZANxTAApAGEL5xahxfj9AJMAqQoqjANKwbJwVyFNRBBmJALcBoA8yNIUVFTIQpG9wII4wxEYlyA0wBi0wLWaMQW5+iJB1mcJBfAEg/RCckLGlC4nI/TBTBNyE5GdhWyS3CmRHR/4woHsAEgghIMALN8J2hHe/kKAAAAAElFTkSuQmCC"
+    },
+    {
+      "name": "cabinet_drawers.png",
+      "id": "cabinet_drawers",
+      "folder": "block/laboratory_table/v210",
+      "namespace": "sculk_analyzer",
+      "width": 16,
+      "height": 32,
+      "uv_width": 16,
+      "uv_height": 16,
+      "uuid": "856b5af4-bfb5-5ea4-98c9-236e776fc2d8",
+      "mode": "bitmap",
+      "saved": false,
+      "visible": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAgCAYAAAAbifjMAAAApElEQVR42mN4cmP/f3Kxq5f3fwYQ48CW2f/3bpwBxiD2kR3z4TRIDETD2CBxmHq4AfMmVZKFUQx4fH0f0XjVvFbsBhzfvYgojNOAPx+uwzFZBlDsApiCNw9OYMVEG2Dr5IwV088AisNgYAwACZKCMQygKC/AchgyhuVIWG6EsZHlUQyAZVkYRjcMXWw0O49m59HsTOvsjJzrcGVjGBtsAIigBAMANAfKwhVFME0AAAAASUVORK5CYII="
+    },
+    {
+      "name": "cabinet_end.png",
+      "id": "cabinet_end",
+      "folder": "block/laboratory_table/v210",
+      "namespace": "sculk_analyzer",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "uuid": "13e77728-4193-54b9-99f7-2c431706d6d0",
+      "mode": "bitmap",
+      "saved": false,
+      "visible": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoklEQVR42qVSQQqEMBDziT7CRfDoTXZhb4LgwQ/4VqVCShpTK3pIbe2QSdKp1uW7PUX/qbcqbKZfe2Acmvid/108hz3fAwlBKAJQwGcmtwQ5aFcmTgggm7uyGmcnEnBhTgWQzaAkW/8nFlxwV+EVLZQsFS1gBlx3qEsUqDS15O5PBPp0zpbmYkdZC1m+qosE6tEFBtms8NYou6cEyUEQljfYAZnbac9Y8zMZAAAAAElFTkSuQmCC"
+    },
+    {
+      "name": "cabinet_side.png",
+      "id": "cabinet_side",
+      "folder": "block/laboratory_table/v210",
+      "namespace": "sculk_analyzer",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "uuid": "6cfa39c3-89ed-5e46-aa5f-935da7f3fe3a",
+      "mode": "bitmap",
+      "saved": false,
+      "visible": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAp0lEQVR42qVTQQqEMAz0tz5CFPbiXREEQdijV19YSWFkmk5cWA+xaUymM0nbnMec/rWxb1Njzr4M2bapS9/1k1fEYBb3sRvAF9keBX7lnIoBF2LPwObDCgAk+VOUFM6tGHBCVMxxKUEBeDAwlVNQXYcP7ZUE/qFAmBWzLAC8PsWKGyibyCCRbnmRotMVwOMUonGqm/pzCtG74HgBwJN4ksHMMoB93tgF6qWsG+MmeS0AAAAASUVORK5CYII="
+    },
+    {
+      "name": "folder_cover.png",
+      "id": "folder_cover",
+      "folder": "block/laboratory_table",
+      "namespace": "sculk_analyzer",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "uuid": "32d43290-bb8f-5584-9d65-345d3be5470c",
+      "mode": "bitmap",
+      "saved": false,
+      "visible": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAr0lEQVR4nGNoKYr5Ty6OcDP4zwBixPmYgXFejNv/7Ejn/xlhDmA2CIPYMDEQDVMDwhgGwCRgBiDzYWxkQ7AagK4YmY9sKFYDYE6+cGodXgwzDKcLQIqiCtOwYpAczFU4w4CQC3CGAUwCpKioqRAFIxtAsQtABoAw3nSAHv/IMYHTAHSF6NGGHqV40wGyK2AGEUwH2VgSDDYDYXy8YYBsE7rBeJMyOkbPFxiZCURQggF2JithavoDsgAAAABJRU5ErkJggg=="
+    },
+    {
+      "name": "frame_dark.png",
+      "id": "frame_dark",
+      "folder": "block/laboratory_table/v210",
+      "namespace": "sculk_analyzer",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "uuid": "531e02aa-7046-56fd-a5d2-6408ed3b9834",
+      "mode": "bitmap",
+      "saved": false,
+      "visible": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAApElEQVR42qVSsQ2AMAzjHAYGDkACqUgMjAwM/H9HUZBcuW4KAgbT0GAnTmi2/Yhf0XZ9bCwYwxLDsl4nMExzipGzO4txZgIgMJFjD64Aw6poZ5yrdgCiCnBs3yUBkOGPhTxbuM8E1IJH1g4fZ/AkVljw1qgz4PckoHu+Wx3yhQWu7M3DEy4EuAMlYEOMzEJtiJzjTjIL+hvrWStQDPEtLgF7/MEJX5XG81s3/XkAAAAASUVORK5CYII="
+    },
+    {
+      "name": "frame_edge.png",
+      "id": "frame_edge",
+      "folder": "block/laboratory_table/v210",
+      "namespace": "sculk_analyzer",
+      "width": 16,
+      "height": 8,
+      "uv_width": 16,
+      "uv_height": 16,
+      "uuid": "76c84663-70b2-5cb5-905e-6dce89c234b4",
+      "mode": "bitmap",
+      "saved": false,
+      "visible": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAICAYAAADwdn+XAAAAaUlEQVR42mOoKsn6Ty7297T/zwBipCWEYeDk2OD/mcmRYAxiI8uBxEA0igEwRSAaWQO6ZhgfZAjcAJgmGIbZjO4adFdgGICsGNkwmAZkg1EMQFaAbiO67cheghuArhjZFlxhADcARFCCAQlhDEApctwVAAAAAElFTkSuQmCC"
+    },
+    {
+      "name": "notebook_binding.png",
+      "id": "notebook_binding",
+      "folder": "block/laboratory_table",
+      "namespace": "sculk_analyzer",
+      "width": 16,
+      "height": 8,
+      "uv_width": 16,
+      "uv_height": 16,
+      "uuid": "066700b2-c9e4-5622-a10c-3b5666c76556",
+      "mode": "bitmap",
+      "saved": false,
+      "visible": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAICAYAAADwdn+XAAAAY0lEQVR4nGNwiYn6Ty6WNjb8zwBiGHq6/9dzcwHTMIzOh2ETHy8wBrFRDMCGQYbAFGOTQzEAphCZRnYFujiIxuoFEzQbsbkApxdAhmALC2wuQTEA3bnYXARzNkwcHgYgghIMAI1g3sCDq8eZAAAAAElFTkSuQmCC"
+    },
+    {
+      "name": "notebook_cover.png",
+      "id": "notebook_cover",
+      "folder": "block/laboratory_table/v210",
+      "namespace": "sculk_analyzer",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "uuid": "99aebf10-db6c-5b6c-9f69-c523e1b0c50a",
+      "mode": "bitmap",
+      "saved": false,
+      "visible": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAqUlEQVR42mOwykj5Ty7msTL7zwBiCDnYgLGCnxcYy3i5/VcO9AXTID6IDaNhGCSHYQBMIbImdD6yOIYBMJthrsDFh4lhdQEIzzpxBC/GawBIAqTIIi0JKwbJwVyDMxAJuQBnGMACCaTIu7IUBaMbQDsXIKcDXFFJVDQiRx22BIU3FmAasGFkNVhdgKwYPSERTMrIGtH9jJw38AYiekZCNhA5TOAuABGUYACPXeJXkn96uwAAAABJRU5ErkJggg=="
+    },
+    {
+      "name": "paper_edges.png",
+      "id": "paper_edges",
+      "folder": "block/laboratory_table",
+      "namespace": "sculk_analyzer",
+      "width": 16,
+      "height": 8,
+      "uv_width": 16,
+      "uv_height": 16,
+      "uuid": "469e4828-aacb-5fa4-b7fb-842c273c2ec1",
+      "mode": "bitmap",
+      "saved": false,
+      "visible": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAICAYAAADwdn+XAAAAZElEQVR4nGO4enbz/5sXt/8H0dfPbwXTMDEQH5lGVwfiM8AUICtGVgSTQ1aDbCjD1g2z/lOC4S5AdgmyV9BdgC7HgOxnZMOQNSMbjm4o5V7AFjDo3kF3PjIbaxigxwa6ZmQvAgAc0KGomRdc3AAAAABJRU5ErkJggg=="
+    },
+    {
+      "name": "paper_notes.png",
+      "id": "paper_notes",
+      "folder": "block/laboratory_table",
+      "namespace": "sculk_analyzer",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "uuid": "2d640ddd-bb9e-598a-9a47-300e2d5a7062",
+      "mode": "bitmap",
+      "saved": false,
+      "visible": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAArUlEQVR4nGP4+vbCf3LxwZ3z/jOAGA9u7Pz/6Nbu//eubQdjEB9Gg8SRaWR5FAOwYWyaYQaAMNwAmIKw7GS8GOZKrC5ANhmkEGYoNgxTi+EFZI3oBqLTKC6ASUyY3EgUxvACsm3INqGzkV0JwhheINZ2jFhADxxc0YnORvECCJMdBrj8i8vvOKNxAgF/1yyeAsZYUyK67cjhAWKD5HEagJ5JsAUastNRDAARlGAARZlDhyVEXmwAAAAASUVORK5CYII="
+    },
+    {
+      "name": "paper_plain.png",
+      "id": "paper_plain",
+      "folder": "block/laboratory_table",
+      "namespace": "sculk_analyzer",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "uuid": "3d3d1aee-dece-5711-a4bc-000ae0001c92",
+      "mode": "bitmap",
+      "saved": false,
+      "visible": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAo0lEQVR4nKVSMQqAMAzs/x/hN0Sc/IGTiIMUd0fnSoTI9ZJQ0CFtSJpLctd0nXP5atPQlSTOsY0lr0PZl/652STu5VwA8blAY3hXAPyQp1Ff8vjmBWB07YCmMQQxE3BH9hmkmsDr5hVizKzAPKCPJBsVIplYRp7MAESrRORW/wCTLRI1HqrAU/A/MCRmpyBSAtdtTsAq8KqujK2/gLw8AHL8sRsy72zi4Gh03wAAAABJRU5ErkJggg=="
+    },
+    {
+      "name": "underside.png",
+      "id": "underside",
+      "folder": "block/laboratory_table",
+      "namespace": "sculk_analyzer",
+      "width": 32,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "uuid": "43000d7b-76bb-5e72-8884-52f6235312f5",
+      "mode": "bitmap",
+      "saved": false,
+      "visible": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAQCAYAAAB3AH1ZAAAA9klEQVR4nMWVwQrCMBBE+31ePfQkCIJQURC8euifRyKsTCazE3vqYdt0u0ledifJ9F5fZS87zocy1cbyOJfr7fR9h92fl87H/tqOd7TRrwz7NAABEYY+nBi/GZJBeAEM3gEgBA8QnaoPV6H6YkwG0QCoCdk4Ey69o7jwdwBbTGlmFJMCqDRiPTMxckkYBDOrsiMBnGicVpx2GMoCsMCU6JT6XSl4vPhOM/DPPlard6VSvkaEbtIRBP9z/+U2dIp1qkax8sR8YPECmxKo9EWdt2RGnaAuTh7FaiCEye6B7BjmLY0xPwC1TVyNcdCszu5OaADqY0/7AIJaZ+X8acYEAAAAAElFTkSuQmCC"
+    },
+    {
+      "name": "worktop.png",
+      "id": "worktop",
+      "folder": "block/laboratory_table/v210",
+      "namespace": "sculk_analyzer",
+      "width": 64,
+      "height": 32,
+      "uv_width": 16,
+      "uv_height": 16,
+      "uuid": "fe1cdd38-af32-5371-976f-eb744a3f653a",
+      "mode": "bitmap",
+      "saved": false,
+      "visible": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAYAAACinX6EAAABWklEQVR42u1ZwQrCMAzdBwoevQsevQhehImCgx08+C2CR79tkkEkTZOOodZtb4eMkLZp+tamSVPcn48GlRarZVMQc75emmN9Cohkh6o025ioXfM8jnmpT8uon9ThzS/7MS/btC16Tksv8UkALBDkZCTT47QR3qJ5rKVb9rdkFvByUdrOlH1vAFiwK/cQxD8gAIDQQQIg2AF8plAAMI/AvwGobnVLuQCIjkDKB+Q0Lgfxjp+8E/R+XAQAe0VoH4B0DbLPGxUA3/RDEQC5jsBQnGkUB7AA5QhEuQALZic4R4LAuQB0NjgDgO4EEQEIAiHE94Be6fDkAyFGZEzh7KdOcNDJ0K9Bhg+FTQDG/CDSd8ckQ+H1djNpcuMA6CcxXeKySk1aJsteXn3PKlFZ/b3x3vyWPamymtbF46NbwCpWSoUaFKmsazGWXllf7NKji6QWsF2L17paAOiDTC+WWFu7FHUxbgAAAABJRU5ErkJggg=="
+    },
+    {
+      "name": "worktop_edge.png",
+      "id": "worktop_edge",
+      "folder": "block/laboratory_table/v210",
+      "namespace": "sculk_analyzer",
+      "width": 32,
+      "height": 4,
+      "uv_width": 16,
+      "uv_height": 16,
+      "uuid": "daeade0e-62a4-59a2-8611-65f7650cd046",
+      "mode": "bitmap",
+      "saved": false,
+      "visible": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAECAYAAADvRz3UAAAAUklEQVR42mO4cHzt/4HEDLcv7v5/6sAqMD6+dzmcfWTXEjAfRuPCIHlkNTBzYGx0c5DpDcsmQBwAMwRmOcwQdMvxiSMbjE0dzA5ku8AOABEDiQF9oo9I6X69BAAAAABJRU5ErkJggg=="
+    }
+  ]
+}

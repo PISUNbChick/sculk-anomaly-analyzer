@@ -1,11 +1,22 @@
-# Sculk Anomaly Analyzer 2.0.1
+# Sculk Anomaly Analyzer 2.1.0
 
 Fabric | Minecraft Java Edition | English and Russian
 
 | Minecraft | Mod version | JDK | Fabric Loader | Fabric API | Gradle |
 | --- | --- | --- | --- | --- | --- |
-| 1.20.1 | 2.0.1+1.20.1 | 17 | 0.16.14 | 0.92.1+1.20.1 | 8.8 |
-| 26.3 | 2.0.1+26.3 | 25 | 0.20.1 | 0.170.0+26.3 | 9.6.0 |
+| 1.20.1 | 2.1.0+1.20.1 | 17 | 0.16.14 | 0.92.1+1.20.1 | 8.8 |
+| 26.3 | 2.1.0+26.3 | 25 | 0.20.1 | 0.170.0+26.3 | 9.6.0 |
+
+## New in 2.1.0
+
+- The modular research PC keeps its original CRT and animated trace. The tower, keyboard, and mouse have clearer controls and a matching finish.
+- The three-block laboratory table keeps its open center, paper stacks, books, and free workspace. The microscope, sensor, and suppressor now share the same cream, graphite, and copper details.
+- The handheld scanner has a brighter teal screen and sits higher in first-person view. The journal keeps its original cover symbol and bookmark.
+- The monitoring station now has a CRT map display, a two-row keyboard, tuning knobs, status lights, and rear connectors. Right-click it for the live sensor report.
+- The seismograph keeps its two dials and animated trace. A paper chart and rollers now sit on top.
+- The containment chamber has clear front and side windows, a braced frame, and a sample platform. The two-block chamber, legacy single block, and inventory icon share the same design.
+
+The 2.1.0 models and pixel art are AI-assisted revisions based on Insuryx's original Blockbench work and existing mod textures.
 
 ## Installation
 

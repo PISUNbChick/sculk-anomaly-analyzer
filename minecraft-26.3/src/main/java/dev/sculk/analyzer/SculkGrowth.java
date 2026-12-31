@@ -36,6 +36,8 @@ final class SculkGrowth {
             WORLDS.computeIfAbsent(world, w -> new SculkGrowth()).offer(pos);
     }
 
+    int pendingCount() { return queue.size(); }
+
     void offer(BlockPos pos) {
         if (known.add(pos)) {
             if (queue.size() == CAPACITY) known.remove(queue.removeFirst());

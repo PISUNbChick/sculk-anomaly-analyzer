@@ -60,8 +60,10 @@ final class SeismographBlock extends BaseEntityBlock {
     static SeismographBlock SENSOR;
     static Item SENSOR_ITEM;
     private final boolean remoteSensor;
-    private static final VoxelShape NS = box(2.8,0,4.7,13.2,4,11.2);
-    private static final VoxelShape EW = box(4.8,0,2.8,11.3,4,13.2);
+    private static final java.util.Map<Direction,VoxelShape> RECORDER_SHAPES = OrientedShapes.fromNorth(
+            new double[]{2.75,0,4.75,13.25,4,11.25},
+            new double[]{3.5,.5,4.125,12.5,3.5,4.75},
+            new double[]{4.625,4,5.75,11.375,4.875,10.5});
     private static final WeakHashMap<ServerPlayer, Long> lastRead = new WeakHashMap<>();
 
     static Item register() {
@@ -102,7 +104,7 @@ final class SeismographBlock extends BaseEntityBlock {
     }
     @Override public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext ctx) {
         if (remoteSensor) return MODEL_SHAPES.get(state.getValue(BlockStateProperties.HORIZONTAL_FACING));
-        return state.getValue(BlockStateProperties.HORIZONTAL_FACING).getAxis()==Direction.Axis.X ? EW : NS;
+        return RECORDER_SHAPES.get(state.getValue(BlockStateProperties.HORIZONTAL_FACING));
     }
     @Override public RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
     @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state) { return new Recorder(pos,state); }

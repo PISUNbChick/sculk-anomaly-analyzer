@@ -12,11 +12,12 @@ import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.world.*;
 
 final class ChamberTop extends Block {
-    static final java.util.Map<Direction,VoxelShape> SHAPES=OrientedShapes.fromNorth(
-        new double[]{3.06,0,3.53,13.19,12.52,10.69},
-        new double[]{1.83,12.51,3.17,14.17,14.31,11.22},
-        new double[]{2.44,14.3,3.88,13.56,14.58,10.33},
-        new double[]{5.53,14.48,5.49,10.23,16,9.08});
+    static final java.util.Map<Direction,VoxelShape> SHAPES = OrientedShapes.fromNorth(
+            new double[]{2.375,0,2.875,13.625,11.5,13.25},
+            new double[]{2,11.5,3,14,12,13},
+            new double[]{1.5,12,2.125,14.5,14,13.5},
+            new double[]{2,14,3,14,14.5,13},
+            new double[]{5.5,14.5,5.5,10.5,16,10.5});
     ChamberTop(){
         super(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK).strength(3).nonOpaque().luminance(s->2).pistonBehavior(PistonBehavior.BLOCK));
         setDefaultState(getDefaultState().with(Properties.HORIZONTAL_FACING,Direction.NORTH));

@@ -211,10 +211,10 @@ public final class EquipmentGameTest implements FabricGameTest {
             if(!world.getBlockState(absolute.up()).isOf(stationBlock))throw new AssertionError("Equipment could not coexist");
             var upper=ContainmentChamber.TOP.getDefaultState().with(states,facing).getCollisionShape(world,absolute.up()).getBoundingBox();
             double widthBox=upper.maxX-upper.minX,depth=upper.maxZ-upper.minZ;
-            if(facing.getAxis()==Direction.Axis.Z ? widthBox<.75||depth>.55 : depth<.75||widthBox>.55)
+            if(facing.getAxis()==Direction.Axis.Z ? widthBox!=13.0/16||depth!=11.375/16 : depth!=13.0/16||widthBox!=11.375/16)
                 throw new AssertionError("Wide chamber roof collision "+facing);
             var lower=ContainmentChamber.BLOCK.getDefaultState().with(states,facing).with(ContainmentChamber.TALL,true).getCollisionShape(world,absolute).getBoundingBox();
-            if((facing.getAxis()==Direction.Axis.Z?lower.maxX-lower.minX:lower.maxZ-lower.minZ)<.98)
+            if((facing.getAxis()==Direction.Axis.Z?lower.maxX-lower.minX:lower.maxZ-lower.minZ)!=15.0/16)
                 throw new AssertionError("Wide chamber base collision "+facing);
             BlockPos target=iteration==0?left:iteration==1?absolute:right;
             boolean drops=iteration!=3;

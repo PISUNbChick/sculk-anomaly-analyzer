@@ -1,22 +1,22 @@
 {
   "ambientocclusion": true,
   "textures": {
-    "frame_dark": "sculk_analyzer:block/laboratory_table/frame_dark",
-    "frame_edge": "sculk_analyzer:block/laboratory_table/frame_edge",
-    "cabinet_side": "sculk_analyzer:block/laboratory_table/cabinet_side",
-    "cabinet_end": "sculk_analyzer:block/laboratory_table/cabinet_end",
-    "cabinet_drawers": "sculk_analyzer:block/laboratory_table/cabinet_drawers",
-    "worktop": "sculk_analyzer:block/laboratory_table/worktop",
-    "worktop_edge": "sculk_analyzer:block/laboratory_table/worktop_edge",
+    "frame_dark": "sculk_analyzer:block/laboratory_table/v210/frame_dark",
+    "frame_edge": "sculk_analyzer:block/laboratory_table/v210/frame_edge",
+    "cabinet_side": "sculk_analyzer:block/laboratory_table/v210/cabinet_side",
+    "cabinet_end": "sculk_analyzer:block/laboratory_table/v210/cabinet_end",
+    "cabinet_drawers": "sculk_analyzer:block/laboratory_table/v210/cabinet_drawers",
+    "worktop": "sculk_analyzer:block/laboratory_table/v210/worktop",
+    "worktop_edge": "sculk_analyzer:block/laboratory_table/v210/worktop_edge",
     "underside": "sculk_analyzer:block/laboratory_table/underside",
     "paper_plain": "sculk_analyzer:block/laboratory_table/paper_plain",
     "paper_notes": "sculk_analyzer:block/laboratory_table/paper_notes",
     "paper_edges": "sculk_analyzer:block/laboratory_table/paper_edges",
-    "notebook_cover": "sculk_analyzer:block/laboratory_table/notebook_cover",
+    "notebook_cover": "sculk_analyzer:block/laboratory_table/v210/notebook_cover",
     "folder_cover": "sculk_analyzer:block/laboratory_table/folder_cover",
     "book_green": "sculk_analyzer:block/laboratory_table/book_green",
     "notebook_binding": "sculk_analyzer:block/laboratory_table/notebook_binding",
-    "particle": "sculk_analyzer:block/laboratory_table/frame_dark"
+    "particle": "sculk_analyzer:block/laboratory_table/v210/frame_dark"
   },
   "elements": [
     {
@@ -86,7 +86,8 @@
           ],
           "texture": "#cabinet_end"
         }
-      }
+      },
+      "name": "Cabinet 1"
     },
     {
       "from": [
@@ -155,7 +156,8 @@
           ],
           "texture": "#underside"
         }
-      }
+      },
+      "name": "Worktop 2"
     },
     {
       "from": [
@@ -224,7 +226,8 @@
           ],
           "texture": "#frame_dark"
         }
-      }
+      },
+      "name": "Back panel 3"
     },
     {
       "from": [
@@ -293,7 +296,8 @@
           ],
           "texture": "#frame_dark"
         }
-      }
+      },
+      "name": "End leg 4"
     },
     {
       "from": [
@@ -362,7 +366,8 @@
           ],
           "texture": "#frame_edge"
         }
-      }
+      },
+      "name": "Plinth 5"
     },
     {
       "from": [
@@ -441,7 +446,8 @@
         "axis": "y",
         "angle": 22.5,
         "rescale": false
-      }
+      },
+      "name": "Lab notes 6"
     },
     {
       "from": [
@@ -510,7 +516,8 @@
           ],
           "texture": "#paper_plain"
         }
-      }
+      },
+      "name": "Lab notes 7"
     },
     {
       "from": [
@@ -579,7 +586,8 @@
           ],
           "texture": "#paper_plain"
         }
-      }
+      },
+      "name": "Lab notes 8"
     },
     {
       "from": [
@@ -658,7 +666,8 @@
         "axis": "y",
         "angle": 22.5,
         "rescale": false
-      }
+      },
+      "name": "Lab notes 9"
     },
     {
       "from": [
@@ -727,7 +736,8 @@
           ],
           "texture": "#paper_plain"
         }
-      }
+      },
+      "name": "Lab notes 10"
     },
     {
       "from": [
@@ -806,7 +816,8 @@
         "axis": "y",
         "angle": 22.5,
         "rescale": false
-      }
+      },
+      "name": "Lab notes 11"
     },
     {
       "from": [
@@ -885,7 +896,8 @@
         "axis": "y",
         "angle": 22.5,
         "rescale": false
-      }
+      },
+      "name": "Lab notes 12"
     },
     {
       "from": [
@@ -964,7 +976,8 @@
         "axis": "y",
         "angle": 22.5,
         "rescale": false
-      }
+      },
+      "name": "Lab notes 13"
     },
     {
       "from": [
@@ -1043,7 +1056,8 @@
         "axis": "y",
         "angle": 22.5,
         "rescale": false
-      }
+      },
+      "name": "Lab notes 14"
     },
     {
       "from": [
@@ -1122,7 +1136,8 @@
         "axis": "y",
         "angle": 22.5,
         "rescale": false
-      }
+      },
+      "name": "Lab notes 15"
     },
     {
       "from": [
@@ -1201,7 +1216,8 @@
         "axis": "y",
         "angle": -22.5,
         "rescale": false
-      }
+      },
+      "name": "Lab notes 16"
     },
     {
       "from": [
@@ -1270,7 +1286,8 @@
           ],
           "texture": "#book_green"
         }
-      }
+      },
+      "name": "Lab notes 17"
     }
   ],
   "parent": "minecraft:block/block"

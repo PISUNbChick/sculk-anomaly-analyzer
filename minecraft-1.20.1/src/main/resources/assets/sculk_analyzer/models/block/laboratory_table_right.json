@@ -2,24 +2,24 @@
   "parent": "minecraft:block/block",
   "ambientocclusion": true,
   "textures": {
-    "0": "sculk_analyzer:block/laboratory_table/frame_dark",
-    "1": "sculk_analyzer:block/laboratory_table/frame_edge",
-    "2": "sculk_analyzer:block/laboratory_table/cabinet_side",
-    "3": "sculk_analyzer:block/laboratory_table/cabinet_end",
-    "4": "sculk_analyzer:block/laboratory_table/cabinet_drawers",
-    "5": "sculk_analyzer:block/laboratory_table/worktop",
-    "6": "sculk_analyzer:block/laboratory_table/worktop_edge",
+    "0": "sculk_analyzer:block/laboratory_table/v210/frame_dark",
+    "1": "sculk_analyzer:block/laboratory_table/v210/frame_edge",
+    "2": "sculk_analyzer:block/laboratory_table/v210/cabinet_side",
+    "3": "sculk_analyzer:block/laboratory_table/v210/cabinet_end",
+    "4": "sculk_analyzer:block/laboratory_table/v210/cabinet_drawers",
+    "5": "sculk_analyzer:block/laboratory_table/v210/worktop",
+    "6": "sculk_analyzer:block/laboratory_table/v210/worktop_edge",
     "7": "sculk_analyzer:block/laboratory_table/underside",
     "8": "sculk_analyzer:block/laboratory_table/paper_plain",
     "9": "sculk_analyzer:block/laboratory_table/paper_notes",
     "10": "sculk_analyzer:block/laboratory_table/paper_edges",
-    "11": "sculk_analyzer:block/laboratory_table/notebook_cover",
+    "11": "sculk_analyzer:block/laboratory_table/v210/notebook_cover",
     "12": "sculk_analyzer:block/laboratory_table/folder_cover",
     "13": "sculk_analyzer:block/laboratory_table/book_green",
     "14": "sculk_analyzer:block/laboratory_table/notebook_binding",
-    "15": "sculk_analyzer:block/laboratory_table/worktop_full",
-    "16": "sculk_analyzer:block/laboratory_table/cabinet_drawers_tall",
-    "particle": "sculk_analyzer:block/laboratory_table/frame_dark"
+    "15": "sculk_analyzer:block/laboratory_table/v210/worktop_full",
+    "16": "sculk_analyzer:block/laboratory_table/v210/cabinet_drawers_tall",
+    "particle": "sculk_analyzer:block/laboratory_table/v210/frame_dark"
   },
   "elements": [
     {
@@ -89,7 +89,8 @@
           ],
           "texture": "#3"
         }
-      }
+      },
+      "name": "Cabinet 1"
     },
     {
       "from": [
@@ -149,7 +150,8 @@
           ],
           "texture": "#7"
         }
-      }
+      },
+      "name": "Worktop 2"
     },
     {
       "from": [
@@ -209,7 +211,8 @@
           ],
           "texture": "#0"
         }
-      }
+      },
+      "name": "Back panel 3"
     },
     {
       "from": [
@@ -278,7 +281,8 @@
           ],
           "texture": "#1"
         }
-      }
+      },
+      "name": "Plinth 4"
     },
     {
       "from": [
@@ -357,7 +361,8 @@
           ],
           "texture": "#8"
         }
-      }
+      },
+      "name": "Lab notes 5"
     },
     {
       "from": [
@@ -426,7 +431,8 @@
           ],
           "texture": "#8"
         }
-      }
+      },
+      "name": "Lab notes 6"
     },
     {
       "from": [
@@ -495,7 +501,8 @@
           ],
           "texture": "#8"
         }
-      }
+      },
+      "name": "Lab notes 7"
     },
     {
       "from": [
@@ -574,7 +581,8 @@
           ],
           "texture": "#8"
         }
-      }
+      },
+      "name": "Lab notes 8"
     },
     {
       "from": [
@@ -643,7 +651,8 @@
           ],
           "texture": "#8"
         }
-      }
+      },
+      "name": "Lab notes 9"
     },
     {
       "from": [
@@ -722,7 +731,8 @@
           ],
           "texture": "#11"
         }
-      }
+      },
+      "name": "Lab notes 10"
     },
     {
       "from": [
@@ -801,7 +811,8 @@
           ],
           "texture": "#8"
         }
-      }
+      },
+      "name": "Lab notes 11"
     },
     {
       "from": [
@@ -880,7 +891,8 @@
           ],
           "texture": "#8"
         }
-      }
+      },
+      "name": "Lab notes 12"
     },
     {
       "from": [
@@ -959,7 +971,8 @@
           ],
           "texture": "#11"
         }
-      }
+      },
+      "name": "Lab notes 13"
     },
     {
       "from": [
@@ -1038,7 +1051,8 @@
           ],
           "texture": "#14"
         }
-      }
+      },
+      "name": "Lab notes 14"
     },
     {
       "from": [
@@ -1117,7 +1131,8 @@
           ],
           "texture": "#12"
         }
-      }
+      },
+      "name": "Lab notes 15"
     },
     {
       "from": [
@@ -1186,7 +1201,8 @@
           ],
           "texture": "#13"
         }
-      }
+      },
+      "name": "Lab notes 16"
     },
     {
       "from": [
@@ -1265,7 +1281,8 @@
           ],
           "texture": "#12"
         }
-      }
+      },
+      "name": "Lab notes 17"
     },
     {
       "from": [
@@ -1334,7 +1351,8 @@
           ],
           "texture": "#13"
         }
-      }
+      },
+      "name": "Lab notes 18"
     },
     {
       "from": [
@@ -1413,7 +1431,8 @@
           ],
           "texture": "#8"
         }
-      }
+      },
+      "name": "Lab notes 19"
     },
     {
       "from": [
@@ -1492,7 +1511,8 @@
           ],
           "texture": "#8"
         }
-      }
+      },
+      "name": "Lab notes 20"
     },
     {
       "from": [
@@ -1571,7 +1591,8 @@
           ],
           "texture": "#8"
         }
-      }
+      },
+      "name": "Lab notes 21"
     },
     {
       "from": [
@@ -1650,7 +1671,8 @@
           ],
           "texture": "#8"
         }
-      }
+      },
+      "name": "Lab notes 22"
     },
     {
       "from": [
@@ -1729,7 +1751,8 @@
           ],
           "texture": "#8"
         }
-      }
+      },
+      "name": "Lab notes 23"
     },
     {
       "from": [
@@ -1808,7 +1831,8 @@
           ],
           "texture": "#8"
         }
-      }
+      },
+      "name": "Lab notes 24"
     },
     {
       "from": [
@@ -1887,7 +1911,8 @@
           ],
           "texture": "#8"
         }
-      }
+      },
+      "name": "Lab notes 25"
     },
     {
       "from": [
@@ -1966,7 +1991,8 @@
           ],
           "texture": "#8"
         }
-      }
+      },
+      "name": "Lab notes 26"
     },
     {
       "from": [
@@ -2045,7 +2071,8 @@
           ],
           "texture": "#8"
         }
-      }
+      },
+      "name": "Lab notes 27"
     },
     {
       "from": [
@@ -2124,7 +2151,8 @@
           ],
           "texture": "#8"
         }
-      }
+      },
+      "name": "Lab notes 28"
     },
     {
       "from": [
@@ -2203,7 +2231,8 @@
           ],
           "texture": "#8"
         }
-      }
+      },
+      "name": "Lab notes 29"
     },
     {
       "from": [
@@ -2282,7 +2311,8 @@
           ],
           "texture": "#8"
         }
-      }
+      },
+      "name": "Lab notes 30"
     },
     {
       "from": [
@@ -2361,7 +2391,8 @@
           ],
           "texture": "#8"
         }
-      }
+      },
+      "name": "Lab notes 31"
     }
   ]
 }

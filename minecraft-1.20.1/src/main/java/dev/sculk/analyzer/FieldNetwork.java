@@ -29,6 +29,12 @@ import net.minecraft.world.*;
 
 /** Server-thread index. Never retain a world in the values or ask a remote chunk to load. */
 final class FieldNetwork extends BlockWithEntity {
+    private static final java.util.Map<Direction,VoxelShape> STATION_SHAPES = OrientedShapes.fromNorth(
+            new double[]{0,0,.75,16,3,15.25},
+            new double[]{1,3,1.5,15,4,14},
+            new double[]{.5,4,4.875,15.5,15.125,12},
+            new double[]{1.5,4.5,12,14.5,14.5,14},
+            new double[]{3,5,14,13,13.5,15.25});
     private static final java.util.Map<Direction,VoxelShape> MODEL_SHAPES = OrientedShapes.fromNorth(
             new double[]{2.66667,0,2.66667,13.33333,2.0,13.33333},
             new double[]{3.73333,1.33333,3.33333,12.66667,14.66667,12.66667},
@@ -97,7 +103,7 @@ final class FieldNetwork extends BlockWithEntity {
         return getDefaultState().with(Properties.HORIZONTAL_FACING,ctx.getHorizontalPlayerFacing().getOpposite());
     }
     @Override public VoxelShape getOutlineShape(BlockState state,BlockView world,BlockPos pos,ShapeContext ctx) {
-        return this == DAMPER ? MODEL_SHAPES.get(state.get(Properties.HORIZONTAL_FACING)) : createCuboidShape(0,0,0,16,14,16);
+        return this == DAMPER ? MODEL_SHAPES.get(state.get(Properties.HORIZONTAL_FACING)) : STATION_SHAPES.get(state.get(Properties.HORIZONTAL_FACING));
     }
     @Override public BlockRenderType getRenderType(BlockState state) { return BlockRenderType.MODEL; }
     @Override public BlockEntity createBlockEntity(BlockPos pos,BlockState state) { return new Node(pos,state); }

@@ -2,24 +2,24 @@
   "parent": "minecraft:block/block",
   "ambientocclusion": true,
   "textures": {
-    "0": "sculk_analyzer:block/laboratory_table/frame_dark",
-    "1": "sculk_analyzer:block/laboratory_table/frame_edge",
-    "2": "sculk_analyzer:block/laboratory_table/cabinet_side",
-    "3": "sculk_analyzer:block/laboratory_table/cabinet_end",
-    "4": "sculk_analyzer:block/laboratory_table/cabinet_drawers",
-    "5": "sculk_analyzer:block/laboratory_table/worktop",
-    "6": "sculk_analyzer:block/laboratory_table/worktop_edge",
+    "0": "sculk_analyzer:block/laboratory_table/v210/frame_dark",
+    "1": "sculk_analyzer:block/laboratory_table/v210/frame_edge",
+    "2": "sculk_analyzer:block/laboratory_table/v210/cabinet_side",
+    "3": "sculk_analyzer:block/laboratory_table/v210/cabinet_end",
+    "4": "sculk_analyzer:block/laboratory_table/v210/cabinet_drawers",
+    "5": "sculk_analyzer:block/laboratory_table/v210/worktop",
+    "6": "sculk_analyzer:block/laboratory_table/v210/worktop_edge",
     "7": "sculk_analyzer:block/laboratory_table/underside",
     "8": "sculk_analyzer:block/laboratory_table/paper_plain",
     "9": "sculk_analyzer:block/laboratory_table/paper_notes",
     "10": "sculk_analyzer:block/laboratory_table/paper_edges",
-    "11": "sculk_analyzer:block/laboratory_table/notebook_cover",
+    "11": "sculk_analyzer:block/laboratory_table/v210/notebook_cover",
     "12": "sculk_analyzer:block/laboratory_table/folder_cover",
     "13": "sculk_analyzer:block/laboratory_table/book_green",
     "14": "sculk_analyzer:block/laboratory_table/notebook_binding",
-    "15": "sculk_analyzer:block/laboratory_table/worktop_full",
-    "16": "sculk_analyzer:block/laboratory_table/cabinet_drawers_tall",
-    "particle": "sculk_analyzer:block/laboratory_table/frame_dark"
+    "15": "sculk_analyzer:block/laboratory_table/v210/worktop_full",
+    "16": "sculk_analyzer:block/laboratory_table/v210/cabinet_drawers_tall",
+    "particle": "sculk_analyzer:block/laboratory_table/v210/frame_dark"
   },
   "elements": [
     {
@@ -71,7 +71,8 @@
           ],
           "texture": "#7"
         }
-      }
+      },
+      "name": "Worktop 1"
     },
     {
       "from": [
@@ -122,7 +123,8 @@
           ],
           "texture": "#0"
         }
-      }
+      },
+      "name": "Back panel 2"
     }
   ]
 }

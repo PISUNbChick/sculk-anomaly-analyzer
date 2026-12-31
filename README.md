@@ -6,25 +6,34 @@ A Fabric mod for studying sculk anomalies using scientific equipment in Minecraf
 
 | Minecraft | Mod version | Java | Source | Download |
 | --- | --- | --- | --- | --- |
-| 1.20.1 | 2.0.1 | 17 | [Source](minecraft-1.20.1/) | [JAR](archive/2.0.1%2B1.20.1/sculk-anomaly-analyzer-2.0.1%2B1.20.1.jar) |
-| 26.3 | 2.0.1 | 25 | [Source](minecraft-26.3/) | [JAR](archive/2.0.1%2B26.3/sculk-anomaly-analyzer-2.0.1%2B26.3.jar) |
+| 1.20.1 | 2.1.0 | 17 | [Source](minecraft-1.20.1/) | [JAR](archive/2.1.0%2B1.20.1/sculk-anomaly-analyzer-2.1.0%2B1.20.1.jar) |
+| 26.3 | 2.1.0 | 25 | [Source](minecraft-26.3/) | [JAR](archive/2.1.0%2B26.3/sculk-anomaly-analyzer-2.1.0%2B26.3.jar) |
 
 All published builds from 1.8.0 onward, including revisions and both supported Minecraft versions, are in [archive/](archive/). Each folder contains a mod JAR and source archive. Only use the matching JAR in a Minecraft instance.
 
-## What's new in 2.0.1
+## What's new in 2.1.0
 
-- Updated author-created microscope, remote sensor, and vibration suppressor models using the mod's existing pixel textures.
-- Matching active and inactive geometry, revised collision shapes, and one-block-compatible placement.
-- Monitoring station model and research mechanics are unchanged.
+- The modular research PC keeps its original CRT and animated trace. The tower, keyboard, and mouse have clearer controls and a matching finish.
+- The three-block laboratory table keeps its open center, paper stacks, books, and free workspace. The microscope, sensor, and suppressor now share the same cream, graphite, and copper details.
+- The handheld scanner has a brighter teal screen and sits higher in first-person view. The journal keeps its original cover symbol and bookmark.
+- The monitoring station now has a CRT map display, a two-row keyboard, tuning knobs, status lights, and rear connectors. Right-click it for the live sensor report.
+- The seismograph keeps its two dials and animated trace. A paper chart and rollers now sit on top.
+- The containment chamber has clear front and side windows, a braced frame, and a sample platform. The two-block chamber, legacy single block, and inventory icon share the same design.
 
-[Changelog](docs/2.0.1/CHANGELOG.md) | [Editable Blockbench models](models/blockbench/2.0.1/) | [Verification](docs/2.0.1/VERIFICATION.md)
+The 2.1.0 models and pixel art are AI-assisted revisions based on Insuryx's original Blockbench work and existing mod textures.
+
+[![Research laboratory in Minecraft](docs/2.1.0/screenshots/01-laboratory.png)](docs/2.1.0/screenshots/)
+
+[In-game gallery](docs/2.1.0/screenshots/) | [Contact sheet](docs/2.1.0/Contact_sheet.png) | [Model preview](docs/2.1.0/Model_preview_2.1.0.png)
+
+[Changelog](docs/2.1.0/CHANGELOG.md) | [Editable Blockbench models](models/blockbench/2.1.0/) | [Model guide](docs/2.1.0/MODELS.md) | [Verification](docs/2.1.0/VERIFICATION.md) | [SHA-256](docs/2.1.0/SHA256SUMS.txt)
 
 ## Features introduced in 2.0.0
 
 - Microscope for specimen analysis and shared journal observations.
 - Remote sculk sensors and a monitoring station.
 - Vibration suppressor and configurable additional sculk growth starting on the tenth in-game day, with capped daily acceleration.
-- Fourteen recipes, including an amethyst shard replacing the catalyst in the containment chamber recipe. The monitoring station uses a replaceable placeholder model.
+- Fourteen recipes, including an amethyst shard replacing the catalyst in the containment chamber recipe.
 
 See the [changelog](docs/2.0.0/CHANGELOG.md), [crafting recipes](docs/2.0.0/CRAFTING_RECIPES.md) and [Blockbench model guide](docs/2.0.0/MODELS.md). Editable placeholder models are available in [models/blockbench/2.0.0](models/blockbench/2.0.0/).
 
@@ -41,7 +50,7 @@ Enter the appropriate source directory, use the matching Java version and run `.
 
 ### Bugs and feedback
 
-Please use **Issues** to report problems. Include Minecraft and mod versions, Fabric Loader and Fabric API versions, reproduction steps and relevant crash-log excerpts. Remove passwords, tokens, private server addresses and personal information from logs. See the verification notes for current test results. Actual client GUI, audio, extended-load testing, and migration of old worlds still require verification.
+Please use **Issues** to report problems. Include Minecraft and mod versions, Fabric Loader and Fabric API versions, reproduction steps and relevant crash-log excerpts. Remove passwords, tokens, private server addresses and personal information from logs. See the verification notes for current test results.
 
 ### License
 

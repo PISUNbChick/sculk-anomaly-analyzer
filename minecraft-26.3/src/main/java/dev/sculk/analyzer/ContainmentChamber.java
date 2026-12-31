@@ -42,10 +42,21 @@ final class ContainmentChamber extends BaseEntityBlock {
     static final Identifier ID = Identifier.fromNamespaceAndPath("sculk_analyzer","containment_chamber");
     static ContainmentChamber BLOCK;
     static ChamberTop TOP;
-    private static final java.util.Map<Direction,VoxelShape> WIDE_LOWER=OrientedShapes.fromNorth(
-        new double[]{.13,0,.13,15.96,1.79,14.08},
-        new double[]{1.83,1.79,3.53,14.17,4.47,10.69},
-        new double[]{3.06,4.47,3.53,13.19,16,10.69});
+    private static final java.util.Map<Direction,VoxelShape> WIDE_LOWER = OrientedShapes.fromNorth(
+            new double[]{.5,0,2,15.5,2,14},
+            new double[]{1.375,2,2.375,14.625,5,13},
+            new double[]{2,5,3,14,5.5,13},
+            new double[]{2.375,5.5,2.875,13.625,16,13.25});
+    private static final java.util.Map<Direction,VoxelShape> LEGACY = OrientedShapes.fromNorth(
+            new double[]{.5,0.0,2,15.5,1.0,14},
+            new double[]{1.375,1.0,2.375,14.625,2.5,13},
+            new double[]{2,2.5,3,14,2.75,13},
+            new double[]{2.375,2.75,2.875,13.625,8.0,13.25},
+            new double[]{2.375,8.0,2.875,13.625,13.75,13.25},
+            new double[]{2,13.75,3,14,14.0,13},
+            new double[]{1.5,14.0,2.125,14.5,15.0,13.5},
+            new double[]{2,15.0,3,14,15.25,13},
+            new double[]{5.5,15.25,5.5,10.5,16.0,10.5});
     static final net.minecraft.world.level.block.state.properties.BooleanProperty TALL=net.minecraft.world.level.block.state.properties.BooleanProperty.create("tall");
     static BlockEntityType<Sample> TYPE;
     static MenuType<ChamberHandler> SCREEN;
@@ -88,8 +99,7 @@ final class ContainmentChamber extends BaseEntityBlock {
     @Override public BlockState mirror(BlockState state,Mirror mirror){return rotate(state,mirror.getRotation(state.getValue(BlockStateProperties.HORIZONTAL_FACING)));}
     @Override public VoxelShape getShape(BlockState state,BlockGetter world,BlockPos pos,CollisionContext ctx){
         if(state.getValue(TALL))return WIDE_LOWER.get(state.getValue(BlockStateProperties.HORIZONTAL_FACING));
-        return state.getValue(BlockStateProperties.HORIZONTAL_FACING).getAxis()==Direction.Axis.Z
-                ?box(1,0,1,15,16,14):box(1,0,1,15,16,15);
+        return LEGACY.get(state.getValue(BlockStateProperties.HORIZONTAL_FACING));
     }
     @Override public RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}
     @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return new Sample(pos,state);}

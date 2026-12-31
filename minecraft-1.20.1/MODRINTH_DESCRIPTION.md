@@ -8,9 +8,16 @@
 
 Study the Deep Dark with a four-part research workstation, a handheld detector and a journal. Scan a radius of 5 or 10 blocks, browse the radar by height, or store a specimen inside a two-block containment chamber.
 
-## New in 2.0.1
+## New in 2.1.0
 
-Updated the microscope, remote sensor, and vibration suppressor with author-created models and the existing mod textures. The monitoring station retains its temporary model. Both Minecraft versions are maintained.
+- The modular research PC keeps its original CRT and animated trace. The tower, keyboard, and mouse have clearer controls and a matching finish.
+- The three-block laboratory table keeps its open center, paper stacks, books, and free workspace. The microscope, sensor, and suppressor now share the same cream, graphite, and copper details.
+- The handheld scanner has a brighter teal screen and sits higher in first-person view. The journal keeps its original cover symbol and bookmark.
+- The monitoring station now has a CRT map display, a two-row keyboard, tuning knobs, status lights, and rear connectors. Right-click it for the live sensor report.
+- The seismograph keeps its two dials and animated trace. A paper chart and rollers now sit on top.
+- The containment chamber has clear front and side windows, a braced frame, and a sample platform. The two-block chamber, legacy single block, and inventory icon share the same design.
+
+The 2.1.0 models and pixel art are AI-assisted revisions based on Insuryx's original Blockbench work and existing mod textures.
 
 ## Research equipment and features
 
@@ -20,7 +27,7 @@ Updated the microscope, remote sensor, and vibration suppressor with author-crea
 - **Vibration suppressor** — toggle an eight-block zone that silences mod instruments and contains additional growth.
 - **Surface growth** — sculk veins can grow in air above stone, deepslate, tuff and dripstone from Overworld day index 10. The default attempt rate increases 4% daily up to 8×. Server owners can adjust or disable it in `config/sculk_analyzer.properties`.
 
-All 14 mod recipes have recipe book unlocks. The containment chamber now uses an amethyst shard. Sculk catalysts remain valid research specimens. The monitoring station model is provisional.
+All 14 mod recipes have recipe book unlocks. The containment chamber now uses an amethyst shard. Sculk catalysts remain valid research specimens.
 
 ## Installation
 

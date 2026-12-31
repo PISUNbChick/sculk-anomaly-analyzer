@@ -38,8 +38,10 @@ final class SeismographBlock extends BlockWithEntity {
     static BlockEntityType<Recorder> TYPE;
     static SeismographBlock SENSOR;
     static Item SENSOR_ITEM;
-    private static final VoxelShape NS = createCuboidShape(2.8,0,4.7,13.2,4,11.2);
-    private static final VoxelShape EW = createCuboidShape(4.8,0,2.8,11.3,4,13.2);
+    private static final java.util.Map<Direction,VoxelShape> RECORDER_SHAPES = OrientedShapes.fromNorth(
+            new double[]{2.75,0,4.75,13.25,4,11.25},
+            new double[]{3.5,.5,4.125,12.5,3.5,4.75},
+            new double[]{4.625,4,5.75,11.375,4.875,10.5});
     private static final WeakHashMap<ServerPlayerEntity, Long> lastRead = new WeakHashMap<>();
 
     static Item register() {
@@ -79,7 +81,7 @@ final class SeismographBlock extends BlockWithEntity {
     }
     @Override public VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext ctx) {
         if (this == SENSOR) return MODEL_SHAPES.get(state.get(Properties.HORIZONTAL_FACING));
-        return state.get(Properties.HORIZONTAL_FACING).getAxis()==Direction.Axis.X ? EW : NS;
+        return RECORDER_SHAPES.get(state.get(Properties.HORIZONTAL_FACING));
     }
     @Override public BlockRenderType getRenderType(BlockState state) { return BlockRenderType.MODEL; }
     @Override public BlockEntity createBlockEntity(BlockPos pos,BlockState state) { return new Recorder(pos,state); }

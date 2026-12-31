@@ -21,6 +21,39 @@ public class PortGameTest {
  static Identifier id(String path){return Identifier.fromNamespaceAndPath("sculk_analyzer",path);}
  static void check(GameTestHelper h,boolean condition,String reason){if(!condition)throw h.assertionException(reason);}
 
+    @GameTest
+    public void instrumentBoundsAndGrowthLimits(GameTestHelper h) {
+        var world=h.getLevel();
+        var pos=h.absolutePos(new BlockPos(2,2,2));
+        var devices=new Block[]{FieldNetwork.STATION, BuiltInRegistries.BLOCK.getValue(SeismographBlock.ID),
+                ContainmentChamber.BLOCK, ContainmentChamber.BLOCK, ContainmentChamber.TOP};
+        // North-facing bounds in model units, followed by clockwise rotations.
+        double[][] bounds={{0,.75,16,15.25,15.125},{2.75,4.125,13.25,11.25,4.875},
+                {.5,2,15.5,14,16},{.5,2,15.5,14,16},{1.5,2.125,14.5,13.5,16}};
+        for (int i=0;i<devices.length;i++) {
+            double[] v=bounds[i];
+            for (var dir:new Direction[]{Direction.NORTH,Direction.EAST,Direction.SOUTH,Direction.WEST}) {
+                var state=devices[i].defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,dir);
+                if (i==2 || i==3) state=state.setValue(ContainmentChamber.TALL,i==3);
+                var bb=state.getCollisionShape(world,pos).bounds();
+                check(h,bb.minX*16==v[0] && bb.minY==0 && bb.minZ*16==v[1] && bb.maxX*16==v[2]
+                        && bb.maxZ*16==v[3] && bb.maxY*16==v[4], "Instrument bounds "+i+" "+dir+" "+bb);
+                v=new double[]{16-v[3],v[0],16-v[1],v[2],v[4]};
+            }
+        }
+        var rules=SpreadRules.DEFAULT;
+        check(h,rules.rate(239999)==0 && rules.rate(240000)==.01 && Math.abs(rules.rate(264000)-.0104)<1e-10
+                && rules.rate(Long.MAX_VALUE)==.08, "Growth schedule");
+        var outside=new BlockPos(pos.getX(),100000,pos.getZ());
+        check(h,!FieldNetwork.loaded(world,outside) && !SculkGrowth.grow(world,outside,outside.east(),240000), "Build height");
+        var growth=new SculkGrowth();
+        for (int i=0;i<8192;i++) growth.offer(outside.offset(i,0,0));
+        check(h,growth.pendingCount()==512, "Growth backlog");
+        growth.offer(outside.offset(8191,0,0));
+        check(h,growth.pendingCount()==512, "Duplicate source");
+        h.succeed();
+    }
+
  @GameTest public void updatedDeviceShapes(GameTestHelper h){
   var world=h.getLevel(); var pos=h.absolutePos(new BlockPos(2,2,2));
   for(var block:new Block[]{Microscope.BLOCK,SeismographBlock.SENSOR,FieldNetwork.DAMPER}){
