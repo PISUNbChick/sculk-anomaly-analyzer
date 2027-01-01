@@ -49,7 +49,15 @@ public final class JournalClient implements ClientModInitializer {
                     return buffer.isReadable()?null:decoded;
                 }catch(RuntimeException malformed){return null;}
             });
-            if(pages!=null)context.client().execute(()->context.client().gui.setScreen(new BookViewScreen(new BookViewScreen.BookAccess(pages))));
+            if(pages!=null)context.client().execute(()->context.client().gui.setScreen(new ResearchScreen(pages)));
+        });
+        ClientPlayNetworking.registerGlobalReceiver(Wire.type(JournalSession.OPEN),(payload,context)->{
+            var view=Wire.read(payload,JournalSession::read);
+            if(view!=null)context.client().execute(()->{
+                var client=context.client();
+                if(client.gui.screen() instanceof ResearchScreen screen && screen.matches(view.nonce()))screen.receive(view);
+                else if(view.status()==0)client.gui.setScreen(new ResearchScreen(view));
+            });
         });
     }
 }

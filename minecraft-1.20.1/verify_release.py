@@ -31,7 +31,7 @@ def png(path):
 
 meta = read(res/'fabric.mod.json')
 version = meta['depends']['minecraft']
-assert meta['version'] == '2.1.1+' + version
+assert meta['version'] == '2.2.0+' + version
 assert meta['license'] == 'All Rights Reserved'
 suffix = 's' if version == '1.20.1' else ''
 recipes = list((data/('recipe'+suffix)).glob('*.json'))
@@ -194,7 +194,12 @@ assert pair == geometry(instrument('item/vibration_suppressor', -8, 24), 8)
 assert max(bounds[1][1] for bounds in pair.values()) == 32
 print('Two-block suppressor and UV density verified')
 
-jar = root / 'build/libs' / ('sculk-anomaly-analyzer-'+meta['version']+'.jar')
+import sys
+if '--source-only' in sys.argv:
+    print('Source-only checks complete; no built JAR or live client verified.')
+    sys.exit(0)
+
+jar = root / 'build/libs'  / ('sculk-anomaly-analyzer-'+meta['version']+'.jar')
 with zipfile.ZipFile(jar) as archive:
     assert archive.testzip() is None
     names = archive.namelist()
@@ -211,7 +216,7 @@ with zipfile.ZipFile(jar) as archive:
                 assert json.loads(archive.read(name))['version'] == meta['version']
             else:
                 assert archive.read(name) == path.read_bytes(), name
-    for name in ['AnalyzerMod','Microscope','SculkGrowth','FieldNetwork','SpreadRules','ChamberScreen']:
+    for name in ['AnalyzerMod','Microscope','SculkGrowth','FieldNetwork','SpreadRules','ChamberScreen','JournalSession','ResearchScreen','ResearchProgress']:
         raw = archive.read('dev/sculk/analyzer/'+name+'.class')
         assert int.from_bytes(raw[6:8],'big') == (61 if suffix else 69)
 print(jar.name, 'verified release metadata, bytecode, license, packaged resources and test isolation')

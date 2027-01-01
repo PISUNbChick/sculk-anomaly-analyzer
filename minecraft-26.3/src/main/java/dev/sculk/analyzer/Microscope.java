@@ -83,8 +83,10 @@ final class Microscope extends BaseEntityBlock {
         if (type < 0 || book.isEmpty()) return false;
         var page = Component.translatable("microscope.sculk_analyzer.entry", AnalyzerBlock.typeName(type), detail(type));
         if (JournalItem.pages(book).contains(page)) return false;
-        JournalItem.append(book, page);
-        player.getInventory().setChanged();
+        boolean learned=JournalItem.discover(book,ResearchProgress.SAMPLE);
+        boolean saved=JournalItem.append(book, page);
+        if(learned||saved) player.getInventory().setChanged();
+        if(!saved) return false;
         player.sendOverlayMessage(Component.translatable("microscope.sculk_analyzer.saved"));
         return true;
     }

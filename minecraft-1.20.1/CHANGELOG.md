@@ -1,4 +1,17 @@
-# Sculk Anomaly Analyzer 2.1.1
+# Sculk Anomaly Analyzer 2.2.0 — source candidate
+
+## 2.2.0 — Echo-07
+
+Right-click the journal in either hand. Notes, samples, instrument reports and the lore archive are now separated into four pages. Use the note field and Add/Edit/Erase buttons to manage notes without chat commands. Erasing requires a second click.
+
+The archive follows five evidence milestones: scan the area with the complete PC; study a specimen with the microscope; read a recorded vibration from a seismograph or sensor; inspect a monitoring station with a linked sensor; and activate a suppressor while holding a journal. Complete all five to unlock the concluding chapter. The field journal and computer share the same item data. Older scan and sample entries unlock their respective chapters automatically.
+
+Capacity is 64 entries and 240 characters per note. The journal drops the oldest instrument report at capacity; it never silently discards a handwritten note. A completely full handwritten journal rejects new entries until one is erased. The monitoring station now uses a dedicated read-only report interface.
+
+Both versions passed the clean build, all 16 required server GameTests per version, and isolated development-client checks. Existing personal worlds were not tested; back up before updating.
+
+## 2.1.1 (previous release)
+
 
 New vibration suppressors stand two blocks tall. Leave air above the placement point. Right-click either section to toggle the unit. Breaking either section in survival drops one suppressor. The eight-block range is measured from the base.
 

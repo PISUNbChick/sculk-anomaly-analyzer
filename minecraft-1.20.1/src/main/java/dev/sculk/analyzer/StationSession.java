@@ -29,7 +29,7 @@ final class StationSession {
     record Request(int action, int index, String previous, String value) {}
 
     static Request decode(net.minecraft.network.PacketByteBuf buffer) {
-        if (buffer.readableBytes() < 1 || buffer.readableBytes() > 1100) return null;
+        if (buffer.readableBytes() < 1 || buffer.readableBytes() > 2100) return null;
         int action = buffer.readUnsignedByte();
         if (action > 4) return null;
         try {

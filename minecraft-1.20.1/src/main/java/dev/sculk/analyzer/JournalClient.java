@@ -51,19 +51,14 @@ public final class JournalClient implements ClientModInitializer {
             } catch (RuntimeException malformed) {
                 return;
             }
-            client.execute(() -> client.setScreen(new BookScreen(new BookScreen.Contents() {
-                @Override public int getPageCount() { return pages.size(); }
-                @Override public Text getPageUnchecked(int index) { return pages.get(index); }
-            }) {
-                @Override
-                public boolean handleTextClick(Style style) {
-                    ClickEvent click = style == null ? null : style.getClickEvent();
-                    if (click == null || click.getAction() != ClickEvent.Action.SUGGEST_COMMAND
-                            || !"/sculk_note ".equals(click.getValue())) return false;
-                    client.setScreen(new ChatScreen("/sculk_note "));
-                    return true;
-                }
-            }));
+            client.execute(() -> client.setScreen(new ResearchScreen(pages)));
+        });
+        ClientPlayNetworking.registerGlobalReceiver(JournalSession.OPEN,(client,handler,buffer,sender)->{
+            var view=JournalSession.read(buffer);
+            if(view!=null)client.execute(()->{
+                if(client.currentScreen instanceof ResearchScreen screen && screen.matches(view.nonce()))screen.receive(view);
+                else if(view.status()==0)client.setScreen(new ResearchScreen(view));
+            });
         });
     }
 }

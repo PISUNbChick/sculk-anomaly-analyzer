@@ -144,15 +144,15 @@ public final class AnalyzerGameTest implements FabricGameTest {
                 || !latest.contains("\u00d74") || player.details != null) {
             throw new AssertionError("Missing closest distance, direction, or composition");
         }
-        if (JournalItem.note(journal, "x".repeat(121)) || JournalItem.note(journal, " ")) {
+        if (JournalItem.note(journal, "x".repeat(JournalItem.MAX_NOTE+1)) || JournalItem.note(journal, " ")) {
             throw new AssertionError("Invalid note accepted");
         }
         for (int i = 0; i < 30; i++) {
             if (!JournalItem.note(journal, "Field note " + i)) throw new AssertionError("Valid note rejected");
         }
         var pages = JournalItem.pages(journal.copy());
-        if (pages.size() != 24 || !Text.Serializer.toJson(pages.get(0)).contains("Field note 29")
-                || !Text.Serializer.toJson(pages.get(23)).contains("Field note 6")) {
+        if (pages.size() != 34 || !Text.Serializer.toJson(pages.get(0)).contains("Field note 29")
+                || !Text.Serializer.toJson(pages.get(29)).contains("Field note 0")) {
             throw new AssertionError("Incorrect page limit or ordering");
         }
         if (Registries.ITEM_GROUP.getOrEmpty(new Identifier("sculk_analyzer", "research")).isEmpty()) {

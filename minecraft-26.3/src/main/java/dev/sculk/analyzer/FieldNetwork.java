@@ -186,9 +186,13 @@ class FieldNetwork extends BaseEntityBlock {
             if (this == DAMPER) {
                 boolean on = !state.getValue(BlockStateProperties.LIT);
                 toggle(world,pos,state);
+                if(on) JournalItem.record(player,ResearchProgress.CONTAINMENT,
+                    Component.translatable("research.sculk_analyzer.report.containment",pos.toShortString()));
                 player.sendOverlayMessage(Component.translatable("network.sculk_analyzer."+(on ? "on" : "off")));
             } else if (ServerPlayNetworking.canSend(user, JournalItem.OPEN)) {
                 var pages = report(server,pos);
+                if(!pages.isEmpty() && JournalItem.pageKey(pages.get(0)).equals("network.sculk_analyzer.report"))
+                    JournalItem.record(player,ResearchProgress.NETWORK,pages.get(0));
                 var buf = Wire.buffer();
                 buf.writeVarInt(pages.size());
                 for (Component page : pages) net.minecraft.network.chat.ComponentSerialization.TRUSTED_CONTEXT_FREE_STREAM_CODEC.encode(buf,page);

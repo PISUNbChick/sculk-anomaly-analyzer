@@ -1,5 +1,6 @@
 package dev.sculk.analyzer;
 
+import net.minecraft.network.chat.Component;
 import java.util.Arrays;
 import java.util.WeakHashMap;
 
@@ -128,7 +129,10 @@ final class SeismographBlock extends BaseEntityBlock {
         if (lastRead.getOrDefault(player,Long.MIN_VALUE)==tick) return;
         lastRead.put(player,tick);
         var data=Wire.buffer();
-        recorder.snapshot().write(data);
+        var snapshot=recorder.snapshot();
+        if(snapshot.count()>0) JournalItem.record(player,ResearchProgress.VIBRATION,
+                Component.translatable("research.sculk_analyzer.report.vibration",pos.toShortString(),snapshot.count()));
+        snapshot.write(data);
         ServerPlayNetworking.send(player,Wire.pack(READING,data));
     }
 

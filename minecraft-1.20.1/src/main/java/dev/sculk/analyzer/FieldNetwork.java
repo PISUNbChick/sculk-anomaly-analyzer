@@ -172,9 +172,13 @@ class FieldNetwork extends BlockWithEntity {
             if (this == DAMPER) {
                 boolean on = !state.get(Properties.LIT);
                 toggle(world,pos,state);
+                if(on) JournalItem.record(player,ResearchProgress.CONTAINMENT,
+                    Text.translatable("research.sculk_analyzer.report.containment",pos.toShortString()));
                 player.sendMessage(Text.translatable("network.sculk_analyzer."+(on ? "on" : "off")),true);
             } else if (ServerPlayNetworking.canSend(user, JournalItem.OPEN)) {
                 var pages = report(server,pos);
+                if(!pages.isEmpty() && JournalItem.pageKey(pages.get(0)).equals("network.sculk_analyzer.report"))
+                    JournalItem.record(player,ResearchProgress.NETWORK,pages.get(0));
                 var buf = PacketByteBufs.create();
                 buf.writeVarInt(pages.size());
                 for (Text page : pages) buf.writeText(page);

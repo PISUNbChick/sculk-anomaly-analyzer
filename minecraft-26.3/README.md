@@ -1,11 +1,21 @@
-# Sculk Anomaly Analyzer 2.1.1
+# Sculk Anomaly Analyzer 2.2.0 — source candidate
 
 Fabric | Minecraft Java Edition | English and Russian
 
 | Minecraft | Mod version | JDK | Fabric Loader | Fabric API | Gradle |
 | --- | --- | --- | --- | --- | --- |
-| 1.20.1 | 2.1.1+1.20.1 | 17 | 0.16.14 | 0.92.1+1.20.1 | 8.8 |
-| 26.3 | 2.1.1+26.3 | 25 | 0.20.1 | 0.170.0+26.3 | 9.6.0 |
+| 1.20.1 | 2.2.0+1.20.1 | 17 | 0.16.14 | 0.92.1+1.20.1 | 8.8 |
+| 26.3 | 2.2.0+26.3 | 25 | 0.20.1 | 0.170.0+26.3 | 9.6.0 |
+
+## 2.2.0 — Echo-07
+
+Right-click the journal in either hand. Notes, samples, instrument reports and the lore archive are now separated into four pages. Use the note field and Add/Edit/Erase buttons to manage notes without chat commands. Erasing requires a second click.
+
+The archive follows five evidence milestones: scan the area with the complete PC; study a specimen with the microscope; read a recorded vibration from a seismograph or sensor; inspect a monitoring station with a linked sensor; and activate a suppressor while holding a journal. Complete all five to unlock the concluding chapter. The field journal and computer share the same item data. Older scan and sample entries unlock their respective chapters automatically.
+
+Capacity is 64 entries and 240 characters per note. The journal drops the oldest instrument report at capacity; it never silently discards a handwritten note. A completely full handwritten journal rejects new entries until one is erased. The monitoring station now uses a dedicated read-only report interface.
+
+Both versions passed the clean build, all 16 required server GameTests per version, and isolated development-client checks. Existing personal worlds were not tested; back up before updating.
 
 ## New in 2.1.1
 
@@ -33,7 +43,7 @@ Back up your world. Remove the older JAR from the mods folder, then install the 
 ## Your first investigation
 
 1. Craft the workstation or place its monitor, PC case, mouse, and keyboard together in one block space. Right-click with an empty hand to open the workstation. Scan at a radius of 5 or 10 blocks; the radar shows vertical layers. To toggle the portable detector, hold it in your main hand and right-click in the air.
-2. Hold a research journal in your off hand. The PC stores scan results. The Journal tab lets you read observations and edit your personal notes. You can also use the `/sculk_note text` command. The journal stores the most recent 24 pages, and manual notes are limited to 120 characters.
+2. Hold a research journal in your off hand. The PC stores scan results. The Journal tab lets you read observations and edit your personal notes. You can also use the `/sculk_note text` command. Right-click the journal to open the full notebook; it stores up to 64 entries and supports notes up to 240 characters.
 3. Open the microscope and insert one specimen: sculk, sculk vein, either sensor, sculk catalyst, or sculk shrieker. The diagram and finding update immediately. If you hold a journal, the new finding is recorded there. Duplicates are skipped as long as the original entry remains in the journal. If you inserted a specimen without a journal, reopen the instrument while holding one. Retrieve the specimen after research or leave it in the microscope.
 4. Place remote sensors and a monitoring station in the same dimension. Right-click a sensor to view a graph of the last 24 vibration readings within 10 blocks. Right-click the station to view up to eight of the nearest available sensors within 64 blocks, one per page. Reopen the report to refresh it. Unloaded chunks are skipped.
 5. Place a vibration suppressor near an instrument or sculk source. It starts enabled; right-click to toggle it. If the vibration source or receiving instrument is within eight blocks, the seismograph and remote sensor skip the reading. Suppression also covers both points involved in additional growth. Vanilla sensors, shriekers, catalysts, and Warden behavior remain unchanged.

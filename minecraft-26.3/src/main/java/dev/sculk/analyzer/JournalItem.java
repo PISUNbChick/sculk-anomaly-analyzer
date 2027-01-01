@@ -21,8 +21,8 @@ import net.minecraft.world.level.Level;
 
 final class JournalItem extends Item {
     static final Identifier OPEN = Identifier.fromNamespaceAndPath("sculk_analyzer", "open_journal");
-    static final int MAX_PAGES = 24;
-    static final int MAX_NOTE = 120;
+    static final int MAX_PAGES = 64;
+    static final int MAX_NOTE = 240;
     private static final int MAX_PAGE_JSON = 4096;
     static final int MAX_BOOK_BYTES = 320 * 1024;
     private static final String PAGES = "SculkPages";
@@ -44,16 +44,58 @@ final class JournalItem extends Item {
         return next;
     }
 
-    static void append(ItemStack stack, Component page) {
-        ListTag pages = new ListTag();
-        List<Component> previous = pages(stack);
-        for (int i = 0; i < Math.min(previous.size(), MAX_PAGES - 1); i++) {
-            pages.add(StringTag.valueOf(json(previous.get(i))));
+    static boolean append(ItemStack stack, Component page) {
+        int findings=discoveries(stack)|ResearchProgress.legacy(pageKey(page));
+        ItemData.update(stack,t->t.putInt("SculkFindings",findings));
+        var previous = pages(stack);
+        if (previous.size() >= MAX_PAGES) {
+            int remove = -1;
+            for (int i=previous.size()-1;i>=0;i--) if(noteText(previous.get(i))==null) {remove=i;break;}
+            if(remove<0) return false;
+            previous.remove(remove);
         }
-        pages.add(0, StringTag.valueOf(json(page)));
-        ItemData.update(stack,t->t.put(PAGES,pages));
+        previous.add(0,page);
+        savePages(stack,previous);
+        return true;
     }
 
+    private static void savePages(ItemStack stack,List<Component> entries) {
+        var stored=new ListTag();
+        for(Component entry:entries) stored.add(StringTag.valueOf(json(entry)));
+        ItemData.update(stack,t->t.put(PAGES,stored));
+    }
+
+    static String pageKey(Component page) {
+        return page.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t ? t.getKey() : "";
+    }
+
+    static int discoveries(ItemStack stack) {
+        int flags=ItemData.get(stack).getIntOr("SculkFindings",0);
+        for(var page:pages(stack)) flags |= ResearchProgress.legacy(pageKey(page));
+        return flags & ResearchProgress.ALL;
+    }
+
+    static boolean discover(ItemStack stack,int flag) {
+        int value=discoveries(stack)|flag;
+        if(value==discoveries(stack)) return false;
+        ItemData.update(stack,t->t.putInt("SculkFindings",value));
+        return true;
+    }
+    static boolean record(Player player,int flag,Component report) {
+        ItemStack stack=heldBy(player);
+        if(stack.isEmpty() || !discover(stack,flag)) return false;
+        append(stack,report);
+        player.getInventory().setChanged();
+        return true;
+    }
+    static boolean removeNote(ItemStack stack,int index,String previous) {
+        var entries=pages(stack);
+        if(index<0||index>=entries.size()||!previous.equals(noteText(entries.get(index))))return false;
+        entries.remove(index);
+        savePages(stack,entries);
+        return true;
+    }
+    
     static List<Component> pages(ItemStack stack) {
         List<Component> pages = new ArrayList<>();
         ListTag stored = ItemData.get(stack).getListOrEmpty(PAGES);
@@ -74,8 +116,7 @@ final class JournalItem extends Item {
     static boolean note(ItemStack stack, String input) {
         String note = input.strip();
         if (note.isEmpty() || note.length() > MAX_NOTE || note.chars().anyMatch(Character::isISOControl)) return false;
-        append(stack, Component.translatable("journal.sculk_analyzer.note", Component.literal(note)));
-        return true;
+        return append(stack, Component.translatable("journal.sculk_analyzer.note", Component.literal(note)));
     }
 
     static String noteText(Component page) {
@@ -102,18 +143,7 @@ final class JournalItem extends Item {
     @Override
     public InteractionResult use(Level world, Player player, InteractionHand hand) {
         ItemStack journal = player.getItemInHand(hand);
-        if (player instanceof ServerPlayer server && ServerPlayNetworking.canSend(server, OPEN)) {
-            var buffer = Wire.buffer();
-            List<Component> pages = pages(journal);
-            buffer.writeVarInt(pages.size() + 1);
-            net.minecraft.network.chat.ComponentSerialization.TRUSTED_CONTEXT_FREE_STREAM_CODEC.encode(buffer,Component.translatable("journal.sculk_analyzer.cover").append("\n\n")
-                    .append(Component.translatable("journal.sculk_analyzer.add")
-                            .withStyle(style -> style.withUnderlined(true).withClickEvent(
-                                    new ClickEvent.SuggestCommand("/sculk_note ")))));
-            for (Component page : pages) net.minecraft.network.chat.ComponentSerialization.TRUSTED_CONTEXT_FREE_STREAM_CODEC.encode(buffer,page);
-            if (buffer.readableBytes() <= MAX_BOOK_BYTES) ServerPlayNetworking.send(server,Wire.pack(OPEN,buffer));
-            else buffer.release();
-        }
+        if (player instanceof ServerPlayer server && !server.isSpectator()) JournalSession.open(server,hand);
         return InteractionResult.SUCCESS;
     }
 }

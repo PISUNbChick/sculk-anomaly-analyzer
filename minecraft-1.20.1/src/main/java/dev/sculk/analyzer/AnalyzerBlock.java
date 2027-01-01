@@ -144,6 +144,7 @@ final class AnalyzerBlock extends Block {
                     .append("\n").append(server.getRegistryKey().getValue().getPath())
                     .append("\n").append(reading.summary()).append("\n").append(reading.composition())
                     .append("\n").append(reading.distance());
+            if(reading.total()>0) JournalItem.discover(journal,ResearchProgress.SCAN);
             JournalItem.append(journal, page);
             player.getInventory().markDirty();
         }

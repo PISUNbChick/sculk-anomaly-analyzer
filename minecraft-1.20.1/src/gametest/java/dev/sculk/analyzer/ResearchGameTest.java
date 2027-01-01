@@ -282,4 +282,39 @@ public final class ResearchGameTest implements FabricGameTest {
         }
         h.complete();
     }
+
+    @GameTest(templateName=EMPTY_STRUCTURE, batchId="research") public void notebookArchive(TestContext h) {
+        var journal=new net.minecraft.item.ItemStack(AnalyzerMod.JOURNAL);
+        check(ResearchProgress.unlocked(0,0)&&!ResearchProgress.unlocked(0,6),"fresh archive must be locked");
+        JournalItem.append(journal,net.minecraft.text.Text.translatable("journal.sculk_analyzer.reading",1));
+        check(ResearchProgress.unlocked(JournalItem.discoveries(journal),1),"legacy scan recovered");
+        check(JournalItem.discover(journal,ResearchProgress.SAMPLE),"sample milestone");
+        check(!JournalItem.discover(journal,ResearchProgress.SAMPLE),"milestone duplicated");
+        JournalItem.discover(journal,ResearchProgress.VIBRATION);
+        JournalItem.discover(journal,ResearchProgress.NETWORK);
+        JournalItem.discover(journal,ResearchProgress.CONTAINMENT);
+        check(ResearchProgress.unlocked(JournalItem.discoveries(journal),6),"archive conclusion unlock");
+        check(JournalItem.note(journal,"original note"),"note write");
+        for(int i=1;i<JournalItem.MAX_PAGES;i++){
+            check(JournalItem.note(journal,"note "+i),"note capacity");
+        }
+        check(JournalItem.pages(journal).size()==JournalItem.MAX_PAGES,"page cap");
+        check(!JournalItem.note(journal,"one too many")&&!JournalItem.append(journal,net.minecraft.text.Text.literal("new instrument reading")),"all-handwritten notebook must not silently erase notes");
+        var copy=journal.copy();
+        check(JournalItem.discoveries(copy)==ResearchProgress.ALL,"milestones persisted through stack copy and report eviction");
+        int last=JournalItem.MAX_PAGES-1;
+        check("original note".equals(JournalItem.noteText(JournalItem.pages(copy).get(last))),"original note lost");
+        check(!JournalItem.removeNote(copy,last,"stale")&&JournalItem.removeNote(copy,last,"original note"),"delete must validate previous text");
+        check(JournalItem.note(copy,"replacement"),"deleted slot reusable");
+        var data=net.fabricmc.fabric.api.networking.v1.PacketByteBufs.create();
+        data.writeLong(42);data.writeByte(0);data.writeString("Ж".repeat(JournalItem.MAX_NOTE));
+        var request=JournalSession.decode(data);
+        check(request!=null&&request.value().length()==JournalItem.MAX_NOTE,"bounded unicode note packet");
+        data.release();
+        data=net.fabricmc.fabric.api.networking.v1.PacketByteBufs.create();data.writeLong(42);data.writeByte(2);data.writeVarInt(JournalItem.MAX_PAGES);
+        data.writeString("bad");
+        check(JournalSession.decode(data)==null,"invalid journal index");
+        data.release();
+        h.complete();
+    }
 }

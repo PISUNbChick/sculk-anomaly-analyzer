@@ -25,7 +25,7 @@ public final class AnalyzerMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        Wire.registerAll(); StationSession.register();
+        Wire.registerAll(); StationSession.register(); JournalSession.register();
         Item seismograph = SeismographBlock.register();
         Item chamber = ContainmentChamber.register();
         Item scanner = FieldScanner.register();

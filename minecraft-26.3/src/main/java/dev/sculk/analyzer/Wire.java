@@ -14,9 +14,10 @@ final class Wire {
  private static final Map<Identifier,CustomPacketPayload.Type<Payload>> TYPES=new HashMap<>();
  static CustomPacketPayload.Type<Payload> type(Identifier id){return TYPES.computeIfAbsent(id,CustomPacketPayload.Type::new);}
  static void registerAll(){
-  register(StationSession.ACTION,1100,true);register(SeismographBlock.REFRESH,8,true);
+  register(StationSession.ACTION,2100,true);register(SeismographBlock.REFRESH,8,true);
   register(StationSession.OPEN,1,false);register(StationSession.RESULT,16384,false);
   register(SeismographBlock.READING,150,false);register(JournalItem.OPEN,JournalItem.MAX_BOOK_BYTES,false);
+  register(JournalSession.OPEN,JournalItem.MAX_BOOK_BYTES,false);register(JournalSession.ACTION,2200,true);
  }
  private static void register(Identifier id,int max,boolean serverbound){
   var type=type(id);

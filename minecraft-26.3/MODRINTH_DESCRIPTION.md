@@ -8,6 +8,15 @@
 
 Study the Deep Dark with a four-part research workstation, a handheld detector and a journal. Scan a radius of 5 or 10 blocks, browse the radar by height, or store a specimen inside a two-block containment chamber.
 
+## New in 2.2.0: Echo-07
+
+- A four-tab field journal for handwritten notes, samples, instrument reports and the lore archive.
+- Add, edit and erase notes in the game interface; erasure requires confirmation. Up to 64 entries with 240 characters per note. The workstation shares the same journal data.
+- Discover the lost Echo-07 expedition by completing five research milestones: PC scan, microscope specimen, vibration, linked monitoring station and suppressor activation.
+- The monitoring station has its own read-only field report. Previous equipment, textures, models, recipes and growth rules remain intact.
+
+Hold the journal in your off hand while operating instruments. Open it in either hand to read the archive and track your progress. Keep your handwritten observations: at capacity, the journal removes the oldest instrument report rather than a handwritten note. Back up existing worlds before updating.
+
 ## New in 2.1.0
 
 - The modular research PC keeps its original CRT and animated trace. The tower, keyboard, and mouse have clearer controls and a matching finish.
