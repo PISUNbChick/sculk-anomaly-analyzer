@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "sculk_analyzer",
-  "version": "2.2.0+1.20.1",
+  "version": "2.3.0+1.20.1",
   "name": "Sculk Anomaly Analyzer",
   "description": "Study sculk with a microscope and journal, track remote vibrations and contain surface growth with a suppressor.",
   "environment": "*",
@@ -19,5 +19,8 @@
     "minecraft": "1.20.1",
     "java": ">=17"
   },
-  "license": "All Rights Reserved"
+  "license": "All Rights Reserved",
+  "mixins": [
+    "sculk_analyzer.mixins.json"
+  ]
 }

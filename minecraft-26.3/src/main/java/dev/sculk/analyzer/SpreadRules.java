@@ -8,7 +8,17 @@ import java.util.Properties;
 /** Expected growth attempts per tick, independent of server uptime and tick rate. */
 record SpreadRules(boolean enabled, int startDay, double dailyGrowth, int intervalTicks,
                    double maxMultiplier, int checksPerTick) {
-    static final SpreadRules DEFAULT = new SpreadRules(true, 10, .04, 100, 8, 4);
+    static final SpreadRules DEFAULT = new SpreadRules(true, 10, .06, 100, 8, 4);
+
+    private static final String STOCK_CONFIG = """
+        # Overworld only. Restart the server after editing.
+        enabled=true
+        startDay=10
+        dailyGrowth=0.06
+        intervalTicks=100
+        maxMultiplier=8
+        checksPerTick=4
+        """;
 
     double rate(long dayTime) {
         long elapsed = Math.floorDiv(dayTime, 24000L) - startDay;
@@ -21,17 +31,25 @@ record SpreadRules(boolean enabled, int startDay, double dailyGrowth, int interv
         try {
             if (Files.notExists(file)) {
                 Files.createDirectories(file.getParent());
-                Files.writeString(file, """
-                    # Overworld only. Restart the server after editing.
-                    enabled=true
-                    startDay=10
-                    dailyGrowth=0.04
-                    intervalTicks=100
-                    maxMultiplier=8
-                    checksPerTick=4
-                    """);
+                Files.writeString(file, STOCK_CONFIG);
             }
-            try (var in = Files.newBufferedReader(file)) { p.load(in); }
+            String contents=Files.readString(file);
+            // Upgrade only the exact old generated configuration; never override a custom rate.
+            if(contents.replace("\r\n","\n").equals(STOCK_CONFIG.replace("0.06","0.04"))) {
+                try {
+                    Path backup=file.resolveSibling(file.getFileName()+".pre-2.3.0");
+                    if(Files.notExists(backup))Files.copy(file,backup);
+                    Path temp=Files.createTempFile(file.getParent(),"sculk-growth-",".tmp");
+                    try {
+                        Files.writeString(temp, STOCK_CONFIG);
+                        Files.move(temp,file,java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                    } finally {Files.deleteIfExists(temp);}
+                } catch(IOException ex) {
+                    System.getLogger("sculk_analyzer").log(System.Logger.Level.WARNING,"Could not persist migration; using 6% this session",ex);
+                }
+                contents=STOCK_CONFIG;
+            }
+            p.load(new java.io.StringReader(contents));
             String enabled = p.getProperty("enabled", "true").strip();
             if (!enabled.equalsIgnoreCase("true") && !enabled.equalsIgnoreCase("false"))
                 throw new IllegalArgumentException("Invalid enabled value");
@@ -44,7 +62,7 @@ record SpreadRules(boolean enabled, int startDay, double dailyGrowth, int interv
         } catch (IOException | IllegalArgumentException ex) {
             System.getLogger("sculk_analyzer").log(System.Logger.Level.WARNING,
                     "Custom growth disabled. Check " + file, ex);
-            return new SpreadRules(false, 10, .04, 100, 8, 4);
+            return new SpreadRules(false, 10, .06, 100, 8, 4);
         }
     }
 

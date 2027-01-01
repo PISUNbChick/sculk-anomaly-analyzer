@@ -4,18 +4,18 @@ Fabric | Minecraft Java Edition | English and Russian
 
 | Minecraft | Mod version | JDK | Fabric Loader | Fabric API | Gradle |
 | --- | --- | --- | --- | --- | --- |
-| 1.20.1 | 2.2.0+1.20.1 | 17 | 0.16.14 | 0.92.1+1.20.1 | 8.8 |
-| 26.3 | 2.2.0+26.3 | 25 | 0.20.1 | 0.170.0+26.3 | 9.6.0 |
+| 1.20.1 | 2.3.0+1.20.1 | 17 | 0.16.14 | 0.92.1+1.20.1 | 8.8 |
+| 26.3 | 2.3.0+26.3 | 25 | 0.20.1 | 0.170.0+26.3 | 9.6.0 |
 
-## 2.2.0 — Echo-07
+## New in 2.3.0: Lost Archives
 
-Right-click the journal in either hand. Notes, samples, instrument reports and the lore archive are now separated into four pages. Use the note field and Add/Edit/Erase buttons to manage notes without chat commands. Erasing requires a second click.
+- Write, edit and erase your own field notes at any time. Right-click the journal in either hand; no research instrument is needed. Notes remain shared with the research PC.
+- The archive starts empty. Discover 35 distinct physical documents from the lost Echo-07 expedition. Hold a document in your main hand and the journal in your off hand; use the document to file it. Duplicate records cannot overwrite the archive and are not consumed.
+- Explore abandoned underground laboratories beside newly generated Ancient Cities. Each valid city has a deterministic 35% selection chance; a lab is placed only if a safe non-overlapping location exists. Laboratories contain research equipment, a sample display, and an archive chest with 5–7 distinct records drawn from seven groups. Explore more laboratories to complete the collection.
+- Archives are stored separately from your 64-entry field notebook, so collecting documents cannot erase handwritten notes. The older automatic lore chapters have been removed; old instrument reports and personal notes are retained.
+- Additional sculk growth begins on day 10 and increases by 6% per in-game day, compounded, up to 8x the base attempt rate. The stock old 4% configuration migrates with a backup; customized rates are retained.
 
-The archive follows five evidence milestones: scan the area with the complete PC; study a specimen with the microscope; read a recorded vibration from a seismograph or sensor; inspect a monitoring station with a linked sensor; and activate a suppressor while holding a journal. Complete all five to unlock the concluding chapter. The field journal and computer share the same item data. Older scan and sample entries unlock their respective chapters automatically.
-
-Capacity is 64 entries and 240 characters per note. The journal drops the oldest instrument report at capacity; it never silently discards a handwritten note. A completely full handwritten journal rejects new entries until one is erased. The monitoring station now uses a dedicated read-only report interface.
-
-Both versions passed the clean build, all 16 required server GameTests per version, and isolated development-client checks. Existing personal worlds were not tested; back up before updating.
+Laboratories generate only when new Ancient City starts are generated. Existing worlds need exploration of newly generated terrain; existing cities are not retroactively changed. Back up your world before updating.
 
 ## New in 2.1.1
 
@@ -43,10 +43,12 @@ Back up your world. Remove the older JAR from the mods folder, then install the 
 ## Your first investigation
 
 1. Craft the workstation or place its monitor, PC case, mouse, and keyboard together in one block space. Right-click with an empty hand to open the workstation. Scan at a radius of 5 or 10 blocks; the radar shows vertical layers. To toggle the portable detector, hold it in your main hand and right-click in the air.
-2. Hold a research journal in your off hand. The PC stores scan results. The Journal tab lets you read observations and edit your personal notes. You can also use the `/sculk_note text` command. Right-click the journal to open the full notebook; it stores up to 64 entries and supports notes up to 240 characters.
+2. Hold a research journal in your off hand. The PC stores scan results. The Journal tab lets you read observations and edit your personal notes. You can also use the `/sculk_note text` command. Right-click the journal to open the notebook anytime; it stores up to 64 entries and supports notes up to 240 characters. Archived documents are stored separately.
 3. Open the microscope and insert one specimen: sculk, sculk vein, either sensor, sculk catalyst, or sculk shrieker. The diagram and finding update immediately. If you hold a journal, the new finding is recorded there. Duplicates are skipped as long as the original entry remains in the journal. If you inserted a specimen without a journal, reopen the instrument while holding one. Retrieve the specimen after research or leave it in the microscope.
 4. Place remote sensors and a monitoring station in the same dimension. Right-click a sensor to view a graph of the last 24 vibration readings within 10 blocks. Right-click the station to view up to eight of the nearest available sensors within 64 blocks, one per page. Reopen the report to refresh it. Unloaded chunks are skipped.
 5. Place a vibration suppressor near an instrument or sculk source. It starts enabled; right-click to toggle it. If the vibration source or receiving instrument is within eight blocks, the seismograph and remote sensor skip the reading. Suppression also covers both points involved in additional growth. Vanilla sensors, shriekers, catalysts, and Warden behavior remain unchanged.
+
+Original Blockbench models and textures by Insuryx; 2.1.x model revisions and the new 2.3.0 paper icon and laboratory layout were AI-assisted.
 
 ## Growth configuration
 
@@ -56,12 +58,12 @@ The server creates `config/sculk_analyzer.properties`. In single-player, use you
 | --- | --- | --- |
 | enabled | true | false disables only additional growth |
 | startDay | 10 | Day index, from 0 to 1,000,000 |
-| dailyGrowth | 0.04 | Daily fractional increase, from 0 to 1 |
+| dailyGrowth | 0.06 | Daily fractional increase, from 0 to 1 |
 | intervalTicks | 100 | Ticks per base attempt, from 20 to 72,000 |
 | maxMultiplier | 8 | Multiplier cap, from 1 to 20 |
 | checksPerTick | 4 | Candidate position checks per tick, from 1 to 16 |
 
-A day is the integer part of Overworld time divided by 24,000. Before tick 240,000, only vanilla rules apply. Afterward, the default attempt rate is multiplied by `min(8, 1.04^(day - 10))`. At 20 TPS, that is one attempt about every five seconds on day 10, increasing to at most 1.6 attempts per second once the cap is reached. Success depends on available space. Setting world time backward recalculates the rate. An invalid numeric format disables additional growth until the configuration is corrected and the game is restarted.
+A day is the integer part of Overworld time divided by 24,000. Before tick 240,000, only vanilla rules apply. Afterward, the default attempt rate is multiplied by `min(8, 1.06^(day - 10))`. At 20 TPS, that is one attempt about every five seconds on day 10, increasing to at most 1.6 attempts per second once the cap is reached. Success depends on available space. Setting world time backward recalculates the rate. An invalid numeric format disables additional growth until the configuration is corrected and the game is restarted.
 
 The mechanic runs in the Overworld when players are present. The server remembers up to 512 sculk sources in memory, discovers them when sculk blocks with data load, and selectively checks positions near players. Each world allows no more than one growth attempt per tick. Only already-loaded chunks are checked. Veins appear in empty space on stone, deepslate, tuff, or dripstone blocks. The original terrain, buildings, and container contents are preserved. Veins may also appear on stone placed by players. Disabling growth does not remove previously grown veins.
 

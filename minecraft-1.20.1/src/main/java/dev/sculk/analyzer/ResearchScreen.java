@@ -63,7 +63,7 @@ final class ResearchScreen extends Screen {
         var filtered=new ArrayList<Integer>();
         for(int i=0;i<pages.size();i++)if(nonce==0||ResearchProgress.category(JournalItem.pageKey(pages.get(i)))==tab)filtered.add(i);
         indexes=filtered;
-        int count=tab==3?ResearchProgress.REQUIREMENTS.length:indexes.size();
+        int count=indexes.size();
         page=Math.max(0,Math.min(page,count-1));
         boolean notes=nonce!=0&&tab==0;
         bottom=y+h-(notes?88:52);
@@ -113,10 +113,6 @@ final class ResearchScreen extends Screen {
     private void text(DrawContext g,Text content,int x,int y,int color){g.drawText(textRenderer,content,x,y,color,false);}
     private void centered(DrawContext g,Text content,int yy,int color){text(g,content,x+(w-textRenderer.getWidth(content))/2,yy,color);}
     private Text content(){
-        if(tab==3){
-            if(!ResearchProgress.unlocked(flags,page))return label("locked."+page);
-            return label("chapter."+page);
-        }
         int selected=selected();
         return selected<0?label("empty."+tab):pages.get(selected);
     }
@@ -134,9 +130,9 @@ final class ResearchScreen extends Screen {
         scroll=Math.min(scroll,Math.max(0,lines.size()-visible));
         for(var row:lines.subList(scroll,lines.size())){if(yy+9>bottom)break;g.drawText(textRenderer,row,x+16,yy,0xff3d3026,false);yy+=10;}
         if(lines.size()>visible)g.fill(x+w-13,top+3+(bottom-top-10)*scroll/Math.max(1,lines.size()-visible),x+w-11,top+9+(bottom-top-10)*scroll/Math.max(1,lines.size()-visible),0xff8c704e);
-        int count=tab==3?ResearchProgress.REQUIREMENTS.length:indexes.size();
+        int count=indexes.size();
         centered(g,Text.literal((count==0?0:page+1)+" / "+count),prev.getY()+6,0xff303030);
-        if(nonce!=0&&tab==3)centered(g,label("progress",Integer.bitCount(flags),5),y+h-22,0xff405d56);
+        if(nonce!=0&&tab==3)centered(g,label("progress",indexes.size(),ArchiveLore.COUNT),y+h-22,0xff405d56);
         else if(nonce!=0&&tab==0){
             Text info=pending>0?label("saving"):status==1?label("saved"):status==2?label("changed"):label("chars",input.getText().length(),JournalItem.MAX_NOTE);
             centered(g,info,y+h-53,0xff303030);

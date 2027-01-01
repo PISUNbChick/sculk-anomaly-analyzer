@@ -139,6 +139,11 @@ final class JournalItem extends Item {
         return true;
     }
 
+    @Override public net.minecraft.util.ActionResult useOnBlock(net.minecraft.item.ItemUsageContext context){
+        if(context.getPlayer()==null)return net.minecraft.util.ActionResult.PASS;
+        return use(context.getWorld(),context.getPlayer(),context.getHand()).getResult();
+    }
+
     @Override
     public TypedActionResult<ItemStack> use(World world, PlayerEntity player, Hand hand) {
         ItemStack journal = player.getStackInHand(hand);

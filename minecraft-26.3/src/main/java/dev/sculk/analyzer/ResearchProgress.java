@@ -14,6 +14,7 @@ final class ResearchProgress {
         };
     }
     static int category(String key) {
+        if(key.startsWith("archive.sculk_analyzer.record."))return 3;
         if(key.equals("journal.sculk_analyzer.note"))return 0;
         if(key.equals("microscope.sculk_analyzer.entry"))return 1;
         return 2;

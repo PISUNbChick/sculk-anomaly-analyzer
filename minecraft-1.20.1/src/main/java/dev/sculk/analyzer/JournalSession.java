@@ -70,7 +70,8 @@ final class JournalSession {
     private static void send(ServerPlayerEntity player,Held held,int status) {
         var out=PacketByteBufs.create();
         out.writeLong(held.nonce());out.writeByte(JournalItem.discoveries(held.stack()));out.writeByte(status);
-        List<Text> pages=JournalItem.pages(held.stack());
+        List<Text> pages=new ArrayList<>(JournalItem.pages(held.stack()));
+        pages.addAll(ArchiveLore.pages(ArchiveLore.mask(held.stack())));
         out.writeVarInt(pages.size());
         for(var page:pages) out.writeText(page);
         if(out.readableBytes()<=JournalItem.MAX_BOOK_BYTES){ServerPlayNetworking.send(player,OPEN,out);}else out.release();
@@ -79,7 +80,7 @@ final class JournalSession {
         if(in.readableBytes()<11||in.readableBytes()>JournalItem.MAX_BOOK_BYTES)return null;
         try{
             long nonce=in.readLong();int flags=in.readUnsignedByte(),status=in.readUnsignedByte(),count=in.readVarInt();
-            if(nonce<=0||flags>ResearchProgress.ALL||status>2||count<0||count>JournalItem.MAX_PAGES)return null;
+            if(nonce<=0||flags>ResearchProgress.ALL||status>2||count<0||count>JournalItem.MAX_PAGES+ArchiveLore.COUNT)return null;
             var pages=new ArrayList<Text>();
             for(int i=0;i<count;i++)pages.add(in.readText());
             return in.isReadable()?null:new View(nonce,flags,status,List.copyOf(pages));

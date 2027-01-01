@@ -69,7 +69,8 @@ final class JournalSession {
     private static void send(ServerPlayer player,Held held,int status) {
         var out=Wire.buffer();
         out.writeLong(held.nonce());out.writeByte(JournalItem.discoveries(held.stack()));out.writeByte(status);
-        List<Component> pages=JournalItem.pages(held.stack());
+        List<Component> pages=new ArrayList<>(JournalItem.pages(held.stack()));
+        pages.addAll(ArchiveLore.pages(ArchiveLore.mask(held.stack())));
         out.writeVarInt(pages.size());
         for(var page:pages) net.minecraft.network.chat.ComponentSerialization.TRUSTED_CONTEXT_FREE_STREAM_CODEC.encode(out,page);
         if(out.readableBytes()<=JournalItem.MAX_BOOK_BYTES){ServerPlayNetworking.send(player,Wire.pack(OPEN,out));}else out.release();
@@ -78,7 +79,7 @@ final class JournalSession {
         if(in.readableBytes()<11||in.readableBytes()>JournalItem.MAX_BOOK_BYTES)return null;
         try{
             long nonce=in.readLong();int flags=in.readUnsignedByte(),status=in.readUnsignedByte(),count=in.readVarInt();
-            if(nonce<=0||flags>ResearchProgress.ALL||status>2||count<0||count>JournalItem.MAX_PAGES)return null;
+            if(nonce<=0||flags>ResearchProgress.ALL||status>2||count<0||count>JournalItem.MAX_PAGES+ArchiveLore.COUNT)return null;
             var pages=new ArrayList<Component>();
             for(int i=0;i<count;i++)pages.add(net.minecraft.network.chat.ComponentSerialization.TRUSTED_CONTEXT_FREE_STREAM_CODEC.decode(in));
             return in.isReadable()?null:new View(nonce,flags,status,List.copyOf(pages));

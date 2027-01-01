@@ -76,8 +76,21 @@ public class PortGameTest {
                 v=new double[]{16-v[3],v[0],16-v[1],v[2],v[4]};
             }
         }
+        try {
+            var dir=java.nio.file.Files.createTempDirectory("sculk-growth-test");
+            var file=dir.resolve("sculk_analyzer.properties");
+            check(h,SpreadRules.read(file).dailyGrowth()==.06,"fresh config defaults to 6 percent");
+            String oldDefault=java.nio.file.Files.readString(file).replace("0.06","0.04");
+            java.nio.file.Files.writeString(file,oldDefault);
+            check(h,SpreadRules.read(file).dailyGrowth()==.06,"stock 2.2 config migrated");
+            var backup=dir.resolve("sculk_analyzer.properties.pre-2.3.0");
+            check(h,java.nio.file.Files.readString(backup).equals(oldDefault),"migration backup exists");
+            java.nio.file.Files.writeString(file,"# custom\ndailyGrowth=0.04\n");
+            check(h,SpreadRules.read(file).dailyGrowth()==.04,"custom rate preserved");
+            java.nio.file.Files.delete(file);java.nio.file.Files.delete(backup);java.nio.file.Files.delete(dir);
+        } catch(java.io.IOException e){throw new AssertionError(e);}
         var rules=SpreadRules.DEFAULT;
-        check(h,rules.rate(239999)==0 && rules.rate(240000)==.01 && Math.abs(rules.rate(264000)-.0104)<1e-10
+        check(h,rules.rate(239999)==0 && rules.rate(240000)==.01 && Math.abs(rules.rate(264000)-.0106)<1e-10
                 && rules.rate(Long.MAX_VALUE)==.08, "Growth schedule");
         var outside=new BlockPos(pos.getX(),100000,pos.getZ());
         check(h,!FieldNetwork.loaded(world,outside) && !SculkGrowth.grow(world,outside,outside.east(),240000), "Build height");
@@ -219,7 +232,7 @@ public class PortGameTest {
         var target=abs.east();
         var rules=SpreadRules.DEFAULT;
         check(h,rules.rate(239999)==0 && rules.rate(240000)==.01,"day boundary");
-        check(h,Math.abs(rules.rate(288000)-.010816)<1e-10,"compound growth");
+        check(h,Math.abs(rules.rate(288000)-.011236)<1e-10,"compound growth");
         check(h,rules.rate(Long.MAX_VALUE)==.08 && new SpreadRules(false,10,.04,100,8,4).rate(240000)==0,"limits");
         h.setBlock(p,Blocks.SCULK);
         h.setBlock(p.east().below(),Blocks.DEEPSLATE);
@@ -352,23 +365,26 @@ public class PortGameTest {
 
     @GameTest public void notebookArchive(GameTestHelper h) {
         var journal=new net.minecraft.world.item.ItemStack(AnalyzerMod.JOURNAL);
-        check(h,ResearchProgress.unlocked(0,0)&&!ResearchProgress.unlocked(0,6),"fresh archive must be locked");
+        check(h,ArchiveLore.mask(journal)==0 && ArchiveLore.pages(ArchiveLore.mask(journal)).isEmpty(),"fresh archive is empty");
         JournalItem.append(journal,net.minecraft.network.chat.Component.translatable("journal.sculk_analyzer.reading",1));
-        check(h,ResearchProgress.unlocked(JournalItem.discoveries(journal),1),"legacy scan recovered");
+        check(h,JournalItem.discoveries(journal)==ResearchProgress.SCAN && ArchiveLore.mask(journal)==0,"legacy scan preserved, no archive unlock");
         check(h,JournalItem.discover(journal,ResearchProgress.SAMPLE),"sample milestone");
         check(h,!JournalItem.discover(journal,ResearchProgress.SAMPLE),"milestone duplicated");
         JournalItem.discover(journal,ResearchProgress.VIBRATION);
         JournalItem.discover(journal,ResearchProgress.NETWORK);
         JournalItem.discover(journal,ResearchProgress.CONTAINMENT);
-        check(h,ResearchProgress.unlocked(JournalItem.discoveries(journal),6),"archive conclusion unlock");
+        check(h,JournalItem.discoveries(journal)==ResearchProgress.ALL && ArchiveLore.mask(journal)==0,"instrument actions never unlock documents");
         check(h,JournalItem.note(journal,"original note"),"note write");
         for(int i=1;i<JournalItem.MAX_PAGES;i++){
             check(h,JournalItem.note(journal,"note "+i),"note capacity");
         }
         check(h,JournalItem.pages(journal).size()==JournalItem.MAX_PAGES,"page cap");
         check(h,!JournalItem.note(journal,"one too many")&&!JournalItem.append(journal,net.minecraft.network.chat.Component.literal("new instrument reading")),"all-handwritten notebook must not silently erase notes");
+        for(int i=1;i<=35;i++){ check(h,ArchiveLore.collect(journal,i),"collect archive"); check(h,!ArchiveLore.collect(journal,i),"duplicate rejected"); }
+        check(h,!ArchiveLore.collect(journal,0) && !ArchiveLore.collect(journal,36),"invalid archive range");
         var copy=journal.copy();
-        check(h,JournalItem.discoveries(copy)==ResearchProgress.ALL,"milestones persisted through stack copy and report eviction");
+        check(h,ArchiveLore.mask(copy)==ArchiveLore.ALL && ArchiveLore.pages(ArchiveLore.mask(copy)).size()==35,"all 35 documents saved separately from full notes");
+        check(h,JournalItem.discoveries(copy)==ResearchProgress.ALL,"instrument reports still persist");
         int last=JournalItem.MAX_PAGES-1;
         check(h,"original note".equals(JournalItem.noteText(JournalItem.pages(copy).get(last))),"original note lost");
         check(h,!JournalItem.removeNote(copy,last,"stale")&&JournalItem.removeNote(copy,last,"original note"),"delete must validate previous text");
@@ -382,6 +398,48 @@ public class PortGameTest {
         data.writeUtf("bad");
         check(h,JournalSession.decode(data)==null,"invalid journal index");
         data.release();
+        h.succeed();
+    }
+    @GameTest public void laboratoryGeneration(GameTestHelper h) {
+        var world=h.getLevel();var registry=world.registryAccess();
+        var holder=registry.lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).getOrThrow(net.minecraft.world.level.levelgen.structure.BuiltinStructures.ANCIENT_CITY);
+        var city=holder.value();var gen=world.getChunkSource().getGenerator();var noise=world.getChunkSource().randomState();
+        var sampler=noise.createClimateSampler(net.minecraft.world.level.levelgen.densityfunction.SamplerContext.EMPTY_UNCACHED);
+        var templates=world.getStructureTemplateManager();
+        var tpl=templates.get(Identifier.fromNamespaceAndPath("sculk_analyzer","echo_laboratory")).orElseThrow();
+        check(h,tpl.getSize().getX()==21 && tpl.getSize().getY()==9,"lab template dimensions");
+        var settings=new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings();
+        check(h,tpl.filterBlocks(BlockPos.ZERO,settings,Blocks.CHEST).size()==3,"all three actual template chests decoded");
+        check(h,tpl.filterBlocks(BlockPos.ZERO,settings,Blocks.POLISHED_DEEPSLATE).size()>100,"real template floor decoded");
+        check(h,tpl.filterBlocks(BlockPos.ZERO,settings,Blocks.SCULK).size()>3,"sculk specimens decoded");
+
+        var chunk=new net.minecraft.world.level.ChunkPos(0,0);
+        int selected=0;for(long seed=0;seed<10000;seed++)if(ResearchLab.selected(seed,chunk.pack()))selected++;
+        check(h,selected>3200 && selected<3800,"35 percent deterministic selection");
+        boolean with=false,without=false;
+        for(long seed=1;seed<20&&(!with||!without);seed++){
+            boolean expected=ResearchLab.selected(seed,chunk.pack());
+            if(expected&&with||!expected&&without)continue;
+            var start=city.generate(holder,world.dimension(),registry,gen,gen.getBiomeSource(),sampler,noise,templates,seed,chunk,0,world,b->true);
+            if(!start.isValid())continue;
+            var pieces=start.getPieces();
+            var labs=pieces.stream().filter(p->p instanceof net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece q && q.getElement().toString().contains("sculk_analyzer:echo_laboratory")).toList();
+            check(h,labs.size()<=1,"one lab maximum");
+            if(!expected){check(h,labs.isEmpty(),"unselected city unchanged");without=true;}
+            else if(labs.size()==1){
+                var lab=labs.get(0);
+                for(var p:pieces)if(p!=lab)check(h,!p.getBoundingBox().intersects(lab.getBoundingBox()),"no ancient city overlap");
+                with=true;
+            }
+        }
+        check(h,with&&without,"native city generation with and without lab");
+        var pos=h.absolutePos(new BlockPos(2,2,2));
+        world.setBlock(pos,Blocks.CHEST.defaultBlockState(),Block.UPDATE_ALL);
+        var chest=(net.minecraft.world.level.block.entity.ChestBlockEntity)world.getBlockEntity(pos);
+        chest.setLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE,Identifier.fromNamespaceAndPath("sculk_analyzer","chests/archive")),42L);
+        var ids=new java.util.HashSet<Integer>();int count=0;
+        for(int i=0;i<chest.getContainerSize();i++){var stack=chest.getItem(i);if(stack.getItem() instanceof ArchivePageItem a){ids.add(a.number); count+=stack.getCount();}}
+        check(h,count>=5 && count<=7 && ids.size()==count,"5-7 unique physical records in archive chest");
         h.succeed();
     }
 }

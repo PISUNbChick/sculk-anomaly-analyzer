@@ -1,0 +1,188 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_01"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_02"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_03"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_04"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_05"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_06"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_07"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_08"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_09"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_10"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_11"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_12"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_13"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_14"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_15"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_16"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_17"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_18"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_19"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_20"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_21"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_22"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_23"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_24"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_25"
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 0,
+        "max": 1
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_26"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_27"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_28"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_29"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_30"
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 0,
+        "max": 1
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_31"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_32"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_33"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_34"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sculk_analyzer:archive_35"
+        }
+      ]
+    }
+  ]
+}

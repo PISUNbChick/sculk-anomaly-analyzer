@@ -8,14 +8,15 @@
 
 Study the Deep Dark with a four-part research workstation, a handheld detector and a journal. Scan a radius of 5 or 10 blocks, browse the radar by height, or store a specimen inside a two-block containment chamber.
 
-## New in 2.2.0: Echo-07
+## New in 2.3.0: Lost Archives
 
-- A four-tab field journal for handwritten notes, samples, instrument reports and the lore archive.
-- Add, edit and erase notes in the game interface; erasure requires confirmation. Up to 64 entries with 240 characters per note. The workstation shares the same journal data.
-- Discover the lost Echo-07 expedition by completing five research milestones: PC scan, microscope specimen, vibration, linked monitoring station and suppressor activation.
-- The monitoring station has its own read-only field report. Previous equipment, textures, models, recipes and growth rules remain intact.
+- Write, edit and erase your own field notes at any time. Right-click the journal in either hand; no research instrument is needed. Notes remain shared with the research PC.
+- The archive starts empty. Discover 35 distinct physical documents from the lost Echo-07 expedition. Hold a document in your main hand and the journal in your off hand; use the document to file it. Duplicate records cannot overwrite the archive and are not consumed.
+- Explore abandoned underground laboratories beside newly generated Ancient Cities. Each valid city has a deterministic 35% selection chance; a lab is placed only if a safe non-overlapping location exists. Laboratories contain research equipment, a sample display, and an archive chest with 5–7 distinct records drawn from seven groups. Explore more laboratories to complete the collection.
+- Archives are stored separately from your 64-entry field notebook, so collecting documents cannot erase handwritten notes. The older automatic lore chapters have been removed; old instrument reports and personal notes are retained.
+- Additional sculk growth begins on day 10 and increases by 6% per in-game day, compounded, up to 8x the base attempt rate. The stock old 4% configuration migrates with a backup; customized rates are retained.
 
-Hold the journal in your off hand while operating instruments. Open it in either hand to read the archive and track your progress. Keep your handwritten observations: at capacity, the journal removes the oldest instrument report rather than a handwritten note. Back up existing worlds before updating.
+Laboratories generate only when new Ancient City starts are generated. Existing worlds need exploration of newly generated terrain; existing cities are not retroactively changed. Back up your world before updating.
 
 ## New in 2.1.0
 

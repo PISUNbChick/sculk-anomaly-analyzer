@@ -140,6 +140,11 @@ final class JournalItem extends Item {
         return true;
     }
 
+    @Override public InteractionResult useOn(net.minecraft.world.item.context.UseOnContext context){
+        if(context.getPlayer()==null)return InteractionResult.PASS;
+        return use(context.getLevel(),context.getPlayer(),context.getHand());
+    }
+
     @Override
     public InteractionResult use(Level world, Player player, InteractionHand hand) {
         ItemStack journal = player.getItemInHand(hand);

@@ -31,7 +31,7 @@ def png(path):
 
 meta = read(res/'fabric.mod.json')
 version = meta['depends']['minecraft']
-assert meta['version'] == '2.2.0+' + version
+assert meta['version'] == '2.3.0+' + version
 assert meta['license'] == 'All Rights Reserved'
 suffix = 's' if version == '1.20.1' else ''
 recipes = list((data/('recipe'+suffix)).glob('*.json'))
@@ -82,6 +82,18 @@ for device in devices:
             assert all(0 <= a < b <= 16 for a,b in zip(element['from'],element['to']))
             assert all(face['texture'][1:] in obj['textures'] for face in element['faces'].values())
 print('RU/EN keys, four device models, textures, rotations, drops and item assets verified')
+archive=read(data/('loot_table'+suffix)/'chests/archive.json')
+assert len(archive['pools'])==7
+names=[entry['name'] for pool in archive['pools'] for entry in pool['entries']]
+assert len(names)==35 and len(set(names))==35
+assert all('archive.sculk_analyzer.record.'+str(i) in ru and 'archive.sculk_analyzer.record.'+str(i) in en for i in range(1,36))
+assert not any(k.startswith('research.sculk_analyzer.chapter.') for k in en)
+for name in names:
+    assert (assets/'models/item'/(name.split(':')[1]+'.json')).is_file()
+png(assets/'textures/item/archive_record.png')
+assert (data/('structure'+suffix)/'echo_laboratory.nbt').read_bytes()[:2]==b'\x1f\x8b'
+print('35 bilingual archive documents, seven non-overlapping loot pools and compressed laboratory template verified')
+
 
 def instrument(model, low=0, high=16):
     obj = read(assets/'models'/(model+'.json'))
@@ -216,7 +228,7 @@ with zipfile.ZipFile(jar) as archive:
                 assert json.loads(archive.read(name))['version'] == meta['version']
             else:
                 assert archive.read(name) == path.read_bytes(), name
-    for name in ['AnalyzerMod','Microscope','SculkGrowth','FieldNetwork','SpreadRules','ChamberScreen','JournalSession','ResearchScreen','ResearchProgress']:
+    for name in ['AnalyzerMod','Microscope','SculkGrowth','FieldNetwork','SpreadRules','ChamberScreen','JournalSession','ResearchScreen','ResearchProgress','ArchiveLore','ArchivePageItem','ResearchLab']:
         raw = archive.read('dev/sculk/analyzer/'+name+'.class')
         assert int.from_bytes(raw[6:8],'big') == (61 if suffix else 69)
 print(jar.name, 'verified release metadata, bytecode, license, packaged resources and test isolation')

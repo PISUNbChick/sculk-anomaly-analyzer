@@ -6,12 +6,26 @@ A Fabric mod for studying sculk anomalies using scientific equipment in Minecraf
 
 | Minecraft | Mod version | Java | Source | Download |
 | --- | --- | --- | --- | --- |
-| 1.20.1 | 2.2.0 | 17 | [Source](minecraft-1.20.1/) | [JAR](archive/2.2.0%2B1.20.1/sculk-anomaly-analyzer-2.2.0%2B1.20.1.jar) |
-| 26.3 | 2.2.0 | 25 | [Source](minecraft-26.3/) | [JAR](archive/2.2.0%2B26.3/sculk-anomaly-analyzer-2.2.0%2B26.3.jar) |
+| 1.20.1 | 2.3.0 | 17 | [Source](minecraft-1.20.1/) | [JAR](archive/2.3.0%2B1.20.1/sculk-anomaly-analyzer-2.3.0%2B1.20.1.jar) |
+| 26.3 | 2.3.0 | 25 | [Source](minecraft-26.3/) | [JAR](archive/2.3.0%2B26.3/sculk-anomaly-analyzer-2.3.0%2B26.3.jar) |
 
 All published builds from 1.8.0 onward, including revisions and both supported Minecraft versions, are in [archive/](archive/). Each folder contains a mod JAR and source archive. Only use the matching JAR in a Minecraft instance.
 
-## New in 2.2.0: Echo-07
+## New in 2.3.0: Lost Archives
+
+- Write, edit and erase your own field notes at any time. Right-click the journal in either hand; no research instrument is needed. Notes remain shared with the research PC.
+- The archive starts empty. Discover 35 distinct physical documents from the lost Echo-07 expedition. Hold a document in your main hand and the journal in your off hand; use the document to file it. Duplicate records cannot overwrite the archive and are not consumed.
+- Explore abandoned underground laboratories beside newly generated Ancient Cities. Each valid city has a deterministic 35% selection chance; a lab is placed only if a safe non-overlapping location exists. Laboratories contain research equipment, a sample display, and an archive chest with 5–7 distinct records drawn from seven groups. Explore more laboratories to complete the collection.
+- Archives are stored separately from your 64-entry field notebook, so collecting documents cannot erase handwritten notes. The older automatic lore chapters have been removed; old instrument reports and personal notes are retained.
+- Additional sculk growth begins on day 10 and increases by 6% per in-game day, compounded, up to 8x the base attempt rate. The stock old 4% configuration migrates with a backup; customized rates are retained.
+
+Laboratories generate only when new Ancient City starts are generated. Existing worlds need exploration of newly generated terrain; existing cities are not retroactively changed. Back up your world before updating.
+
+[Changelog](docs/2.3.0/CHANGELOG.md) | [Verification](docs/2.3.0/VERIFICATION.md) | [SHA-256](docs/2.3.0/SHA256SUMS.txt)
+
+![Abandoned research laboratory](docs/2.3.0/laboratory_26_3.png)
+
+## Previous release 2.2.0: Echo-07
 
 - A four-tab field journal for handwritten notes, samples, instrument reports and the lore archive.
 - Add, edit and erase notes in the game interface; erasure requires confirmation. Up to 64 entries with 240 characters per note. The workstation shares the same journal data.
